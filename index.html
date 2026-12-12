@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyBuddy" />
+  <title>StudyBuddy — Grade 4 | C.P. Goenka International School</title>
+
+  <!-- Inline SVG Owl Favicon for Browser & Phone Home Screen -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234F46E5'/%3E%3Cellipse cx='50' cy='58' rx='30' ry='31' fill='%23EEF2FF'/%3E%3Ccircle cx='38' cy='46' r='10' fill='%23FFF' stroke='%23312E81' stroke-width='3'/%3E%3Ccircle cx='62' cy='46' r='10' fill='%23FFF' stroke='%23312E81' stroke-width='3'/%3E%3Ccircle cx='39' cy='46' r='4.5' fill='%231E1B4B'/%3E%3Ccircle cx='61' cy='46' r='4.5' fill='%231E1B4B'/%3E%3Cpolygon points='45,54 55,54 50,63' fill='%23F59E0B'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional Google Fonts with Clean System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F8FAFC;
+    }
+    /* Hide scrollbar for horizontal subject pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+  <!-- ==================== TOP HEADER & STUDENT BANNER ==================== -->
+  <header class="bg-gradient-to-r from-indigo-600 via-indigo-600 to-emerald-600 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <!-- Brand + Professor Hoot Mascot -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
+            <!-- Inline SVG Owl Mascot ("Professor Hoot") -->
+            <svg viewBox="0 0 100 100" class="w-11 h-11" aria-label="Professor Hoot Mascot">
+              <ellipse cx="50" cy="58" rx="34" ry="34" fill="#E0E7FF" />
+              <ellipse cx="50" cy="66" rx="21" ry="21" fill="#FFFFFF" />
+              <polygon points="22,32 30,15 41,28" fill="#C7D2FE" />
+              <polygon points="78,32 70,15 59,28" fill="#C7D2FE" />
+              <circle cx="37" cy="46" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2.5" />
+              <circle cx="63" cy="46" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2.5" />
+              <circle cx="38" cy="46" r="5" fill="#1E1B4B" />
+              <circle cx="62" cy="46" r="5" fill="#1E1B4B" />
+              <circle cx="40" cy="44" r="2" fill="#FFFFFF" />
+              <circle cx="64" cy="44" r="2" fill="#FFFFFF" />
+              <circle cx="37" cy="46" r="12.5" fill="none" stroke="#F59E0B" stroke-width="2.5" />
+              <circle cx="63" cy="46" r="12.5" fill="none" stroke="#F59E0B" stroke-width="2.5" />
+              <line x1="49.5" y1="46" x2="50.5" y2="46" stroke="#F59E0B" stroke-width="2.5" />
+              <polygon points="45,54 55,54 50,63" fill="#F59E0B" />
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B" />
+              <line x1="70" y1="22" x2="76" y2="33" stroke="#FACC15" stroke-width="2.5" />
+              <circle cx="76" cy="34" r="3" fill="#FACC15" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">StudyBuddy</h1>
+              <span id="studentGreetingPill" class="text-xs font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">
+                Hi, Student!
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-indigo-100 font-medium mt-0.5">
+              Grade 4 &bull; C.P. Goenka International School (CBSE)
+            </p>
+          </div>
+        </div>
+
+        <!-- Streak Badge & Study Plan Settings Button -->
+        <div class="flex items-center gap-2.5 self-start sm:self-center">
+          <div class="flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-100 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold">
+            <span class="text-base">🔥</span>
+            <span id="streakDisplay">1 Day Streak</span>
+          </div>
+          <button
+            type="button"
+            onclick="openPlanModal()"
+            class="flex items-center gap-1.5 bg-white text-indigo-700 hover:bg-indigo-50 active:scale-95 transition px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm"
+          >
+            <span>⚙️</span>
+            <span>Study Plan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 1. LIVE STUDY PRESSURE INDICATOR & PROGRESS BAR -->
+    <section aria-label="Study Progress and Pressure Indicator" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Your Exam Readiness</h2>
+            <!-- Dynamic Pressure Pill -->
+            <span id="pressurePill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              On Track
+            </span>
+          </div>
+          <p id="pressureSummary" class="text-xs sm:text-sm text-slate-600 font-medium">
+            Calculating your daily study pace...
+          </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-center">
+            <div id="daysLeftStat" class="font-extrabold text-indigo-600 text-base sm:text-lg">--</div>
+            <div class="text-[11px] font-semibold text-slate-500">Days to Exam</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-center">
+            <div id="recommendedMinsStat" class="font-extrabold text-emerald-600 text-base sm:text-lg">--</div>
+            <div class="text-[11px] font-semibold text-slate-500">Rec. Mins/Day</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Progress Bar -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
+          <span id="progressCountText">0 of 2 Chapters Completed</span>
+          <span id="progressPercentText" class="text-indigo-600">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SUBJECT FILTER PILLS -->
+    <section aria-label="Filter by Subject">
+      <div id="subjectFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 3. CHAPTER CARDS GRID -->
+    <section aria-label="Chapters List">
+      <div id="chaptersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Rendered dynamically from CHAPTERS array -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p class="font-medium text-center sm:text-left">
+        StudyBuddy &bull; Calm daily habits for Grade 4 learners. Progress saves automatically on this device.
+      </p>
+      <button
+        type="button"
+        onclick="openAddGuideModal()"
+        class="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-xl font-bold transition"
+      >
+        <span>+</span>
+        <span>Add Next Chapter Guide</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: STUDY PLAN SETTINGS ==================== -->
+  <div id="planModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="planModalTitle" class="text-lg font-extrabold text-slate-900">⚙️ Edit Study Plan</h3>
+        <button type="button" onclick="closePlanModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 font-bold" aria-label="Close">✕</button>
+      </div>
+
+      <form id="planForm" onsubmit="savePlanSettings(event)" class="space-y-4">
+        <div>
+          <label for="inputStudentName" class="block text-xs font-bold text-slate-700 mb-1">Student Name</label>
+          <input id="inputStudentName" type="text" required maxlength="30" placeholder="e.g., Aarav" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none text-sm font-medium" />
+        </div>
+        <div>
+          <label for="inputExamDate" class="block text-xs font-bold text-slate-700 mb-1">Exam Start Date</label>
+          <input id="inputExamDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none text-sm font-medium" />
+        </div>
+        <div>
+          <label for="inputDailyMins" class="block text-xs font-bold text-slate-700 mb-1">Daily Study Goal (Minutes/Day)</label>
+          <input id="inputDailyMins" type="number" min="10" max="240" step="5" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 focus:outline-none text-sm font-medium" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closePlanModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">Save Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADD NEXT CHAPTER GUIDE ==================== -->
+  <div id="addGuideModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="addGuideTitle">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="addGuideTitle" class="text-lg font-extrabold text-slate-900">+ How to Add a New Chapter</h3>
+        <button type="button" onclick="closeAddGuideModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 font-bold" aria-label="Close">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600 font-medium mb-4">
+        Keep all chapters under one website! Just drop each new HTML file into your <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">chapters/</code> folder and add 1 entry to <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">const CHAPTERS</code> in <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">index.html</code>.
+      </p>
+
+      <div class="mb-4">
+        <p class="text-xs font-bold text-slate-700 mb-1.5">1. Folder Structure:</p>
+        <pre class="bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs font-mono overflow-x-auto leading-relaxed">studybuddy/
+├── index.html
+└── chapters/
+    ├── math-ch6-factors-multiples.html
+    ├── math-ch7-fractions.html
+    └── science-ch1-plants.html  &lt;-- drop new file here</pre>
+      </div>
+
+      <div class="mb-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <p class="text-xs font-bold text-slate-700">2. Paste into <code class="font-mono text-indigo-700">const CHAPTERS</code>:</p>
+          <button type="button" id="copySnippetBtn" onclick="copyChapterTemplate()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-lg transition">
+            📋 Copy Snippet
+          </button>
+        </div>
+        <pre id="chapterTemplateCode" class="bg-slate-900 text-emerald-300 rounded-xl p-3.5 text-xs font-mono overflow-x-auto leading-relaxed">{
+  id: 'sci-ch1',
+  subject: 'Science',
+  chapterNumber: 1,
+  title: 'How Plants Make Food',
+  file: 'chapters/science-ch1-plants.html',
+  estimatedMinutes: 40,
+  tags: ['🎬 Animated Video', '✏️ Exercises', '📓 Print Notes'],
+  description: 'Photosynthesis, chlorophyll, stomata, and how plants store food.'
+},</pre>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeAddGuideModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Saved!
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CHAPTERS CATALOG — ADD NEW CHAPTERS HERE!
+    //    Drop your new HTML file into the `chapters/` folder, then add 1 object
+    //    to this array. The Home Hub will automatically render it!
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'math-ch6',
+        subject: 'Mathematics',
+        chapterNumber: 6,
+        title: 'Factors and Multiples',
+        file: 'chapters/math-ch6-factors-multiples.html',
+        estimatedMinutes: 50,
+        tags: ['🎬 9-Scene Video', '✏️ Exercises 6A–6E', '📓 Print Notes'],
+        description: 'Multiples, LCM, Factors, Prime & Composite, Factor Tree, HCF & Divisibility Rules.'
+      },
+      {
+        id: 'math-ch7',
+        subject: 'Mathematics',
+        chapterNumber: 7,
+        title: 'Fractions',
+        file: 'chapters/math-ch7-fractions.html',
+        estimatedMinutes: 45,
+        tags: ['🎬 8-Scene Video', '✏️ Exercises 7A–7H', '📓 Print Notes'],
+        description: 'Parts of a Whole, Types of Fractions, Equivalent Fractions, Collection, Addition & Subtraction.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. SUBJECTS & COLOR BADGE CONFIG
+    // =========================================================================
+    const SUBJECTS = ['All Subjects', 'Mathematics', 'Science', 'SST', 'English', 'ICT'];
+
+    const SUBJECT_STYLES = {
+      Mathematics: { pill: 'bg-indigo-100 text-indigo-800', border: 'border-indigo-200', dot: 'bg-indigo-500' },
+      Science:     { pill: 'bg-emerald-100 text-emerald-800', border: 'border-emerald-200', dot: 'bg-emerald-500' },
+      SST:         { pill: 'bg-amber-100 text-amber-800', border: 'border-amber-200', dot: 'bg-amber-500' },
+      English:     { pill: 'bg-rose-100 text-rose-800', border: 'border-rose-200', dot: 'bg-rose-500' },
+      ICT:         { pill: 'bg-sky-100 text-sky-800', border: 'border-sky-200', dot: 'bg-sky-500' }
+    };
+
+    // =========================================================================
+    // 3. LOCALSTORAGE STATE MANAGEMENT (SAFE WITH TRY/CATCH)
+    // =========================================================================
+    const STORAGE_KEY = 'studybuddy_g4_cpgis_v1';
+
+    const DEFAULT_STATE = {
+      studentName: 'Student',
+      examStartDate: '2026-12-28',
+      dailyStudyMinutes: 45,
+      streakDays: 1,
+      lastActiveDate: '',
+      statuses: {} // map of chapterId -> 'pending' | 'done' | 'skipped'
+    };
+
+    let appState = loadState();
+    let activeSubject = 'All Subjects';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE, statuses: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          statuses: { ...(parsed.statuses || {}) }
+        };
+      } catch (e) {
+        return { ...DEFAULT_STATE, statuses: {} };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota errors in private browsing
+      }
+    }
+
+    function getChapterStatus(chapterId) {
+      return appState.statuses[chapterId] || 'pending';
+    }
+
+    function setChapterStatus(chapterId, newStatus) {
+      appState.statuses[chapterId] = newStatus;
+
+      // Update daily streak when a chapter is marked Done
+      if (newStatus === 'done') {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        if (appState.lastActiveDate !== todayStr) {
+          appState.streakDays = (appState.streakDays || 0) + 1;
+          appState.lastActiveDate = todayStr;
+        }
+      }
+
+      saveState();
+      renderAll();
+      showToast(
+        newStatus === 'done'
+          ? '🎉 Chapter marked Done!'
+          : newStatus === 'skipped'
+          ? '⏭️ Marked Skipped — plan recalculated'
+          : '🔄 Marked Pending'
+      );
+    }
+
+    // =========================================================================
+    // 4. STUDY PRESSURE INDICATOR & PROGRESS CALCULATION
+    // =========================================================================
+    function renderDashboardStats() {
+      // Greeting & Streak
+      document.getElementById('studentGreetingPill').textContent = `Hi, ${appState.studentName || 'Student'}!`;
+      const s = appState.streakDays || 1;
+      document.getElementById('streakDisplay').textContent = `${s} ${s === 1 ? 'Day' : 'Days'} Streak`;
+
+      // Counts
+      const totalChapters = CHAPTERS.length;
+      const doneChapters = CHAPTERS.filter(ch => getChapterStatus(ch.id) === 'done').length;
+      const remainingChapters = totalChapters - doneChapters;
+      const remainingMinutes = CHAPTERS
+        .filter(ch => getChapterStatus(ch.id) !== 'done')
+        .reduce((sum, ch) => sum + (ch.estimatedMinutes || 45), 0);
+
+      // Days left until exam
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const examDate = new Date((appState.examStartDate || '2026-12-28') + 'T00:00:00');
+      const diffMs = examDate - today;
+      const daysLeft = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+
+      const dailyGoal = Math.max(10, Number(appState.dailyStudyMinutes) || 45);
+      const recommendedMins = remainingChapters === 0 ? 0 : Math.ceil(remainingMinutes / daysLeft);
+
+      // Progress Bar
+      const pct = totalChapters === 0 ? 0 : Math.round((doneChapters / totalChapters) * 100);
+      document.getElementById('progressCountText').textContent = `${doneChapters} of ${totalChapters} Chapters Completed`;
+      document.getElementById('progressPercentText').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      document.getElementById('daysLeftStat').textContent = daysLeft;
+      document.getElementById('recommendedMinsStat').textContent = `${recommendedMins}m`;
+
+      // Pressure Indicator Logic
+      const pill = document.getElementById('pressurePill');
+      const summary = document.getElementById('pressureSummary');
+
+      if (remainingChapters === 0) {
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>All Caught Up! 🎉';
+        summary.textContent = 'Every chapter is completed! Use your remaining days for calm revision.';
+      } else if (recommendedMins <= dailyGoal) {
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>On Track';
+        summary.textContent = `${remainingChapters} chapter${remainingChapters > 1 ? 's' : ''} left (${remainingMinutes} mins total). Studying ${recommendedMins} mins/day keeps you comfortably within your ${dailyGoal}-min goal.`;
+      } else if (recommendedMins <= Math.ceil(dailyGoal * 1.3)) {
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>Getting Tight';
+        summary.textContent = `${remainingChapters} chapter${remainingChapters > 1 ? 's' : ''} left. Aim for ${recommendedMins} mins/day (${recommendedMins - dailyGoal} mins above your ${dailyGoal}-min goal) to finish on time.`;
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500"></span>Catch-Up Needed';
+        summary.textContent = `${remainingChapters} chapter${remainingChapters > 1 ? 's' : ''} left with ${daysLeft} day${daysLeft > 1 ? 's' : ''} to go. Try ${recommendedMins} mins/day to clear your backlog before exams.`;
+      }
+    }
+
+    // =========================================================================
+    // 5. SUBJECT FILTERS & CHAPTER CARDS RENDERING
+    // =========================================================================
+    function renderSubjectFilters() {
+      const container = document.getElementById('subjectFilters');
+      container.innerHTML = SUBJECTS.map(subj => {
+        const isActive = subj === activeSubject;
+        const count = subj === 'All Subjects'
+          ? CHAPTERS.length
+          : CHAPTERS.filter(c => c.subject === subj).length;
+
+        return `
+          <button
+            type="button"
+            onclick="selectSubject('${subj}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition border
+              ${isActive
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700'}"
+          >
+            ${subj} <span class="ml-1 text-[11px] opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSubject(subj) {
+      activeSubject = subj;
+      renderSubjectFilters();
+      renderChaptersGrid();
+    }
+
+    function renderChaptersGrid() {
+      const grid = document.getElementById('chaptersGrid');
+      const filtered = activeSubject === 'All Subjects'
+        ? CHAPTERS
+        : CHAPTERS.filter(c => c.subject === activeSubject);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-1 md:col-span-2 bg-white rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center">
+            <div class="text-4xl mb-2">📚</div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-1">
+              No chapters added for ${activeSubject} yet
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-4">
+              Drop a new HTML file into the <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">chapters/</code> folder and add 1 entry to <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-indigo-700">CHAPTERS</code>!
+            </p>
+            <button
+              type="button"
+              onclick="openAddGuideModal()"
+              class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold transition"
+            >
+              + See How to Add a Chapter
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ch => {
+        const status = getChapterStatus(ch.id);
+        const style = SUBJECT_STYLES[ch.subject] || SUBJECT_STYLES.Mathematics;
+        const cardRing = status === 'done'
+          ? 'border-emerald-300 bg-emerald-50/20'
+          : status === 'skipped'
+          ? 'border-amber-300 bg-amber-50/20'
+          : 'border-slate-200 bg-white';
+
+        return `
+          <article class="rounded-2xl border-2 ${cardRing} shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
+            <div>
+              <!-- Top Meta Row -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${style.pill}">
+                    <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+                    ${ch.subject}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                    Chapter ${ch.chapterNumber}
+                  </span>
+                </div>
+                <span class="text-xs font-semibold text-slate-500 shrink-0">⏱ ${ch.estimatedMinutes} mins</span>
+              </div>
+
+              <!-- Title & Description -->
+              <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-1.5">
+                ${ch.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3.5">
+                ${ch.description}
+              </p>
+
+              <!-- Feature Tags -->
+              <div class="flex flex-wrap gap-1.5">
+                ${ch.tags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Action Area -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <a
+                href="${ch.file}"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-bold shadow-sm transition"
+              >
+                <span>Start Chapter</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+
+              <!-- Quick Status Selector -->
+              <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Chapter Status">
+                <button
+                  type="button"
+                  onclick="setChapterStatus('${ch.id}', 'pending')"
+                  class="py-1.5 rounded-lg text-xs font-bold transition border
+                    ${status === 'pending'
+                      ? 'bg-slate-800 text-white border-slate-800'
+                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}"
+                >
+                  Pending
+                </button>
+                <button
+                  type="button"
+                  onclick="setChapterStatus('${ch.id}', 'done')"
+                  class="py-1.5 rounded-lg text-xs font-bold transition border
+                    ${status === 'done'
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'}"
+                >
+                  Done ✓
+                </button>
+                <button
+                  type="button"
+                  onclick="setChapterStatus('${ch.id}', 'skipped')"
+                  class="py-1.5 rounded-lg text-xs font-bold transition border
+                    ${status === 'skipped'
+                      ? 'bg-amber-500 text-white border-amber-500'
+                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-700'}"
+                >
+                  Skipped
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. MODALS & CLIPBOARD HELPERS
+    // =========================================================================
+    function openPlanModal() {
+      document.getElementById('inputStudentName').value = appState.studentName || 'Student';
+      document.getElementById('inputExamDate').value = appState.examStartDate || '2026-12-28';
+      document.getElementById('inputDailyMins').value = appState.dailyStudyMinutes || 45;
+      const modal = document.getElementById('planModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePlanModal() {
+      const modal = document.getElementById('planModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function savePlanSettings(event) {
+      event.preventDefault();
+      appState.studentName = document.getElementById('inputStudentName').value.trim() || 'Student';
+      appState.examStartDate = document.getElementById('inputExamDate').value || '2026-12-28';
+      appState.dailyStudyMinutes = Math.max(10, Number(document.getElementById('inputDailyMins').value) || 45);
+      saveState();
+      closePlanModal();
+      renderDashboardStats();
+      showToast('✅ Study Plan updated!');
+    }
+
+    function openAddGuideModal() {
+      const modal = document.getElementById('addGuideModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddGuideModal() {
+      const modal = document.getElementById('addGuideModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // iFrame-safe clipboard copy using document.execCommand('copy')
+    function copyChapterTemplate() {
+      const text = document.getElementById('chapterTemplateCode').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'absolute';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('copySnippetBtn');
+        btn.textContent = '✅ Copied!';
+        showToast('📋 Snippet copied to clipboard!');
+        setTimeout(() => { btn.textContent = '📋 Copy Snippet'; }, 2000);
+      } catch (e) {
+        showToast('Select the text above and press Ctrl+C / Cmd+C');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function renderAll() {
+      renderDashboardStats();
+      renderSubjectFilters();
+      renderChaptersGrid();
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
