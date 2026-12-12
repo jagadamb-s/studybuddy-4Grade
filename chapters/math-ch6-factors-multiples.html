@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBuddy Studio: Chapter 6 — Factors and Multiples (Grade 4 Maths)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-friendly Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-hand: 'Patrick Hand', cursive;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #fefce8 0%, #eef2ff 50%, #ecfdf5 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-hand {
+      font-family: var(--font-hand);
+    }
+
+    /* Smooth Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+      70% { transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes mascotTalk {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.45); }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      animation: popIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-slide {
+      opacity: 0;
+      animation: slideUp 0.42s ease-out forwards;
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    .mascot-talking .owl-beak {
+      transform-origin: center;
+      animation: mascotTalk 0.28s infinite;
+    }
+
+    /* Ruled Notebook Paper */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+      background-size: 100% 32px;
+      border-left: 5px solid #f43f5e;
+    }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .highlight-green {
+      background: linear-gradient(120deg, #bbf7d0 0%, #bbf7d0 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Clean Print Styles for Topper's Notebook */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      #tab-notebook {
+        display: flex !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .notebook-paper {
+        background-image: none !important;
+        box-shadow: none !important;
+        border-left: 3px solid #f43f5e !important;
+        padding: 12px 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="mainCard" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-indigo-200 overflow-hidden flex flex-col">
+
+    <!-- ==================== HEADER & 3-TAB NAVIGATION ==================== -->
+    <header class="no-print bg-gradient-to-r from-indigo-600 via-indigo-700 to-emerald-600 text-white px-4 py-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-inner">
+            🦉
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-extrabold text-emerald-200">StudyBuddy Studio</p>
+            <h1 class="text-lg sm:text-2xl font-bold tracking-wide leading-tight">
+              Chapter 6: Factors and Multiples — Grade 4
+            </h1>
+          </div>
+        </div>
+
+        <!-- Live Star Counter -->
+        <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">⭐</span>
+            <span id="starCount" class="font-display font-bold text-xl">0</span>
+          </div>
+          <div class="text-xs font-extrabold text-indigo-100 leading-tight">
+            <div>Stars Earned</div>
+            <div id="totalSolvedHeader" class="text-amber-200">0 Solved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Large Pill Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2">
+        <button id="nav-video" onclick="switchMainTab('video')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md">
+          🎬 Watch Video Lesson
+        </button>
+        <button id="nav-practice" onclick="switchMainTab('practice')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          ✏️ Practice ALL Exercises (6A–6E)
+        </button>
+        <button id="nav-notebook" onclick="switchMainTab('notebook')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          📓 Topper's Notebook (Print)
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: WATCH VIDEO LESSON (9 CALM, KID-PACED ANIMATED SCENES)       -->
+    <!-- =================================================================== -->
+    <section id="tab-video" class="no-print flex flex-col">
+      <!-- Progress Bar & Scene Dots -->
+      <div class="bg-indigo-50/90 px-4 py-3 border-b border-indigo-100">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-extrabold text-indigo-700 mb-1.5">
+            <span id="sceneProgressLabel">Scene 1 of 9</span>
+            <span id="statusPill" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 hidden">🔊 Speaking calmly...</span>
+          </div>
+          <div class="w-full h-2 bg-indigo-200/70 rounded-full overflow-hidden mb-2.5">
+            <div id="videoProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 11%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1" id="sceneDotsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Animated Stage -->
+      <div class="relative bg-gradient-to-b from-amber-50/40 via-white to-indigo-50/40 min-h-[430px] flex flex-col justify-between p-4 sm:p-6">
+        <div id="sceneStage" class="flex-1 flex flex-col items-center justify-center w-full"></div>
+
+        <!-- Professor Hoot Mascot + Speech Bubble -->
+        <div class="mt-4 pt-3 border-t border-indigo-100 flex items-end gap-3 sm:gap-4">
+          <div id="mascotWrapper" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 anim-float">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#4F46E5"/>
+              <ellipse cx="50" cy="66" rx="22" ry="23" fill="#E0E7FF"/>
+              <polygon points="22,30 30,14 40,26" fill="#4338CA"/>
+              <polygon points="78,30 70,14 60,26" fill="#4338CA"/>
+              <circle cx="37" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="63" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="38" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="62" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="40" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="64" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="37" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="63" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="49" y1="44" x2="51" y2="44" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon class="owl-beak" points="45,52 55,52 50,61" fill="#F59E0B"/>
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B"/>
+              <line x1="70" y1="22" x2="76" y2="34" stroke="#FACC15" stroke-width="2.5"/>
+              <circle cx="76" cy="35" r="3" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div class="flex-1 bg-white border-2 border-indigo-200 rounded-2xl rounded-bl-sm p-3.5 sm:p-4 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-500 mb-1">
+              Professor Hoot Says:
+            </p>
+            <p id="narrationText" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls Bar -->
+      <footer class="bg-slate-900 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" onclick="prevScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            ← <span class="hidden sm:inline">Back</span>
+          </button>
+          <button id="btnPlayPause" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-2">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="btnNext" onclick="nextScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            <span class="hidden sm:inline">Next</span> →
+          </button>
+          <button onclick="replayScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm" title="Replay Scene">
+            ↺
+          </button>
+        </div>
+
+        <!-- Speed Selector + Voice Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700 text-xs font-bold">
+            <button id="spd-065" onclick="setSpeechSpeed(0.65)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.65x Slow</button>
+            <button id="spd-078" onclick="setSpeechSpeed(0.78)" class="px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white">0.78x Kid</button>
+            <button id="spd-095" onclick="setSpeechSpeed(0.95)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.95x Normal</button>
+          </div>
+          <button id="btnVoice" onclick="toggleVoice()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">Voice ON</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PRACTICE ALL EXERCISES (6A–6E) — 100% TEXTBOOK COVERAGE      -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="no-print hidden flex-col p-4 sm:p-6 bg-slate-50/70 min-h-[520px]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700">
+            ✏️ Practice ALL Textbook Exercises (6A–6E)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Every single question and sub-part from pages 73–82! Use 💡 Hint anytime.
+          </p>
+        </div>
+        <div class="bg-emerald-100 border-2 border-emerald-300 text-emerald-800 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          Solved <span id="exerciseProgressCount">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Exercise Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-5" id="exerciseSubTabs"></div>
+
+      <!-- Active Exercise Questions -->
+      <div id="exerciseContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TOPPER'S NOTEBOOK (PRINTABLE REVISION SHEET)                 -->
+    <!-- =================================================================== -->
+    <section id="tab-notebook" class="hidden flex-col p-4 sm:p-6 bg-amber-50/30">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700">
+            📓 Topper's Notebook — Chapter 6: Factors &amp; Multiples
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Complete ruled revision sheet with Divisibility Rules, Remember boxes, and Exam Traps.
+          </p>
+        </div>
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-md active:scale-95 transition flex items-center gap-2">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+
+      <!-- Ruled Notebook Paper -->
+      <div class="notebook-paper rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-800">
+        <div class="border-b-2 border-indigo-200 pb-3 flex flex-wrap justify-between items-end gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-500">Grade 4 Mathematics • Pages 73–82</p>
+            <h3 class="text-2xl sm:text-3xl font-hand font-bold text-indigo-800">Chapter 6: Factors &amp; Multiples — Topper's Revision Sheet</h3>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full border border-amber-300">
+            100% Textbook Coverage
+          </span>
+        </div>
+
+        <!-- Sticky Note Memory Trick -->
+        <div class="bg-yellow-100 border-2 border-yellow-300 rounded-2xl p-4 shadow-sm">
+          <h4 class="font-display font-bold text-amber-900 text-base mb-1">📌 Sticky-Note Memory Trick: Factors vs. Multiples</h4>
+          <p class="text-sm font-bold text-amber-950">
+            <strong>F</strong>actors are <strong>F</strong>ew (limited) and <strong>≤</strong> the number! &nbsp;|&nbsp;
+            <strong>M</strong>ultiples are <strong>M</strong>any (unlimited, like times tables) and <strong>≥</strong> the number!
+          </p>
+        </div>
+
+        <!-- 1. Multiples, LCM, Even & Odd -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white/90 border border-indigo-200 rounded-xl p-4">
+            <h4 class="font-display font-bold text-base text-indigo-700 mb-1.5">1. Multiples &amp; LCM</h4>
+            <ul class="list-disc pl-5 space-y-1 text-sm font-semibold">
+              <li><span class="highlight-yellow">Check if a number is a multiple:</span> Divide larger by smaller. If remainder = 0, YES! (48 ÷ 6 = 8 R 0).</li>
+              <li><strong>LCM (Least Common Multiple):</strong> The smallest non-zero common multiple of two or more numbers (LCM of 2 &amp; 4 = 4).</li>
+              <li><strong>Even Multiples:</strong> Multiply by 2, 4, 6, 8, 10... (end in 0, 2, 4, 6, 8).</li>
+              <li><strong>Odd Multiples:</strong> Multiply by 1, 3, 5, 7, 9... (end in 1, 3, 5, 7, 9).</li>
+            </ul>
+          </div>
+
+          <div class="bg-white/90 border border-emerald-200 rounded-xl p-4">
+            <h4 class="font-display font-bold text-base text-emerald-700 mb-1.5">2. Five Important Facts About Factors</h4>
+            <ul class="list-disc pl-5 space-y-1 text-sm font-semibold">
+              <li>A number is its own <strong>largest factor</strong> (e.g., 29 is the largest factor of 29).</li>
+              <li><strong>1</strong> is a factor of <strong>all</strong> numbers.</li>
+              <li>A number has a <strong>limited</strong> number of factors.</li>
+              <li>Every factor is <strong>less than or equal to</strong> the number.</li>
+              <li><strong>1</strong> is the only number with just <strong>one</strong> factor.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Prime, Composite & Remember Box -->
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-sky-800 mb-2">3. Prime, Composite &amp; Special Numbers (Remember Box)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-semibold">
+            <div>• <strong>Prime Numbers:</strong> Exactly 2 factors (1 and itself): 2, 3, 5, 7, 11, 13, 17, 19.</div>
+            <div>• <strong>Composite Numbers:</strong> More than 2 factors: 4, 8, 9, 12, 15.</div>
+            <div>• <span class="highlight-yellow"><strong>2</strong> is the smallest &amp; ONLY even prime number!</span></div>
+            <div>• <span class="highlight-green"><strong>1</strong> is a <strong>unique number</strong> (neither prime nor composite).</span></div>
+            <div>• <strong>Consecutive Primes:</strong> 2 and 3.</div>
+            <div>• <strong>Twin Primes:</strong> Primes with 1 composite between them (3 &amp; 5, 5 &amp; 7, 11 &amp; 13).</div>
+            <div class="sm:col-span-2">• <strong>Co-Prime Numbers:</strong> Two numbers with <strong>1</strong> as their ONLY common factor (e.g., 4 and 9).</div>
+          </div>
+        </div>
+
+        <!-- 4. HCF & Relationship with LCM -->
+        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-indigo-800 mb-1.5">4. HCF &amp; Magic Relationship Between HCF and LCM</h4>
+          <p class="text-sm font-semibold mb-1.5">
+            <strong>HCF (Highest Common Factor):</strong> Largest common factor of given numbers. Find by <em>Listing Common Factors</em> (12 &amp; 15 → 3) or <em>Prime Factorisation</em> (16 &amp; 24 → 2 × 2 × 2 = 8).
+          </p>
+          <div class="bg-emerald-600 text-white rounded-xl px-4 py-2 text-center font-display font-bold text-sm sm:text-base my-2">
+            HCF × LCM = Product of the two numbers
+          </div>
+          <p class="text-sm font-bold text-indigo-900">
+            ⚡ <strong>Super Shortcut:</strong> If one number is a factor of the other (e.g., 9 and 27), the <strong>smaller number (9) is the HCF</strong> and the <strong>bigger number (27) is the LCM</strong>!
+          </p>
+        </div>
+
+        <!-- 5. Complete Divisibility Rules Table -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-700 mb-2">5. Complete Tests of Divisibility Table (Page 82)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-indigo-700 text-white font-display">
+                  <th class="p-2.5 border border-indigo-600 w-24">Divisible by</th>
+                  <th class="p-2.5 border border-indigo-600">Rule</th>
+                  <th class="p-2.5 border border-indigo-600">Textbook Examples</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b border-slate-200"><td class="p-2.5 font-bold text-indigo-700">2</td><td class="p-2.5">Digit in the ones place is 2, 4, 6, 8 or 0.</td><td class="p-2.5">44, 72, 256, 418, 8910</td></tr>
+                <tr class="border-b border-slate-200 bg-slate-50"><td class="p-2.5 font-bold text-indigo-700">3</td><td class="p-2.5">Sum of all the digits is divisible by 3.</td><td class="p-2.5">165 (1+6+5=12), 1239, 519, 5457</td></tr>
+                <tr class="border-b border-slate-200"><td class="p-2.5 font-bold text-indigo-700">4</td><td class="p-2.5">The last two digits are 00 or divisible by 4.</td><td class="p-2.5">408, 2440, 656, 4728</td></tr>
+                <tr class="border-b border-slate-200 bg-slate-50"><td class="p-2.5 font-bold text-indigo-700">5</td><td class="p-2.5">Digit at the ones place is 5 or 0.</td><td class="p-2.5">15, 45, 375, 7930, 9710</td></tr>
+                <tr class="border-b border-slate-200"><td class="p-2.5 font-bold text-indigo-700">6</td><td class="p-2.5">Number is divisible by BOTH 2 and 3.</td><td class="p-2.5">432 (even AND 4+3+2=9)</td></tr>
+                <tr class="border-b border-slate-200 bg-slate-50"><td class="p-2.5 font-bold text-indigo-700">9</td><td class="p-2.5">The sum of the digits is divisible by 9.</td><td class="p-2.5">18, 54, 162, 1170, 1305</td></tr>
+                <tr><td class="p-2.5 font-bold text-indigo-700">10</td><td class="p-2.5">The digit at the ones place is 0.</td><td class="p-2.5">470, 1580, 9010</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Exam Traps -->
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-rose-700 mb-1.5">⚠️ Topper's Exam Traps (Don't Lose Marks!)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-sm font-bold text-rose-900">
+            <li><strong>Trap 1:</strong> The number <strong>6 has 4 factors</strong> (1, 2, 3, and 6) — never forget 1 and the number itself!</li>
+            <li><strong>Trap 2:</strong> 46 is a <strong>multiple</strong> of 23, NOT a factor! (Factors are always ≤ the number.)</li>
+            <li><strong>Trap 3:</strong> <strong>1</strong> is NOT a prime number and NOT a composite number — it is a <em>unique number</em>.</li>
+            <li><strong>Trap 4:</strong> For divisibility by 6, check BOTH 2 (even) AND 3 (digit sum). 45 is divisible by 3, NOT by 2, so NOT by 6!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE & UTILITIES
+    // =========================================================================
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let speechRate = 0.78;
+    let autoAdvanceTimer = null;
+    const earnedStars = new Set();
+
+    function awardStar(key) {
+      if (!earnedStars.has(key)) {
+        earnedStars.add(key);
+        document.getElementById('starCount').textContent = earnedStars.size;
+        updateSolvedHeader();
+        launchConfetti();
+      }
+    }
+
+    function updateSolvedHeader() {
+      const exSolved = Array.from(earnedStars).filter(k => k.startsWith('ex-')).length;
+      document.getElementById('totalSolvedHeader').textContent = `${exSolved} Exercises Solved`;
+      updateActiveExerciseCounter();
+    }
+
+    function switchMainTab(tab) {
+      stopSpeech();
+      setPlayingState(false);
+      ['video', 'practice', 'notebook'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          sec.classList.add('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: 9 ANIMATED VIDEO SCENES
+    // =========================================================================
+    const scenes = [
+      // SCENE 1
+      {
+        short: "Multiples",
+        hasCheckpoint: true,
+        narration: "Welcome to Chapter 6: Factors and Multiples! First, what is a multiple? Multiples are just skip-counting, like your times tables: 6, 12, 18, 24, and so on. To check if a big number is a multiple of a smaller number, divide the larger by the smaller. If the remainder is 0, it IS a multiple! For example, 48 divided by 6 equals 8 with remainder 0. Now test yourself: Is 119 a multiple of 7?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-3 anim-pop">
+              🚀 Scene 1: Multiples &amp; How to Check Them
+            </h2>
+            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-4 mb-4 anim-pop delay-1">
+              <p class="text-xs font-extrabold uppercase text-indigo-500 mb-2">Skip-Counting Multiples of 6</p>
+              <div class="flex flex-wrap justify-center gap-2 mb-3">
+                ${[6,12,18,24,30,36,42,48].map((n,i) => `<span class="px-3 py-1.5 rounded-xl font-display font-bold text-sm ${n===48 ? 'bg-emerald-500 text-white scale-110 shadow' : 'bg-indigo-100 text-indigo-800'}">${n}</span>`).join('')}
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 inline-block text-sm font-bold text-emerald-900">
+                Rule: 48 ÷ 6 = <strong>8</strong> with <strong>Remainder = 0</strong> → So 48 IS a multiple of 6!
+              </div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Is <strong>119</strong> a multiple of <strong>7</strong>? (Hint: 7 × 17 = 119)</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(0, true, this, 'Yes! 119 ÷ 7 = 17 with Remainder 0! ⭐')" class="px-6 py-2 rounded-xl bg-white border-2 border-amber-300 font-display font-bold hover:bg-amber-100">Yes</button>
+                <button onclick="checkScene(0, false, this, 'Try dividing 119 by 7 — it divides cleanly with 0 remainder!')" class="px-6 py-2 rounded-xl bg-white border-2 border-amber-300 font-display font-bold hover:bg-amber-100">No</button>
+              </div>
+              <p id="scene-fb-0" class="mt-2 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 2
+      {
+        short: "LCM",
+        hasCheckpoint: true,
+        narration: "Now let's learn LCM, which stands for Least Common Multiple! Look at the multiples of 2 and 4. The common multiples are 4, 8, 12, and 16. The smallest one is 4, so the LCM of 2 and 4 is 4! Also remember: Even multiples end in 0, 2, 4, 6, or 8, while Odd multiples end in 1, 3, 5, 7, or 9. Now try the checkpoint: What is the LCM of 4 and 6?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              🎯 Scene 2: LCM + Even &amp; Odd Multiples
+            </h2>
+            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3.5 mb-3 anim-pop delay-1 text-left max-w-xl mx-auto">
+              <p class="text-xs font-extrabold text-indigo-600 mb-1">Multiples of 2: 2, <span class="bg-amber-200 px-1.5 rounded-full">4</span>, 6, <span class="bg-amber-200 px-1.5 rounded-full">8</span>, 10, <span class="bg-amber-200 px-1.5 rounded-full">12</span>, 14, <span class="bg-amber-200 px-1.5 rounded-full">16</span>...</p>
+              <p class="text-xs font-extrabold text-emerald-700 mb-2">Multiples of 4: <span class="bg-amber-200 px-1.5 rounded-full">4</span>, <span class="bg-amber-200 px-1.5 rounded-full">8</span>, <span class="bg-amber-200 px-1.5 rounded-full">12</span>, <span class="bg-amber-200 px-1.5 rounded-full">16</span>, 20, 24...</p>
+              <div class="text-center bg-indigo-600 text-white rounded-xl py-1.5 text-xs sm:text-sm font-display font-bold">
+                Smallest Common Multiple (LCM) of 2 and 4 = 4
+              </div>
+              <div class="grid grid-cols-2 gap-2 mt-2.5 text-xs font-bold text-center">
+                <div class="bg-sky-50 border border-sky-200 rounded-lg p-1.5">Even Multiples: × 2,4,6,8,10 (end in 0,2,4,6,8)</div>
+                <div class="bg-purple-50 border border-purple-200 rounded-lg p-1.5">Odd Multiples: × 1,3,5,7,9 (end in 1,3,5,7,9)</div>
+              </div>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: What is the <strong>LCM of 4 and 6</strong>?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(1, false, this, '8 is not a multiple of 6. Try listing 4,8,12 and 6,12!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-display font-bold text-lg">8</button>
+                <button onclick="checkScene(1, true, this, 'Spot on! 12 is the smallest common multiple of 4 and 6! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-display font-bold text-lg">12</button>
+                <button onclick="checkScene(1, false, this, '24 is common, but 12 is smaller!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-display font-bold text-lg">24</button>
+              </div>
+              <p id="scene-fb-1" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 3
+      {
+        short: "Factors",
+        hasCheckpoint: false,
+        narration: "Meet Akshita! She has 16 marbles and wants to arrange them in equal rows. She can make 1 row of 16, 2 rows of 8, 4 rows of 4, 8 rows of 2, or 16 rows of 1. So 1, 2, 4, 8, and 16 are the factors of 16! Remember the 5 golden facts: 1 is a factor of every number, a number is its own largest factor, factors are limited, every factor is less than or equal to the number, and 1 has only one factor.",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              🔵 Scene 3: Factors — Akshita's 16 Marbles
+            </h2>
+            <div class="grid grid-cols-3 gap-2.5 mb-3 max-w-2xl mx-auto">
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-2.5 anim-pop delay-1">
+                <p class="text-xs font-extrabold text-amber-800 mb-1">2 × 8 = 16</p>
+                <div class="text-sky-600 text-xs leading-tight tracking-widest">●●●●●●●●<br/>●●●●●●●●</div>
+              </div>
+              <div class="bg-orange-50 border-2 border-orange-200 rounded-xl p-2.5 anim-pop delay-2">
+                <p class="text-xs font-extrabold text-orange-800 mb-1">4 × 4 = 16</p>
+                <div class="text-sky-600 text-xs leading-tight tracking-widest">●●●●<br/>●●●●<br/>●●●●<br/>●●●●</div>
+              </div>
+              <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-2.5 anim-pop delay-3">
+                <p class="text-xs font-extrabold text-yellow-800 mb-1">1 × 16 = 16</p>
+                <div class="text-sky-600 text-[10px] leading-tight">●●●●●●●●●●●●●●●●</div>
+                <p class="text-[11px] font-bold text-slate-600 mt-1">Also 8×2 &amp; 16×1</p>
+              </div>
+            </div>
+            <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 text-left text-xs sm:text-sm font-bold text-indigo-950 anim-slide delay-4">
+              <p class="font-display text-indigo-700 mb-1">⭐ 5 Important Facts About Factors:</p>
+              <p>1) <strong>1</strong> is a factor of all numbers. &nbsp; 2) A number is its own <strong>largest factor</strong>. &nbsp; 3) Factors are <strong>limited</strong>. &nbsp; 4) Always <strong>≤</strong> the number. &nbsp; 5) <strong>1</strong> has only 1 factor.</p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 4
+      {
+        short: "Primes",
+        hasCheckpoint: true,
+        narration: "Prime numbers have exactly 2 factors: 1 and themselves—like 2, 3, 5, 7, 11, 13, 17, and 19. Fun Maths Zinger: 2 is the smallest and ONLY even prime number! Composite numbers have more than 2 factors, like 4, 8, 9, 12, and 15. Twin primes have one composite between them, like 3 and 5, or 5 and 7. Co-primes share only 1 as a common factor, like 4 and 9. Now answer: Which number is NEITHER prime nor composite?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              🌟 Scene 4: Prime, Composite, Twin &amp; Co-Primes
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 text-xs sm:text-sm">
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 anim-pop delay-1">
+                <p class="font-display font-bold text-emerald-800">Prime (2 factors)</p>
+                <p class="font-bold text-slate-700 mt-1">2, 3, 5, 7, 11, 13, 17, 19</p>
+                <p class="text-[11px] text-emerald-700 font-extrabold mt-1">💡 2 is the ONLY even prime!</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 anim-pop delay-2">
+                <p class="font-display font-bold text-amber-800">Composite (&gt;2 factors)</p>
+                <p class="font-bold text-slate-700 mt-1">4, 8, 9, 12, 15...</p>
+                <p class="text-[11px] text-amber-700 font-extrabold mt-1">Consecutive Primes: 2 &amp; 3</p>
+              </div>
+              <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3 anim-pop delay-3">
+                <p class="font-display font-bold text-purple-800">Twin &amp; Co-Primes</p>
+                <p class="font-bold text-slate-700 mt-1">Twin: (3,5), (5,7), (11,13)</p>
+                <p class="text-[11px] text-purple-700 font-extrabold mt-1">Co-primes: 4 &amp; 9 (only 1 common)</p>
+              </div>
+            </div>
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 anim-slide delay-4">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Which number is <strong>NEITHER prime nor composite</strong> (a Unique Number)?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(3, true, this, 'Yes! 1 has only one factor, so it is a Unique Number! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-sky-300 font-display font-bold text-lg">1</button>
+                <button onclick="checkScene(3, false, this, '2 is the smallest even prime number!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-sky-300 font-display font-bold text-lg">2</button>
+                <button onclick="checkScene(3, false, this, '4 is a composite number (factors 1, 2, 4).')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-sky-300 font-display font-bold text-lg">4</button>
+              </div>
+              <p id="scene-fb-3" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 5
+      {
+        short: "Factor Tree",
+        hasCheckpoint: true,
+        narration: "Prime factorisation means breaking a composite number into prime numbers! We have two fun methods. In the Factor Tree for 12, split 12 into 4 times 3, circle 3, then split 4 into 2 times 2. So 12 equals 2 × 2 × 3. In the Division Method, keep dividing by the smallest prime until you reach 1! Both give the exact same answer. Now try: What is the prime factorisation of 24?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              🌳 Scene 5: Prime Factorisation (Tree &amp; Division)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 max-w-2xl mx-auto">
+              <div class="bg-white border-2 border-emerald-200 rounded-2xl p-3 anim-pop delay-1">
+                <p class="text-xs font-extrabold text-emerald-700 mb-1">Factor Tree of 12</p>
+                <svg viewBox="0 0 180 110" class="w-40 h-24 mx-auto">
+                  <text x="90" y="18" text-anchor="middle" font-weight="bold" font-size="16" fill="#1E293B">12</text>
+                  <line x1="82" y1="24" x2="55" y2="46" stroke="#64748B" stroke-width="2"/>
+                  <line x1="98" y1="24" x2="125" y2="46" stroke="#64748B" stroke-width="2"/>
+                  <text x="52" y="60" text-anchor="middle" font-weight="bold" font-size="15" fill="#1E293B">4</text>
+                  <circle cx="128" cy="55" r="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+                  <text x="128" y="60" text-anchor="middle" font-weight="bold" font-size="14" fill="#15803D">3</text>
+                  <line x1="46" y1="66" x2="28" y2="86" stroke="#64748B" stroke-width="2"/>
+                  <line x1="58" y1="66" x2="76" y2="86" stroke="#64748B" stroke-width="2"/>
+                  <circle cx="26" cy="94" r="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+                  <text x="26" y="99" text-anchor="middle" font-weight="bold" font-size="14" fill="#15803D">2</text>
+                  <circle cx="78" cy="94" r="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+                  <text x="78" y="99" text-anchor="middle" font-weight="bold" font-size="14" fill="#15803D">2</text>
+                </svg>
+                <p class="text-xs font-bold text-slate-700">12 = 2 × 2 × 3</p>
+              </div>
+              <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3 anim-pop delay-2 flex flex-col justify-center">
+                <p class="text-xs font-extrabold text-indigo-700 mb-1">Division Ladder of 12</p>
+                <div class="inline-grid grid-cols-2 w-24 mx-auto text-sm font-extrabold font-mono border-collapse">
+                  <div class="border-r-2 border-b border-slate-700 pr-2 text-right text-indigo-600">2</div><div class="border-b border-slate-700 pl-2 text-left">12</div>
+                  <div class="border-r-2 border-b border-slate-700 pr-2 text-right text-indigo-600">2</div><div class="border-b border-slate-700 pl-2 text-left">6</div>
+                  <div class="border-r-2 border-b border-slate-700 pr-2 text-right text-indigo-600">3</div><div class="border-b border-slate-700 pl-2 text-left">3</div>
+                  <div class="border-r-2 border-slate-700 pr-2"></div><div class="pl-2 text-left text-emerald-600">1</div>
+                </div>
+                <p class="text-[11px] font-bold text-slate-600 mt-1.5">Prime factors of 30 &amp; 120: <strong>2, 3, 5</strong></p>
+              </div>
+            </div>
+            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: What is the prime factorisation of <strong>24</strong>?</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(4, false, this, '4 is not prime! Break 4 into 2 × 2.')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">2 × 3 × 4</button>
+                <button onclick="checkScene(4, true, this, 'Awesome! 2 × 2 × 2 × 3 = 24, and all are prime! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">2 × 2 × 2 × 3</button>
+                <button onclick="checkScene(4, false, this, '2 × 2 × 3 = 12, not 24.')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">2 × 2 × 3</button>
+              </div>
+              <p id="scene-fb-4" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 6
+      {
+        short: "HCF",
+        hasCheckpoint: false,
+        narration: "Highest Common Factor, or HCF, is the largest factor shared by two or more numbers! Method 1: Listing Common Factors. For 12 and 15, the common factors are 1 and 3, so the HCF is 3. Method 2: Prime Factorisation. For 16 and 24, circle the common prime factors—three 2s! Multiply 2 times 2 times 2 to get HCF equals 8!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-3 anim-pop">
+              👑 Scene 6: Highest Common Factor (HCF)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 anim-pop delay-1">
+                <p class="font-display font-bold text-amber-800 mb-2">Method 1: Listing Common Factors</p>
+                <p class="text-xs sm:text-sm font-bold">Factors of 12: 1, 2, <span class="bg-amber-200 px-1 rounded">3</span>, 4, 6, 12</p>
+                <p class="text-xs sm:text-sm font-bold">Factors of 15: 1, <span class="bg-amber-200 px-1 rounded">3</span>, 5, 15</p>
+                <p class="text-xs sm:text-sm font-bold mt-2 text-amber-900">Common: 1, 3 → <strong>HCF = 3</strong></p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 anim-pop delay-2">
+                <p class="font-display font-bold text-emerald-800 mb-2">Method 2: Prime Factorisation</p>
+                <p class="text-xs sm:text-sm font-bold">16 = <span class="bg-emerald-200 px-1 rounded">2 × 2 × 2</span> × 2</p>
+                <p class="text-xs sm:text-sm font-bold">24 = <span class="bg-emerald-200 px-1 rounded">2 × 2 × 2</span> × 3</p>
+                <p class="text-xs sm:text-sm font-bold mt-2 text-emerald-900">HCF = 2 × 2 × 2 = <strong>8</strong></p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 7
+      {
+        short: "HCF×LCM",
+        hasCheckpoint: true,
+        narration: "Here is a magic formula! HCF times LCM always equals the Product of the two numbers. For 8 and 12: 8 times 12 is 96, and their HCF 4 times their LCM 24 is also 96! Even better—here is the Super Shortcut: if one number is a factor of the other, like 9 and 27, the smaller number 9 is the HCF, and the bigger number 27 is the LCM! Now try: For 56 and 7, what are the HCF and LCM?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              🪄 Scene 7: Magic Relationship Between HCF &amp; LCM
+            </h2>
+            <div class="bg-indigo-600 text-white rounded-2xl px-5 py-3 inline-block font-display font-bold text-base sm:text-lg shadow-md mb-3 anim-pop delay-1">
+              HCF × LCM = Product of the two numbers
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-xs sm:text-sm font-bold">
+              <div class="bg-white border-2 border-indigo-200 rounded-xl p-3 anim-slide delay-2">
+                Example (8 &amp; 12): 8 × 12 = <strong>96</strong><br/>HCF (4) × LCM (24) = <strong>96</strong> ✅
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3 anim-slide delay-2">
+                ⚡ <strong>Super Shortcut (9 &amp; 27):</strong><br/>9 is a factor of 27 → HCF = <strong>9</strong>, LCM = <strong>27</strong>!
+              </div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: For <strong>56 and 7</strong> (7 is a factor of 56), what are HCF and LCM?</p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="checkScene(6, true, this, 'Yes! Smaller (7) = HCF, Bigger (56) = LCM! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">HCF = 7, LCM = 56</button>
+                <button onclick="checkScene(6, false, this, 'Remember: HCF is the smaller number, LCM is the bigger number!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">HCF = 56, LCM = 7</button>
+              </div>
+              <p id="scene-fb-6" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 8
+      {
+        short: "Divisibility",
+        hasCheckpoint: true,
+        narration: "Tests of Divisibility let you check if a number divides cleanly WITHOUT actually dividing! By 2: ends in 0, 2, 4, 6, or 8. By 3: digit sum is divisible by 3. By 4: last two digits are 00 or divisible by 4. By 5: ends in 0 or 5. By 6: divisible by BOTH 2 and 3. By 9: digit sum is divisible by 9. By 10: ends in 0! Now test yourself: Is 708 divisible by 6?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              🔍 Scene 8: Tests of Divisibility (2, 3, 4, 5, 6, 9, 10)
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-xs font-bold anim-pop delay-1">
+              <div class="bg-sky-50 border border-sky-200 rounded-xl p-2"><span class="text-sky-700 font-display text-sm">By 2:</span> Ones: 0,2,4,6,8</div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><span class="text-emerald-700 font-display text-sm">By 3:</span> Digit sum ÷ 3</div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-2"><span class="text-amber-700 font-display text-sm">By 4:</span> Last 2 digits 00 or ÷ 4</div>
+              <div class="bg-purple-50 border border-purple-200 rounded-xl p-2"><span class="text-purple-700 font-display text-sm">By 5:</span> Ones: 0 or 5</div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2"><span class="text-rose-700 font-display text-sm">By 6:</span> Both 2 AND 3</div>
+              <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2"><span class="text-indigo-700 font-display text-sm">By 9:</span> Digit sum ÷ 9</div>
+              <div class="bg-teal-50 border border-teal-200 rounded-xl p-2 col-span-2"><span class="text-teal-700 font-display text-sm">By 10:</span> Ones place is 0</div>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Is <strong>708</strong> divisible by <strong>6</strong>? (Check 2 and 3!)</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(7, true, this, 'Yes! 708 is even (÷2) AND 7+0+8 = 15 (÷3), so it IS divisible by 6! ⭐')" class="px-6 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-display font-bold">Yes</button>
+                <button onclick="checkScene(7, false, this, 'Check again: 708 ends in 8 (even) and 7+0+8 = 15 (divisible by 3)!')" class="px-6 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-display font-bold">No</button>
+              </div>
+              <p id="scene-fb-7" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 9
+      {
+        short: "Mastered!",
+        hasCheckpoint: false,
+        narration: "Hooray! You have mastered all concepts in Chapter 6: Factors and Multiples! Now jump into the Practice ALL Exercises tab to solve Exercises 6A through 6E, or open Topper's Notebook to print your revision sheet!",
+        render: () => `
+          <div class="w-full max-w-xl text-center py-4 anim-pop">
+            <div class="text-6xl mb-3">🏆🎉⭐</div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-indigo-700 mb-2">
+              Chapter 6 Mastered!
+            </h2>
+            <p class="text-slate-600 font-bold mb-5">
+              You finished all 9 scenes! Ready to conquer every single question in Exercises 6A–6E?
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="switchMainTab('practice')" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold shadow-lg transition">
+                ✏️ Practice ALL Exercises (6A–6E)
+              </button>
+              <button onclick="switchMainTab('notebook')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-lg transition">
+                📓 Open Topper's Notebook
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIDEO PLAYER ENGINE
+    // =========================================================================
+    function renderSceneDots() {
+      const container = document.getElementById('sceneDotsContainer');
+      container.innerHTML = scenes.map((s, idx) => {
+        const active = idx === currentSceneIndex;
+        const done = idx < currentSceneIndex;
+        return `
+          <button onclick="loadScene(${idx}, isPlaying)" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-display font-bold text-xs transition-all
+              ${active ? 'bg-indigo-600 text-white scale-110 ring-4 ring-indigo-200' :
+                done ? 'bg-emerald-500 text-white' : 'bg-white text-slate-500 border-2 border-slate-200'}">
+              ${done ? '✓' : idx + 1}
+            </div>
+            <span class="hidden md:block text-[10px] font-extrabold mt-0.5 ${active ? 'text-indigo-700' : 'text-slate-500'}">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadScene(idx, autoSpeak = false) {
+      clearTimeout(autoAdvanceTimer);
+      stopSpeech();
+      currentSceneIndex = idx;
+      const scene = scenes[idx];
+
+      document.getElementById('sceneProgressLabel').textContent = `Scene ${idx + 1} of ${scenes.length}`;
+      document.getElementById('videoProgressBar').style.width = `${Math.round(((idx + 1) / scenes.length) * 100)}%`;
+      document.getElementById('sceneStage').innerHTML = scene.render();
+      document.getElementById('narrationText').textContent = scene.narration;
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === scenes.length - 1;
+      renderSceneDots();
+
+      if (idx === scenes.length - 1) launchConfetti();
+      if (autoSpeak || isPlaying) narrateScene();
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('mascotWrapper').classList.remove('mascot-talking');
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      ['065', '078', '095'].forEach(k => {
+        document.getElementById(`spd-${k}`).className = 'px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white';
+      });
+      const key = rate === 0.65 ? '065' : rate === 0.78 ? '078' : '095';
+      document.getElementById(`spd-${key}`).className = 'px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white';
+      if (isPlaying) narrateScene();
+    }
+
+    function narrateScene() {
+      const scene = scenes[currentSceneIndex];
+      const mascot = document.getElementById('mascotWrapper');
+      const pill = document.getElementById('statusPill');
+
+      if (isPlaying) {
+        pill.classList.remove('hidden');
+        pill.textContent = scene.hasCheckpoint ? '⏸ Pauses for Checkpoint' : `🔊 Speaking (${speechRate}x)...`;
+      }
+
+      const onDone = () => {
+        mascot.classList.remove('mascot-talking');
+        if (!isPlaying) return;
+        if (scene.hasCheckpoint && !earnedStars.has(`scene-${currentSceneIndex}`)) {
+          pill.textContent = '👇 Tap your answer!';
+          return;
+        }
+        if (currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1300);
+        } else {
+          setPlayingState(false);
+        }
+      };
+
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(scene.narration);
+          u.rate = speechRate;
+          u.pitch = 1.03;
+          u.onstart = () => mascot.classList.add('mascot-talking');
+          u.onend = onDone;
+          u.onerror = onDone;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          autoAdvanceTimer = setTimeout(onDone, 6500);
+        }
+      } else {
+        autoAdvanceTimer = setTimeout(onDone, 6500);
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      document.getElementById('playIcon').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play';
+      const pill = document.getElementById('statusPill');
+      if (isPlaying) pill.classList.remove('hidden');
+      else { pill.classList.add('hidden'); clearTimeout(autoAdvanceTimer); stopSpeech(); }
+    }
+
+    function togglePlay() { if (isPlaying) setPlayingState(false); else { setPlayingState(true); narrateScene(); } }
+    function prevScene() { if (currentSceneIndex > 0) loadScene(currentSceneIndex - 1, isPlaying); }
+    function nextScene() { if (currentSceneIndex < scenes.length - 1) loadScene(currentSceneIndex + 1, isPlaying); }
+    function replayScene() { loadScene(currentSceneIndex, true); }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
+      if (!voiceEnabled) stopSpeech();
+    }
+
+    function checkScene(sceneIdx, ok, btn, msg) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (ok) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-emerald-700';
+        fb.textContent = msg;
+        awardStar(`scene-${sceneIdx}`);
+        if (isPlaying && currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1700);
+        }
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = msg;
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: 100% COMPLETE EXERCISES 6A–6E DATA
+    // =========================================================================
+    const exercisesData = {
+      '6A': {
+        label: 'Exercise 6A',
+        page: 'Page 73',
+        groups: [
+          {
+            title: '1. Circle the multiples of 5.',
+            items: [
+              { id: '6a-q1', type: 'chips', prompt: 'Tap ALL numbers that are multiples of 5:', chips: [14,15,33,81,25,30,71,45,52,60], answer: [15,25,30,45,60], hint: 'Multiples of 5 always end in 0 or 5!' }
+            ]
+          },
+          {
+            title: '2. Find the first 4 multiples of the following numbers.',
+            items: [
+              { id: '6a-q2a', type: 'text', prompt: 'a) 8', answer: '8, 16, 24, 32', hint: 'Multiply 8 by 1, 2, 3, and 4.' },
+              { id: '6a-q2b', type: 'text', prompt: 'b) 11', answer: '11, 22, 33, 44', hint: 'Multiply 11 by 1, 2, 3, and 4.' },
+              { id: '6a-q2c', type: 'text', prompt: 'c) 9', answer: '9, 18, 27, 36', hint: 'Multiply 9 by 1, 2, 3, and 4.' },
+              { id: '6a-q2d', type: 'text', prompt: 'd) 15', answer: '15, 30, 45, 60', hint: 'Multiply 15 by 1, 2, 3, and 4.' },
+              { id: '6a-q2e', type: 'text', prompt: 'e) 7', answer: '7, 14, 21, 28', hint: 'Multiply 7 by 1, 2, 3, and 4.' },
+              { id: '6a-q2f', type: 'text', prompt: 'f) 6', answer: '6, 12, 18, 24', hint: 'Multiply 6 by 1, 2, 3, and 4.' },
+              { id: '6a-q2g', type: 'text', prompt: 'g) 13', answer: '13, 26, 39, 52', hint: 'Multiply 13 by 1, 2, 3, and 4.' },
+              { id: '6a-q2h', type: 'text', prompt: 'h) 17', answer: '17, 34, 51, 68', hint: 'Multiply 17 by 1, 2, 3, and 4.' },
+              { id: '6a-q2i', type: 'text', prompt: 'i) 19', answer: '19, 38, 57, 76', hint: 'Multiply 19 by 1, 2, 3, and 4.' },
+              { id: '6a-q2j', type: 'text', prompt: 'j) 25', answer: '25, 50, 75, 100', hint: 'Multiply 25 by 1, 2, 3, and 4.' }
+            ]
+          },
+          {
+            title: '3. Tick (✓) the pairs in which the larger number is a multiple of the smaller one.',
+            items: [
+              { id: '6a-q3a', type: 'yn', prompt: 'a) 7, 119', answer: 'Yes', hint: '119 ÷ 7 = 17 with remainder 0.' },
+              { id: '6a-q3b', type: 'yn', prompt: 'b) 142, 4', answer: 'No', hint: '142 ÷ 4 = 35 with remainder 2.' },
+              { id: '6a-q3c', type: 'yn', prompt: 'c) 28, 3', answer: 'No', hint: '28 ÷ 3 = 9 with remainder 1.' },
+              { id: '6a-q3d', type: 'yn', prompt: 'd) 14, 112', answer: 'Yes', hint: '112 ÷ 14 = 8 with remainder 0.' },
+              { id: '6a-q3e', type: 'yn', prompt: 'e) 19, 115', answer: 'No', hint: '115 ÷ 19 = 6 with remainder 1.' }
+            ]
+          },
+          {
+            title: '4. Circle the multiples of 7.',
+            items: [
+              { id: '6a-q4', type: 'chips', prompt: 'Tap ALL multiples of 7:', chips: [12,45,56,72,35,87,84,48,21,30], answer: [56,35,84,21], hint: 'Check which numbers divide cleanly by 7 (7×3=21, 7×5=35, 7×8=56, 7×12=84).' }
+            ]
+          },
+          {
+            title: '5. Circle the multiples of 13.',
+            items: [
+              { id: '6a-q5', type: 'chips', prompt: 'Tap ALL multiples of 13:', chips: [39,25,54,68,78,114,117,93,156,42], answer: [39,78,117,156], hint: '13×3=39, 13×6=78, 13×9=117, 13×12=156.' }
+            ]
+          },
+          {
+            title: '6. Write the following:',
+            items: [
+              { id: '6a-q6a', type: 'text', prompt: 'a) 5th multiple of 19', answer: '95', hint: '19 × 5 = 95.' },
+              { id: '6a-q6b', type: 'text', prompt: 'b) Multiples of 7 that are less than 30', answer: '7, 14, 21, 28', hint: '7×1=7, 7×2=14, 7×3=21, 7×4=28 (next is 35, too big).' },
+              { id: '6a-q6c', type: 'text', prompt: 'c) Multiples of 4 between 30 and 60', answer: '32, 36, 40, 44, 48, 52, 56', hint: 'Start at 4×8=32 and stop before 60 at 56.' },
+              { id: '6a-q6d', type: 'text', prompt: 'd) Multiples of 14 that are less than 100', answer: '14, 28, 42, 56, 70, 84, 98', hint: '14×1 up to 14×7 = 98.' }
+            ]
+          },
+          {
+            title: '7. Complete the following sequences (write the next 5 numbers):',
+            items: [
+              { id: '6a-q7a', type: 'text', prompt: 'a) 4, 8, 12, ... (next 5)', answer: '16, 20, 24, 28, 32', hint: 'Keep adding 4 each time.' },
+              { id: '6a-q7b', type: 'text', prompt: 'b) 7, 14, 21, ... (next 5)', answer: '28, 35, 42, 49, 56', hint: 'Keep adding 7 each time.' },
+              { id: '6a-q7c', type: 'text', prompt: 'c) 9, 18, 27, ... (next 5)', answer: '36, 45, 54, 63, 72', hint: 'Keep adding 9 each time.' }
+            ]
+          }
+        ]
+      },
+
+      '6B': {
+        label: 'Exercise 6B',
+        page: 'Pages 74–75',
+        groups: [
+          {
+            title: '1. Write the first three common multiples of:',
+            items: [
+              { id: '6b-q1a', type: 'text', prompt: 'a) 4 and 6', answer: '12, 24, 36', hint: 'LCM is 12, so first three are 12×1, 12×2, 12×3.' },
+              { id: '6b-q1b', type: 'text', prompt: 'b) 7 and 8', answer: '56, 112, 168', hint: 'LCM is 56, so 56, 112, 168.' },
+              { id: '6b-q1c', type: 'text', prompt: 'c) 5 and 10', answer: '10, 20, 30', hint: 'LCM is 10, so 10, 20, 30.' },
+              { id: '6b-q1d', type: 'text', prompt: 'd) 2 and 3', answer: '6, 12, 18', hint: 'LCM is 6, so 6, 12, 18.' }
+            ]
+          },
+          {
+            title: '2. Find if the bigger number is a multiple of the smaller number.',
+            items: [
+              { id: '6b-q2a', type: 'yn', prompt: 'a) 56, 7', answer: 'Yes', hint: '56 ÷ 7 = 8 R 0.' },
+              { id: '6b-q2b', type: 'yn', prompt: 'b) 72, 5', answer: 'No', hint: '72 does not end in 0 or 5.' },
+              { id: '6b-q2c', type: 'yn', prompt: 'c) 81, 3', answer: 'Yes', hint: '81 ÷ 3 = 27 R 0.' },
+              { id: '6b-q2d', type: 'yn', prompt: 'd) 125, 6', answer: 'No', hint: '125 is odd, so it cannot be a multiple of 6.' }
+            ]
+          },
+          {
+            title: '3. Write the first five even multiples of:',
+            items: [
+              { id: '6b-q3a', type: 'text', prompt: 'a) 5', answer: '10, 20, 30, 40, 50', hint: 'Multiply 5 by 2, 4, 6, 8, 10.' },
+              { id: '6b-q3b', type: 'text', prompt: 'b) 3', answer: '6, 12, 18, 24, 30', hint: 'Multiply 3 by 2, 4, 6, 8, 10.' },
+              { id: '6b-q3c', type: 'text', prompt: 'c) 11', answer: '22, 44, 66, 88, 110', hint: 'Multiply 11 by 2, 4, 6, 8, 10.' },
+              { id: '6b-q3d', type: 'text', prompt: 'd) 15', answer: '30, 60, 90, 120, 150', hint: 'Multiply 15 by 2, 4, 6, 8, 10.' },
+              { id: '6b-q3e', type: 'text', prompt: 'e) 19', answer: '38, 76, 114, 152, 190', hint: 'Multiply 19 by 2, 4, 6, 8, 10.' },
+              { id: '6b-q3f', type: 'text', prompt: 'f) 25', answer: '50, 100, 150, 200, 250', hint: 'Multiply 25 by 2, 4, 6, 8, 10.' }
+            ]
+          },
+          {
+            title: '4. Write the first five odd multiples of:',
+            items: [
+              { id: '6b-q4a', type: 'text', prompt: 'a) 7', answer: '7, 21, 35, 49, 63', hint: 'Multiply 7 by 1, 3, 5, 7, 9.' },
+              { id: '6b-q4b', type: 'text', prompt: 'b) 13', answer: '13, 39, 65, 91, 117', hint: 'Multiply 13 by 1, 3, 5, 7, 9.' },
+              { id: '6b-q4c', type: 'text', prompt: 'c) 21', answer: '21, 63, 105, 147, 189', hint: 'Multiply 21 by 1, 3, 5, 7, 9.' },
+              { id: '6b-q4d', type: 'text', prompt: 'd) 17', answer: '17, 51, 85, 119, 153', hint: 'Multiply 17 by 1, 3, 5, 7, 9.' },
+              { id: '6b-q4e', type: 'text', prompt: 'e) 23', answer: '23, 69, 115, 161, 207', hint: 'Multiply 23 by 1, 3, 5, 7, 9.' },
+              { id: '6b-q4f', type: 'text', prompt: 'f) 31', answer: '31, 93, 155, 217, 279', hint: 'Multiply 31 by 1, 3, 5, 7, 9.' }
+            ]
+          },
+          {
+            title: '5. Find the LCM by listing common multiples:',
+            items: [
+              { id: '6b-q5a', type: 'text', prompt: 'a) 5 and 10', answer: '10', hint: '5 is a factor of 10, so LCM = 10.' },
+              { id: '6b-q5b', type: 'text', prompt: 'b) 4 and 8', answer: '8', hint: '4 is a factor of 8, so LCM = 8.' },
+              { id: '6b-q5c', type: 'text', prompt: 'c) 5 and 9', answer: '45', hint: '5 × 9 = 45.' },
+              { id: '6b-q5d', type: 'text', prompt: 'd) 12 and 4', answer: '12', hint: '4 is a factor of 12, so LCM = 12.' },
+              { id: '6b-q5e', type: 'text', prompt: 'e) 5 and 11', answer: '55', hint: '5 × 11 = 55.' },
+              { id: '6b-q5f', type: 'text', prompt: 'f) 4 and 5', answer: '20', hint: '4 × 5 = 20.' },
+              { id: '6b-q5g', type: 'text', prompt: 'g) 7 and 8', answer: '56', hint: '7 × 8 = 56.' },
+              { id: '6b-q5h', type: 'text', prompt: 'h) 20 and 25', answer: '100', hint: 'Multiples of 25: 25, 50, 75, 100 (divisible by 20!).' },
+              { id: '6b-q5i', type: 'text', prompt: 'i) 2 and 5', answer: '10', hint: '2 × 5 = 10.' },
+              { id: '6b-q5j', type: 'text', prompt: 'j) 3 and 7', answer: '21', hint: '3 × 7 = 21.' }
+            ]
+          },
+          {
+            title: '6. First seven multiples of 6 and 9 — find the common multiples:',
+            items: [
+              { id: '6b-q6', type: 'text', prompt: 'Common multiples in the first 7 multiples of 6 and 9:', answer: '18, 36', hint: '6: 6, 12, 18, 24, 30, 36, 42 | 9: 9, 18, 27, 36, 45, 54, 63 → Common: 18, 36.' }
+            ]
+          }
+        ]
+      },
+
+      '6C': {
+        label: 'Exercise 6C',
+        page: 'Pages 79–80',
+        groups: [
+          {
+            title: '1. Find all factors using the multiplication method:',
+            items: [
+              { id: '6c-q1a', type: 'text', prompt: 'a) 72', answer: '1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72', hint: '1×72, 2×36, 3×24, 4×18, 6×12, 8×9.' },
+              { id: '6c-q1b', type: 'text', prompt: 'b) 65', answer: '1, 5, 13, 65', hint: '1×65, 5×13.' },
+              { id: '6c-q1c', type: 'text', prompt: 'c) 98', answer: '1, 2, 7, 14, 49, 98', hint: '1×98, 2×49, 7×14.' },
+              { id: '6c-q1d', type: 'text', prompt: 'd) 126', answer: '1, 2, 3, 6, 7, 9, 14, 18, 21, 42, 63, 126', hint: '1×126, 2×63, 3×42, 6×21, 7×18, 9×14.' },
+              { id: '6c-q1e', type: 'text', prompt: 'e) 300', answer: '1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 25, 30, 50, 60, 75, 100, 150, 300', hint: '1×300, 2×150, 3×100, 4×75, 5×60, 6×50, 10×30, 12×25, 15×20.' }
+            ]
+          },
+          {
+            title: '2. Check if the first number is a factor of the second number.',
+            items: [
+              { id: '6c-q2a', type: 'yn', prompt: 'a) 5, 65', answer: 'Yes', hint: '65 ÷ 5 = 13 R 0.' },
+              { id: '6c-q2b', type: 'yn', prompt: 'b) 8, 34', answer: 'No', hint: '34 ÷ 8 = 4 R 2.' },
+              { id: '6c-q2c', type: 'yn', prompt: 'c) 7, 91', answer: 'Yes', hint: '91 ÷ 7 = 13 R 0.' },
+              { id: '6c-q2d', type: 'yn', prompt: 'd) 12, 110', answer: 'No', hint: '110 ÷ 12 = 9 R 2.' },
+              { id: '6c-q2e', type: 'yn', prompt: 'e) 11, 120', answer: 'No', hint: '120 ÷ 11 = 10 R 10.' }
+            ]
+          },
+          {
+            title: '3. State whether the following statements are True or False.',
+            items: [
+              { id: '6c-q3a', type: 'tf', prompt: 'a) The only factor of 11 is 1.', answer: 'False', hint: '11 has TWO factors: 1 and 11.' },
+              { id: '6c-q3b', type: 'tf', prompt: 'b) 7 is a factor of 21.', answer: 'True', hint: '21 ÷ 7 = 3 with remainder 0.' },
+              { id: '6c-q3c', type: 'tf', prompt: 'c) 46 is a factor of 23.', answer: 'False', hint: '46 is a MULTIPLE of 23, not a factor (factors are ≤ the number).' },
+              { id: '6c-q3d', type: 'tf', prompt: 'd) The number 6 has 4 factors.', answer: 'True', hint: 'Count them: 1, 2, 3, and 6 — that is 4 factors! (Don\'t forget 1 and 6!)' },
+              { id: '6c-q3e', type: 'tf', prompt: 'e) The biggest factor of 10 is 10.', answer: 'True', hint: 'Every number is its own largest factor!' }
+            ]
+          },
+          {
+            title: '4. Find the prime factorisation by Factor Tree method (e.g., 2 x 3 x 7):',
+            items: [
+              { id: '6c-q4a', type: 'factor', prompt: 'a) 42', answer: '2 × 3 × 7', hint: '42 = 6 × 7 = 2 × 3 × 7.' },
+              { id: '6c-q4b', type: 'factor', prompt: 'b) 72', answer: '2 × 2 × 2 × 3 × 3', hint: '72 = 8 × 9 = (2×2×2) × (3×3).' },
+              { id: '6c-q4c', type: 'factor', prompt: 'c) 35', answer: '5 × 7', hint: '35 = 5 × 7.' },
+              { id: '6c-q4d', type: 'factor', prompt: 'd) 39', answer: '3 × 13', hint: '39 = 3 × 13.' },
+              { id: '6c-q4e', type: 'factor', prompt: 'e) 56', answer: '2 × 2 × 2 × 7', hint: '56 = 8 × 7 = 2 × 2 × 2 × 7.' },
+              { id: '6c-q4f', type: 'factor', prompt: 'f) 24', answer: '2 × 2 × 2 × 3', hint: '24 = 8 × 3 = 2 × 2 × 2 × 3.' },
+              { id: '6c-q4g', type: 'factor', prompt: 'g) 66', answer: '2 × 3 × 11', hint: '66 = 6 × 11 = 2 × 3 × 11.' },
+              { id: '6c-q4h', type: 'factor', prompt: 'h) 51', answer: '3 × 17', hint: '51 = 3 × 17.' },
+              { id: '6c-q4i', type: 'factor', prompt: 'i) 50', answer: '2 × 5 × 5', hint: '50 = 2 × 25 = 2 × 5 × 5.' },
+              { id: '6c-q4j', type: 'factor', prompt: 'j) 76', answer: '2 × 2 × 19', hint: '76 = 4 × 19 = 2 × 2 × 19.' }
+            ]
+          },
+          {
+            title: '5. Find the prime factorisation by Division method:',
+            items: [
+              { id: '6c-q5a', type: 'factor', prompt: 'a) 36', answer: '2 × 2 × 3 × 3', hint: '36 ÷ 2 = 18 ÷ 2 = 9 ÷ 3 = 3 ÷ 3 = 1.' },
+              { id: '6c-q5b', type: 'factor', prompt: 'b) 48', answer: '2 × 2 × 2 × 2 × 3', hint: '48 = 16 × 3 = 2 × 2 × 2 × 2 × 3.' },
+              { id: '6c-q5c', type: 'factor', prompt: 'c) 96', answer: '2 × 2 × 2 × 2 × 2 × 3', hint: '96 = 32 × 3 = 2 × 2 × 2 × 2 × 2 × 3.' },
+              { id: '6c-q5d', type: 'factor', prompt: 'd) 32', answer: '2 × 2 × 2 × 2 × 2', hint: '32 = 2 × 2 × 2 × 2 × 2.' },
+              { id: '6c-q5e', type: 'factor', prompt: 'e) 56', answer: '2 × 2 × 2 × 7', hint: '56 ÷ 2 = 28 ÷ 2 = 14 ÷ 2 = 7.' },
+              { id: '6c-q5f', type: 'factor', prompt: 'f) 24', answer: '2 × 2 × 2 × 3', hint: '24 ÷ 2 = 12 ÷ 2 = 6 ÷ 2 = 3.' },
+              { id: '6c-q5g', type: 'factor', prompt: 'g) 63', answer: '3 × 3 × 7', hint: '63 ÷ 3 = 21 ÷ 3 = 7.' }
+            ]
+          }
+        ]
+      },
+
+      '6D': {
+        label: 'Exercise 6D',
+        page: 'Page 81',
+        groups: [
+          {
+            title: '1. List the common factors and find the HCF (enter the HCF):',
+            items: [
+              { id: '6d-q1a', type: 'text', prompt: 'a) 39, 91', answer: '13', hint: 'Common factors: 1, 13 → HCF = 13.' },
+              { id: '6d-q1b', type: 'text', prompt: 'b) 85, 51', answer: '17', hint: 'Common factors: 1, 17 → HCF = 17.' },
+              { id: '6d-q1c', type: 'text', prompt: 'c) 55, 11', answer: '11', hint: 'Common factors: 1, 11 → HCF = 11.' },
+              { id: '6d-q1d', type: 'text', prompt: 'd) 45, 65', answer: '5', hint: 'Common factors: 1, 5 → HCF = 5.' },
+              { id: '6d-q1e', type: 'text', prompt: 'e) 20, 40', answer: '20', hint: 'Common factors: 1, 2, 4, 5, 10, 20 → HCF = 20.' },
+              { id: '6d-q1f', type: 'text', prompt: 'f) 66, 68', answer: '2', hint: 'Common factors: 1, 2 → HCF = 2.' },
+              { id: '6d-q1g', type: 'text', prompt: 'g) 24, 81', answer: '3', hint: 'Common factors: 1, 3 → HCF = 3.' },
+              { id: '6d-q1h', type: 'text', prompt: 'h) 49, 28', answer: '7', hint: 'Common factors: 1, 7 → HCF = 7.' },
+              { id: '6d-q1i', type: 'text', prompt: 'i) 48, 32', answer: '16', hint: 'Common factors: 1, 2, 4, 8, 16 → HCF = 16.' },
+              { id: '6d-q1j', type: 'text', prompt: 'j) 63, 36', answer: '9', hint: 'Common factors: 1, 3, 9 → HCF = 9.' }
+            ]
+          },
+          {
+            title: '2. Find the HCF by prime factorisation method:',
+            items: [
+              { id: '6d-q2a', type: 'text', prompt: 'a) 15 and 45', answer: '15', hint: '15 = 3×5, 45 = 3×3×5 → 3×5 = 15.' },
+              { id: '6d-q2b', type: 'text', prompt: 'b) 25 and 40', answer: '5', hint: '25 = 5×5, 40 = 2×2×2×5 → 5.' },
+              { id: '6d-q2c', type: 'text', prompt: 'c) 33 and 77', answer: '11', hint: '33 = 3×11, 77 = 7×11 → 11.' },
+              { id: '6d-q2d', type: 'text', prompt: 'd) 30 and 70', answer: '10', hint: '30 = 2×3×5, 70 = 2×5×7 → 2×5 = 10.' },
+              { id: '6d-q2e', type: 'text', prompt: 'e) 14 and 49', answer: '7', hint: '14 = 2×7, 49 = 7×7 → 7.' },
+              { id: '6d-q2f', type: 'text', prompt: 'f) 18 and 27', answer: '9', hint: '18 = 2×3×3, 27 = 3×3×3 → 3×3 = 9.' },
+              { id: '6d-q2g', type: 'text', prompt: 'g) 32 and 64', answer: '32', hint: '32 is a factor of 64 → HCF = 32.' },
+              { id: '6d-q2h', type: 'text', prompt: 'h) 54 and 56', answer: '2', hint: 'Only one 2 is common → HCF = 2.' },
+              { id: '6d-q2i', type: 'text', prompt: 'i) 56 and 84', answer: '28', hint: '56 = 2×2×2×7, 84 = 2×2×3×7 → 2×2×7 = 28.' },
+              { id: '6d-q2j', type: 'text', prompt: 'j) 42 and 54', answer: '6', hint: '42 = 2×3×7, 54 = 2×3×3×3 → 2×3 = 6.' }
+            ]
+          },
+          {
+            title: '3. Find the HCF and LCM, and verify HCF × LCM = Product:',
+            items: [
+              { id: '6d-q3a', type: 'dual', prompt: 'a) 56 and 7', hcf: '7', lcm: '56', verify: '7 × 56 = 392 = Product!', hint: '7 is a factor of 56 → smaller is HCF (7), bigger is LCM (56).' },
+              { id: '6d-q3b', type: 'dual', prompt: 'b) 81 and 3', hcf: '3', lcm: '81', verify: '3 × 81 = 243 = Product!', hint: '3 is a factor of 81 → HCF = 3, LCM = 81.' },
+              { id: '6d-q3c', type: 'dual', prompt: 'c) 96 and 6', hcf: '6', lcm: '96', verify: '6 × 96 = 576 = Product!', hint: '6 is a factor of 96 → HCF = 6, LCM = 96.' },
+              { id: '6d-q3d', type: 'dual', prompt: 'd) 45 and 5', hcf: '5', lcm: '45', verify: '5 × 45 = 225 = Product!', hint: '5 is a factor of 45 → HCF = 5, LCM = 45.' },
+              { id: '6d-q3e', type: 'dual', prompt: 'e) 82 and 2', hcf: '2', lcm: '82', verify: '2 × 82 = 164 = Product!', hint: '2 is a factor of 82 → HCF = 2, LCM = 82.' }
+            ]
+          }
+        ]
+      },
+
+      '6E': {
+        label: 'Exercise 6E',
+        page: 'Page 82',
+        groups: [
+          {
+            title: '1. Check if the following numbers are divisible by 2:',
+            items: [
+              { id: '6e-q1a', type: 'yn', prompt: 'a) 456', answer: 'Yes', hint: 'Ends in 6 (even).' },
+              { id: '6e-q1b', type: 'yn', prompt: 'b) 878', answer: 'Yes', hint: 'Ends in 8 (even).' },
+              { id: '6e-q1c', type: 'yn', prompt: 'c) 233', answer: 'No', hint: 'Ends in 3 (odd).' },
+              { id: '6e-q1d', type: 'yn', prompt: 'd) 36', answer: 'Yes', hint: 'Ends in 6 (even).' },
+              { id: '6e-q1e', type: 'yn', prompt: 'e) 870', answer: 'Yes', hint: 'Ends in 0 (even).' }
+            ]
+          },
+          {
+            title: '2. Which of the following numbers is divisible by 3?',
+            items: [
+              { id: '6e-q2a', type: 'yn', prompt: 'a) 345', answer: 'Yes', hint: '3 + 4 + 5 = 12 (divisible by 3).' },
+              { id: '6e-q2b', type: 'yn', prompt: 'b) 938', answer: 'No', hint: '9 + 3 + 8 = 20 (not divisible by 3).' },
+              { id: '6e-q2c', type: 'yn', prompt: 'c) 234', answer: 'Yes', hint: '2 + 3 + 4 = 9 (divisible by 3).' },
+              { id: '6e-q2d', type: 'yn', prompt: 'd) 190', answer: 'No', hint: '1 + 9 + 0 = 10 (not divisible by 3).' },
+              { id: '6e-q2e', type: 'yn', prompt: 'e) 708', answer: 'Yes', hint: '7 + 0 + 8 = 15 (divisible by 3).' }
+            ]
+          },
+          {
+            title: '3. Apply the tests of divisibility and write True or False:',
+            items: [
+              { id: '6e-q3a', type: 'tf', prompt: 'a) 2 is a factor of 63', answer: 'False', hint: '63 is odd (ends in 3).' },
+              { id: '6e-q3b', type: 'tf', prompt: 'b) 6 is a factor of 708', answer: 'True', hint: 'Even (÷2) AND 7+0+8=15 (÷3).' },
+              { id: '6e-q3c', type: 'tf', prompt: 'c) 5 is a factor of 54', answer: 'False', hint: 'Ends in 4, not 0 or 5.' },
+              { id: '6e-q3d', type: 'tf', prompt: 'd) 9 is a factor of 4464', answer: 'True', hint: '4+4+6+4 = 18 (divisible by 9).' },
+              { id: '6e-q3e', type: 'tf', prompt: 'e) 4 is a factor of 48', answer: 'True', hint: '48 ÷ 4 = 12.' },
+              { id: '6e-q3f', type: 'tf', prompt: 'f) 10 is a factor of 3570', answer: 'True', hint: 'Ends in 0!' }
+            ]
+          },
+          {
+            title: '4. Which of these numbers is divisible by BOTH 5 and 10?',
+            items: [
+              { id: '6e-q4a', type: 'yn', prompt: 'a) 25', answer: 'No', hint: 'Divisible by 5, NOT by 10 (doesn\'t end in 0).' },
+              { id: '6e-q4b', type: 'yn', prompt: 'b) 80', answer: 'Yes', hint: 'Ends in 0 → divisible by both 5 and 10.' },
+              { id: '6e-q4c', type: 'yn', prompt: 'c) 900', answer: 'Yes', hint: 'Ends in 0 → divisible by both 5 and 10.' },
+              { id: '6e-q4d', type: 'yn', prompt: 'd) 1005', answer: 'No', hint: 'Ends in 5, so NOT divisible by 10.' },
+              { id: '6e-q4e', type: 'yn', prompt: 'e) 70', answer: 'Yes', hint: 'Ends in 0 → divisible by both 5 and 10.' }
+            ]
+          },
+          {
+            title: '5. Which of the following numbers is divisible by 6?',
+            items: [
+              { id: '6e-q5a', type: 'yn', prompt: 'a) 45', answer: 'No', hint: 'Odd number, so NOT divisible by 2.' },
+              { id: '6e-q5b', type: 'yn', prompt: 'b) 543', answer: 'No', hint: 'Odd number, so NOT divisible by 2.' },
+              { id: '6e-q5c', type: 'yn', prompt: 'c) 366', answer: 'Yes', hint: 'Even AND 3+6+6=15 (÷3).' },
+              { id: '6e-q5d', type: 'yn', prompt: 'd) 672', answer: 'Yes', hint: 'Even AND 6+7+2=15 (÷3).' },
+              { id: '6e-q5e', type: 'yn', prompt: 'e) 70', answer: 'No', hint: 'Even, but 7+0=7 (NOT ÷3).' }
+            ]
+          },
+          {
+            title: '6. Check if the following numbers are divisible by 9:',
+            items: [
+              { id: '6e-q6a', type: 'yn', prompt: 'a) 810', answer: 'Yes', hint: '8 + 1 + 0 = 9 (÷9).' },
+              { id: '6e-q6b', type: 'yn', prompt: 'b) 7200', answer: 'Yes', hint: '7 + 2 + 0 + 0 = 9 (÷9).' },
+              { id: '6e-q6c', type: 'yn', prompt: 'c) 828', answer: 'Yes', hint: '8 + 2 + 8 = 18 (÷9).' },
+              { id: '6e-q6d', type: 'yn', prompt: 'd) 4410', answer: 'Yes', hint: '4 + 4 + 1 + 0 = 9 (÷9).' },
+              { id: '6e-q6e', type: 'yn', prompt: 'e) 2929', answer: 'No', hint: '2 + 9 + 2 + 9 = 22 (not ÷9).' }
+            ]
+          }
+        ]
+      }
+    };
+
+    let activeExerciseKey = '6A';
+    const chipSelections = {};
+
+    function renderExerciseTabs() {
+      const container = document.getElementById('exerciseSubTabs');
+      container.innerHTML = Object.keys(exercisesData).map(key => {
+        const ex = exercisesData[key];
+        const active = key === activeExerciseKey;
+        return `
+          <button onclick="selectExercise('${key}')" class="px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition border-2
+            ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">
+            ${ex.label} <span class="opacity-75 text-[11px]">(${ex.page})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectExercise(key) {
+      activeExerciseKey = key;
+      renderExerciseTabs();
+      renderActiveExercise();
+      updateActiveExerciseCounter();
+    }
+
+    function updateActiveExerciseCounter() {
+      const ex = exercisesData[activeExerciseKey];
+      const allIds = ex.groups.flatMap(g => g.items.map(i => i.id));
+      const solved = allIds.filter(id => earnedStars.has(`ex-${id}`)).length;
+      document.getElementById('exerciseProgressCount').textContent = `${solved} / ${allIds.length}`;
+    }
+
+    function renderActiveExercise() {
+      const ex = exercisesData[activeExerciseKey];
+      const container = document.getElementById('exerciseContainer');
+      container.innerHTML = ex.groups.map(group => `
+        <div class="bg-white border-2 border-indigo-100 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <h3 class="font-display font-bold text-base sm:text-lg text-indigo-800 mb-3 pb-2 border-b border-indigo-50">
+            ${group.title}
+          </h3>
+          <div class="grid grid-cols-1 ${group.items.length > 1 && group.items[0].type !== 'chips' ? 'md:grid-cols-2' : ''} gap-3">
+            ${group.items.map(item => renderExerciseItem(item)).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderExerciseItem(item) {
+      const isSolved = earnedStars.has(`ex-${item.id}`);
+      let controlHtml = '';
+
+      if (item.type === 'chips') {
+        if (!chipSelections[item.id]) chipSelections[item.id] = new Set();
+        controlHtml = `
+          <div class="flex flex-wrap gap-2 my-2">
+            ${item.chips.map(num => `
+              <button id="chip-${item.id}-${num}" onclick="toggleChip('${item.id}', ${num})"
+                class="px-3.5 py-1.5 rounded-xl border-2 font-display font-bold text-sm transition ${chipSelections[item.id].has(num) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-300 hover:border-indigo-400'}">
+                ${num}
+              </button>
+            `).join('')}
+          </div>
+          <button onclick="checkChips('${item.id}', [${item.answer.join(',')}])" class="mt-1 px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm">
+            Check Selection
+          </button>
+        `;
+      } else if (item.type === 'yn' || item.type === 'tf') {
+        const opts = item.type === 'yn' ? ['Yes', 'No'] : ['True', 'False'];
+        controlHtml = `
+          <div class="flex gap-2 mt-2">
+            ${opts.map(opt => `
+              <button onclick="checkChoice('${item.id}', '${opt}', '${item.answer}', this)"
+                class="px-4 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-display font-bold text-sm transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (item.type === 'dual') {
+        controlHtml = `
+          <div class="flex flex-wrap items-center gap-2 mt-2">
+            <input id="in-hcf-${item.id}" type="text" placeholder="HCF" class="w-20 px-3 py-1.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+            <input id="in-lcm-${item.id}" type="text" placeholder="LCM" class="w-20 px-3 py-1.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+            <button onclick="checkDual('${item.id}', '${item.hcf}', '${item.lcm}', '${item.verify.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm">
+              Check
+            </button>
+          </div>
+        `;
+      } else {
+        controlHtml = `
+          <div class="flex flex-wrap items-center gap-2 mt-2">
+            <input id="in-${item.id}" type="text" placeholder="${item.type === 'factor' ? 'e.g. 2 x 3 x 7' : 'Type answer...'}"
+              class="flex-1 min-w-[140px] px-3 py-1.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+            <button onclick="checkText('${item.id}', '${item.answer.replace(/'/g, "\\'")}', '${item.type}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm">
+              Check
+            </button>
+          </div>
+        `;
+      }
+
+      const displayAns = item.type === 'chips' ? item.answer.join(', ') : (item.type === 'dual' ? `HCF = ${item.hcf}, LCM = ${item.lcm} (${item.verify})` : item.answer);
+
+      return `
+        <div class="border-2 ${isSolved ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} rounded-2xl p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-slate-800 text-sm sm:text-base">${item.prompt}</p>
+              ${isSolved ? '<span class="text-xs font-extrabold text-emerald-600">⭐ Solved</span>' : ''}
+            </div>
+            ${controlHtml}
+          </div>
+          <div class="mt-2.5 pt-2 border-t border-slate-200/70">
+            <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1.5"></p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">💡 Hint</button>
+              <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-indigo-700 bg-indigo-100 hover:bg-indigo-200 px-2.5 py-1 rounded-lg">👁 Show Answer</button>
+            </div>
+            <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+            <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg p-2">✅ Answer: ${displayAns}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleEl(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    function toggleChip(id, num) {
+      if (!chipSelections[id]) chipSelections[id] = new Set();
+      const set = chipSelections[id];
+      const btn = document.getElementById(`chip-${id}-${num}`);
+      if (set.has(num)) {
+        set.delete(num);
+        btn.className = 'px-3.5 py-1.5 rounded-xl border-2 font-display font-bold text-sm transition bg-slate-50 text-slate-700 border-slate-300 hover:border-indigo-400';
+      } else {
+        set.add(num);
+        btn.className = 'px-3.5 py-1.5 rounded-xl border-2 font-display font-bold text-sm transition bg-indigo-600 text-white border-indigo-600';
+      }
+    }
+
+    function checkChips(id, correctArr) {
+      const picked = Array.from(chipSelections[id] || []).sort((a,b) => a - b);
+      const target = [...correctArr].sort((a,b) => a - b);
+      const fb = document.getElementById(`fb-${id}`);
+      if (JSON.stringify(picked) === JSON.stringify(target)) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Perfect! Every single multiple found! ⭐';
+        awardStar(`ex-${id}`);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Almost! Check if you missed one or tapped an extra number.';
+      }
+    }
+
+    function checkChoice(id, picked, correct, btn) {
+      const fb = document.getElementById(`fb-${id}`);
+      if (picked === correct) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Correct! Star earned! ⭐';
+        awardStar(`ex-${id}`);
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Not quite—tap 💡 Hint and try again!';
+      }
+    }
+
+    function normalizeNumbers(str, isFactor) {
+      const cleaned = str.toLowerCase().replace(/[×*x]/g, ',').replace(/[^0-9, ]/g, '').trim();
+      const parts = cleaned.split(/[\s,]+/).filter(Boolean);
+      if (isFactor) return parts.sort((a,b) => Number(a) - Number(b)).join('×');
+      return parts.join(',');
+    }
+
+    function checkText(id, correct, type) {
+      const raw = document.getElementById(`in-${id}`).value;
+      const fb = document.getElementById(`fb-${id}`);
+      const isFactor = type === 'factor';
+      if (normalizeNumbers(raw, isFactor) === normalizeNumbers(correct, isFactor) && raw.trim() !== '') {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Spot on! Star earned! ⭐';
+        awardStar(`ex-${id}`);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Check your numbers or tap 💡 Hint!';
+      }
+    }
+
+    function checkDual(id, hcf, lcm, verifyMsg) {
+      const uHcf = document.getElementById(`in-hcf-${id}`).value.trim();
+      const uLcm = document.getElementById(`in-lcm-${id}`).value.trim();
+      const fb = document.getElementById(`fb-${id}`);
+      if (uHcf === hcf && uLcm === lcm) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = `🎉 Correct! Verified: ${verifyMsg} ⭐`;
+        awardStar(`ex-${id}`);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Remember: smaller number = HCF, bigger number = LCM!';
+      }
+    }
+
+    // =========================================================================
+    // CONFETTI CELEBRATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const colors = ['#4F46E5', '#10B981', '#F59E0B', '#EC4899', '#38BDF8'];
+      for (let i = 0; i < 55; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 50,
+          w: 7 + Math.random() * 4,
+          h: 8 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 3.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 9
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else confettiAnimId = null;
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('resize', resizeConfetti);
+    window.onload = function () {
+      resizeConfetti();
+      loadScene(0, false);
+      renderExerciseTabs();
+      renderActiveExercise();
+      updateActiveExerciseCounter();
+    };
+  </script>
+</body>
+</html>
