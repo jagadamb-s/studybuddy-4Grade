@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 10: Our Forests and Wildlife Resources — Grade 4 SST</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-Friendly Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-hand: 'Patrick Hand', cursive;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 50%, #f0fdf4 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-hand {
+      font-family: var(--font-hand);
+    }
+
+    /* Smooth Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      70% { transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes mascotTalk {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.45); }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      animation: popIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-slide {
+      opacity: 0;
+      animation: slideUp 0.42s ease-out forwards;
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    .mascot-talking .owl-beak {
+      transform-origin: center;
+      animation: mascotTalk 0.28s infinite;
+    }
+
+    /* Ruled Notebook Paper */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+      background-size: 100% 32px;
+      border-left: 5px solid #e11d48;
+    }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .highlight-green {
+      background: linear-gradient(120deg, #bbf7d0 0%, #bbf7d0 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Clean Print Styles for A4 Topper's Notebook */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      #tab-notebook {
+        display: flex !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .notebook-paper {
+        background-image: none !important;
+        box-shadow: none !important;
+        border-left: 3px solid #e11d48 !important;
+        padding: 10px 14px !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="mainCard" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-emerald-200 overflow-hidden flex flex-col">
+
+    <!-- ==================== HEADER & 3-TAB NAVIGATION ==================== -->
+    <header class="no-print bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white px-4 py-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Back to Hub Link -->
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-display font-bold transition shrink-0">
+            ← Back to Hub
+          </a>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-extrabold text-amber-300">
+              Grade 4 SST • C.P. Goenka International School
+            </p>
+            <h1 class="text-base sm:text-2xl font-bold tracking-wide leading-tight">
+              Chapter 10: Our Forests and Wildlife Resources
+            </h1>
+          </div>
+        </div>
+
+        <!-- Live Star Counter -->
+        <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">⭐</span>
+            <span id="starCount" class="font-display font-bold text-xl">0</span>
+          </div>
+          <div class="text-xs font-extrabold text-emerald-100 leading-tight">
+            <div>Stars Earned</div>
+            <div id="totalSolvedHeader" class="text-amber-200">0 Questions Solved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2">
+        <button id="nav-video" onclick="switchMainTab('video')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-emerald-800 shadow-md">
+          🎬 Watch Video Lesson
+        </button>
+        <button id="nav-practice" onclick="switchMainTab('practice')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          ✏️ Practice ALL Questions
+        </button>
+        <button id="nav-notebook" onclick="switchMainTab('notebook')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          📓 Topper's Notebook (Print)
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: WATCH VIDEO LESSON (8 CALM, KID-PACED ANIMATED SCENES)       -->
+    <!-- =================================================================== -->
+    <section id="tab-video" class="no-print flex flex-col">
+      <!-- Progress Bar & Scene Dots -->
+      <div class="bg-emerald-50/90 px-4 py-3 border-b border-emerald-100">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-800 mb-1.5">
+            <span id="sceneProgressLabel">Scene 1 of 8</span>
+            <span id="statusPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 hidden">🔊 Speaking calmly...</span>
+          </div>
+          <div class="w-full h-2 bg-emerald-200/70 rounded-full overflow-hidden mb-2.5">
+            <div id="videoProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-500 rounded-full transition-all duration-500" style="width: 12.5%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1" id="sceneDotsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Animated Stage -->
+      <div class="relative bg-gradient-to-b from-amber-50/40 via-white to-emerald-50/40 min-h-[440px] flex flex-col justify-between p-4 sm:p-6">
+        <div id="sceneStage" class="flex-1 flex flex-col items-center justify-center w-full"></div>
+
+        <!-- Professor Hoot Mascot + Teacher Caption Box -->
+        <div class="mt-4 pt-3 border-t border-emerald-100 flex items-end gap-3 sm:gap-4">
+          <div id="mascotWrapper" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 anim-float">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md" aria-label="Professor Hoot Mascot">
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#047857"/>
+              <ellipse cx="50" cy="66" rx="22" ry="23" fill="#D1FAE5"/>
+              <polygon points="22,30 30,14 40,26" fill="#065F46"/>
+              <polygon points="78,30 70,14 60,26" fill="#065F46"/>
+              <circle cx="37" cy="44" r="11" fill="#FFFFFF" stroke="#064E3B" stroke-width="2"/>
+              <circle cx="63" cy="44" r="11" fill="#FFFFFF" stroke="#064E3B" stroke-width="2"/>
+              <circle cx="38" cy="44" r="5" fill="#1E293B"/>
+              <circle cx="62" cy="44" r="5" fill="#1E293B"/>
+              <circle cx="40" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="64" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="37" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="63" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="49" y1="44" x2="51" y2="44" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon class="owl-beak" points="45,52 55,52 50,61" fill="#F59E0B"/>
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B"/>
+              <line x1="70" y1="22" x2="76" y2="34" stroke="#FACC15" stroke-width="2.5"/>
+              <circle cx="76" cy="35" r="3" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div class="flex-1 bg-white border-2 border-emerald-200 rounded-2xl rounded-bl-sm p-3.5 sm:p-4 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 mb-1">
+              Professor Hoot (Read Along):
+            </p>
+            <p id="narrationText" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls Bar -->
+      <footer class="bg-slate-900 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" onclick="prevScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            ← <span class="hidden sm:inline">Previous</span>
+          </button>
+          <button id="btnPlayPause" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-2">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="btnNext" onclick="nextScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            <span class="hidden sm:inline">Next</span> →
+          </button>
+          <button onclick="replayScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm" title="Replay Scene">
+            ↺
+          </button>
+        </div>
+
+        <!-- Speed Selector + Voice Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700 text-xs font-bold">
+            <button id="spd-065" onclick="setSpeechSpeed(0.65)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.65x Slow</button>
+            <button id="spd-078" onclick="setSpeechSpeed(0.78)" class="px-2.5 py-1 rounded-lg transition bg-emerald-600 text-white">0.78x Kid</button>
+            <button id="spd-095" onclick="setSpeechSpeed(0.95)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.95x Normal</button>
+          </div>
+          <button id="btnVoice" onclick="toggleVoice()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">Voice ON</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PRACTICE ALL QUESTIONS (100% CHAPTER COVERAGE)               -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="no-print hidden flex-col p-4 sm:p-6 bg-amber-50/30 min-h-[520px]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800">
+            ✏️ Practice ALL Questions (Pages 74–78)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Test every single fact, forest type, national park, and textbook question!
+          </p>
+        </div>
+        <div class="bg-emerald-100 border-2 border-emerald-300 text-emerald-900 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          Section Score: <span id="sectionScoreText">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Practice Section Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-5" id="practiceSubTabs"></div>
+
+      <!-- Active Practice Container -->
+      <div id="practiceContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TOPPER'S NOTEBOOK (PRINTABLE A4 REVISION SHEET)              -->
+    <!-- =================================================================== -->
+    <section id="tab-notebook" class="hidden flex-col p-4 sm:p-6 bg-amber-50/30">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800">
+            📓 Topper's Notebook — Chapter 10: Our Forests &amp; Wildlife Resources
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            100% textbook-accurate A4 revision sheet with tables, memory tricks, and exam traps.
+          </p>
+        </div>
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-display font-bold shadow-md active:scale-95 transition flex items-center gap-2">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+
+      <!-- Ruled Notebook Paper -->
+      <div class="notebook-paper rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-800">
+        <div class="border-b-2 border-emerald-200 pb-3 flex flex-wrap justify-between items-end gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Grade 4 SST • C.P. Goenka International School • Pages 74–78</p>
+            <h3 class="text-2xl sm:text-3xl font-hand font-bold text-emerald-900">Chapter 10: Our Forests and Wildlife Resources</h3>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full border border-amber-300">
+            100% Textbook Coverage
+          </span>
+        </div>
+
+        <!-- Sticky Note Memory Tricks -->
+        <div class="bg-yellow-100 border-2 border-yellow-300 rounded-2xl p-4 shadow-sm">
+          <h4 class="font-display font-bold text-amber-900 text-base mb-1">📌 Sticky-Note Memory Tricks</h4>
+          <p class="text-sm font-bold text-amber-950">
+            • <strong>A</strong>fforestation = Planting trees in an <strong>A</strong>ll-new area. &nbsp;|&nbsp;
+            • <strong>R</strong>eforestation = <strong>R</strong>e-planting trees on deforested land.<br/>
+            • <strong>Evergreen</strong> = <em>Ever</em> green (never sheds leaves). &nbsp;|&nbsp;
+            • <strong>Deciduous</strong> = Sheds leaves in the <em>Dry</em> season (Monsoon forests).
+          </p>
+        </div>
+
+        <!-- 1. Uses of Forests -->
+        <div class="bg-white/90 border border-emerald-200 rounded-xl p-4">
+          <h4 class="font-display font-bold text-base text-emerald-800 mb-2">1. Forests Around Us &amp; 6 Uses of Forests (Pages 74–75)</h4>
+          <p class="text-sm font-semibold mb-2">
+            A <strong>forest</strong> is a gift of nature classified as a <span class="highlight-yellow">natural resource</span>—a large area of land covered with trees. Forests cover more than <span class="highlight-green">one-fifth</span> of India's total land area. India is known as a <strong>megadiverse country</strong> (rich in plant and animal species).
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-sm font-semibold">
+            <li>Plants and trees give living beings <strong>oxygen</strong> to breathe.</li>
+            <li>Plants absorb <strong>carbon dioxide</strong>, helping to control climate change.</li>
+            <li>The roots of trees bind the soil and <strong>prevent soil erosion</strong>.</li>
+            <li>Forests improve the <strong>quality of soil</strong> and promote <strong>rainfall</strong>.</li>
+            <li>They provide <strong>fruits &amp; vegetables</strong>, <strong>medicines</strong>, <strong>fodder</strong> for animals, <strong>wood for cooking</strong>, and <strong>timber</strong> for houses, furniture, matchsticks, and paper.</li>
+            <li>They provide <strong>shelter</strong> to many birds and animals.</li>
+          </ul>
+        </div>
+
+        <!-- 2. Complete 5 Types of Forests Comparison Table -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-emerald-800 mb-2">2. Complete 5 Types of Forests in India (Page 76)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-emerald-700 text-white font-display">
+                  <th class="p-2.5 border border-emerald-600">Type (Also Called)</th>
+                  <th class="p-2.5 border border-emerald-600">Features</th>
+                  <th class="p-2.5 border border-emerald-600">Trees</th>
+                  <th class="p-2.5 border border-emerald-600">Area</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b border-slate-200">
+                  <td class="p-2.5 font-bold text-emerald-800">Evergreen Forests<br/><span class="text-[11px] text-slate-500">(Tropical Rainforests)</span></td>
+                  <td class="p-2.5">Trees do not shed their leaves; remain green throughout the year.</td>
+                  <td class="p-2.5">Tall hardwood: ebony, rosewood, mahogany</td>
+                  <td class="p-2.5">Heavy rainfall areas: Western Ghats, north-east India, Andaman &amp; Nicobar Islands</td>
+                </tr>
+                <tr class="border-b border-slate-200 bg-slate-50">
+                  <td class="p-2.5 font-bold text-emerald-800">Deciduous Forests<br/><span class="text-[11px] text-slate-500">(Monsoon Forests)</span></td>
+                  <td class="p-2.5">Trees shed their leaves in the dry season.</td>
+                  <td class="p-2.5">Teak, sal, sandalwood, mahua</td>
+                  <td class="p-2.5">Wetter parts of Deccan Plateau, Andhra Pradesh, Odisha, Bihar, foothills of Himalayas</td>
+                </tr>
+                <tr class="border-b border-slate-200">
+                  <td class="p-2.5 font-bold text-emerald-800">Thorn Forests</td>
+                  <td class="p-2.5">Long roots, thick bark, sharp thorns, small leaves; survive without water for long periods.</td>
+                  <td class="p-2.5">Bushes, babul, kikar, date palms</td>
+                  <td class="p-2.5">Haryana, Rajasthan, Gujarat, Madhya Pradesh</td>
+                </tr>
+                <tr class="border-b border-slate-200 bg-slate-50">
+                  <td class="p-2.5 font-bold text-emerald-800">Mountain Forests<br/><span class="text-[11px] text-slate-500">(Coniferous Forests)</span></td>
+                  <td class="p-2.5">Tall, cone-shaped trees with needle-like leaves; bear cones.</td>
+                  <td class="p-2.5">Snow peaks: no vegetation; lower: shrubs; further down: fir, spruce, pine</td>
+                  <td class="p-2.5">Himalayan region and parts of the Nilgiris</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-emerald-800">Mangrove Forests<br/><span class="text-[11px] text-slate-500">(Tidal Forests)</span></td>
+                  <td class="p-2.5">Found in deltas of major rivers; hard wood &amp; special roots growing above ground; dense.</td>
+                  <td class="p-2.5">Sundari tree in the Sundarbans</td>
+                  <td class="p-2.5">Ganga-Brahmaputra Delta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Conservation & History Box -->
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-sky-900 mb-2">3. Conservation of Forests &amp; History (Page 77)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-sm font-semibold">
+            <li><strong>Deforestation:</strong> Cutting down trees in large numbers.</li>
+            <li><strong>Afforestation:</strong> Planting trees in a <strong>new area</strong>.</li>
+            <li><strong>Reforestation:</strong> Planting trees on <strong>deforested land</strong>.</li>
+            <li><strong>Vana Mahotsava:</strong> Government of India program to protect and plant trees.</li>
+            <li><strong>Chipko Movement (1973):</strong> Village women embraced trees to stop them from being cut. In <strong>2018</strong>, Google dedicated a Doodle to its 45th anniversary.</li>
+            <li><strong>Indian Forest Service (1864):</strong> Established by the British colonial government as one of the first efforts to manage forests scientifically.</li>
+          </ul>
+        </div>
+
+        <!-- 4. Wildlife, 700 Protected Areas & National Parks Table -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-emerald-800 mb-2">4. Wildlife &amp; Famous National Parks / Sanctuaries (Page 78)</h4>
+          <p class="text-sm font-semibold mb-2">
+            <strong>Threats to Wildlife:</strong> Destruction of forests, overuse of forest resources, and hunting for <strong>skin, fur, horn, and tusks</strong>.<br/>
+            <strong>India's 700 Protected Areas:</strong> 103 National Parks + 528 Wildlife Sanctuaries + 65 Conservation Reserves + 4 Community Reserves.
+          </p>
+          <div class="overflow-x-auto mb-3">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-amber-600 text-white font-display">
+                  <th class="p-2 border border-amber-500">National Park / Sanctuary</th>
+                  <th class="p-2 border border-amber-500">State</th>
+                  <th class="p-2 border border-amber-500">Key Highlight / Animals</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b"><td class="p-2 font-bold">Jim Corbett National Park</td><td class="p-2">Uttarakhand</td><td class="p-2">Tigers &amp; rich forest wildlife</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2 font-bold">Kanha National Park</td><td class="p-2">Madhya Pradesh</td><td class="p-2">Tigers &amp; deer</td></tr>
+                <tr class="border-b"><td class="p-2 font-bold">Gir Wildlife Sanctuary / National Park</td><td class="p-2">Gujarat</td><td class="p-2">Asiatic lions</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2 font-bold">Sundarbans</td><td class="p-2">West Bengal</td><td class="p-2">Bengal tigers &amp; Sundari trees</td></tr>
+                <tr class="border-b"><td class="p-2 font-bold">Periyar National Park</td><td class="p-2">Kerala</td><td class="p-2">Elephants &amp; forest wildlife</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2 font-bold">Kaziranga &amp; Manas National Parks</td><td class="p-2">Assam</td><td class="p-2">One-horned rhinoceros</td></tr>
+                <tr><td class="p-2 font-bold">Sariska, Ranthambore &amp; Keoladeo National Park</td><td class="p-2">Rajasthan</td><td class="p-2">Keoladeo (earlier Bharatpur Bird Sanctuary): Spoonbill storks</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-emerald-900">
+            <strong>Protected Animals Mentioned:</strong> Elephants, Asiatic lions, Bengal tigers, snow leopards, rhinoceros, <em>nilgai</em>, and <em>chinkara</em>.
+          </p>
+        </div>
+
+        <!-- 5. Look Up Definitions & Exam Traps -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+            <h4 class="font-display font-bold text-base text-emerald-800 mb-1.5">📖 Exact "Look Up" Definitions</h4>
+            <p class="text-sm font-semibold mb-1.5"><strong>National Park:</strong> A park in use for the conservation of wildlife and plants.</p>
+            <p class="text-sm font-semibold"><strong>Wildlife Sanctuary:</strong> A naturally-occurring sanctuary that protects wildlife species from being hunted.</p>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+            <h4 class="font-display font-bold text-base text-rose-700 mb-1.5">⚠️ Topper's Exam Traps</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm font-bold text-rose-900">
+              <li>Do NOT confuse <strong>Afforestation</strong> (new area) with <strong>Reforestation</strong> (deforested land).</li>
+              <li><strong>Keoladeo National Park</strong> in Rajasthan was earlier known as <strong>Bharatpur Bird Sanctuary</strong>.</li>
+              <li><strong>Mangrove</strong> roots grow <strong>ABOVE</strong> the ground; <strong>Thorn</strong> trees have <strong>LONG</strong> roots underground.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE
+    // =========================================================================
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let speechRate = 0.78;
+    let autoAdvanceTimer = null;
+    const earnedStars = new Set();
+
+    function awardStar(key) {
+      if (!earnedStars.has(key)) {
+        earnedStars.add(key);
+        document.getElementById('starCount').textContent = earnedStars.size;
+        updateSolvedCounts();
+        launchConfetti();
+      }
+    }
+
+    function updateSolvedCounts() {
+      const qSolved = Array.from(earnedStars).filter(k => k.startsWith('q-')).length;
+      document.getElementById('totalSolvedHeader').textContent = `${qSolved} Questions Solved`;
+      updateSectionScore();
+    }
+
+    function switchMainTab(tab) {
+      stopSpeech();
+      setPlayingState(false);
+      ['video', 'practice', 'notebook'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          sec.classList.add('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-emerald-800 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: 8 ANIMATED VIDEO SCENES (PAGES 74–78)
+    // =========================================================================
+    const scenes = [
+      // SCENE 1
+      {
+        short: "Uses",
+        hasCheckpoint: false,
+        narration: "Welcome to Chapter 10: Our Forests and Wildlife Resources! A forest is a precious natural resource—a large area of land covered with trees. In India, forests cover more than one-fifth of our country's total land area, and India is known as a megadiverse country! Trees give us oxygen to breathe, absorb carbon dioxide to control climate change, bind soil to prevent soil erosion, promote rainfall, and give us fruits, medicines, fodder, timber for houses and paper, and shelter for animals!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800 mb-3 anim-pop">
+              🌳 Scene 1: Forests Around Us &amp; Uses of Forests
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center mb-3">
+              <div class="space-y-2 text-left text-xs font-bold anim-slide delay-1">
+                <div class="bg-sky-50 border border-sky-200 rounded-xl p-2">💨 Gives <strong>Oxygen</strong> to breathe</div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">🌍 Absorbs <strong>CO₂</strong> (controls climate change)</div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-2">🌧️ Improves soil &amp; promotes <strong>rainfall</strong></div>
+              </div>
+              <!-- Animated Tree SVG -->
+              <div class="flex flex-col items-center anim-pop delay-1">
+                <svg viewBox="0 0 180 175" class="w-40 h-40">
+                  <rect x="78" y="95" width="24" height="58" rx="6" fill="#78350F"/>
+                  <path d="M78,150 Q60,162 45,166 M90,152 L90,168 M102,150 Q120,162 135,166" stroke="#78350F" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="90" cy="65" r="44" fill="#16A34A"/>
+                  <circle cx="62" cy="78" r="28" fill="#22C55E"/>
+                  <circle cx="118" cy="78" r="28" fill="#15803D"/>
+                  <circle cx="72" cy="58" r="5" fill="#EF4444"/>
+                  <circle cx="106" cy="70" r="5" fill="#EF4444"/>
+                  <text x="90" y="172" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350F">Roots prevent soil erosion</text>
+                </svg>
+              </div>
+              <div class="space-y-2 text-left text-xs font-bold anim-slide delay-2">
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">🍎 Fruits, vegetables, <strong>medicines</strong> &amp; fodder</div>
+                <div class="bg-orange-50 border border-orange-200 rounded-xl p-2">🪵 Cooking wood &amp; <strong>timber</strong> (houses, furniture, paper)</div>
+                <div class="bg-teal-50 border border-teal-200 rounded-xl p-2">🦜 <strong>Shelter</strong> for birds &amp; animals</div>
+              </div>
+            </div>
+            <div class="bg-emerald-700 text-white rounded-2xl px-4 py-2 inline-block text-xs sm:text-sm font-display font-bold anim-pop delay-3">
+              India: More than <strong>one-fifth (1/5)</strong> land is forest • A <strong>Megadiverse Country</strong>!
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 2
+      {
+        short: "Ever/Decid",
+        hasCheckpoint: true,
+        narration: "Let's compare the first two types of forests! Evergreen Forests, also called Tropical Rainforests, never shed their leaves and stay green all year. They grow in heavy rainfall areas like the Western Ghats, north-east India, and Andaman & Nicobar Islands, with tall hardwood trees like ebony, rosewood, and mahogany. Deciduous Forests, also called Monsoon Forests, shed their leaves in the dry season—with teak, sal, sandalwood, and mahua in the Deccan Plateau, Andhra Pradesh, Odisha, Bihar, and Himalayan foothills. Try the checkpoint!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800 mb-3 anim-pop">
+              🌧️ Scene 2: Evergreen vs. Deciduous Forests
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-left">
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5 anim-pop delay-1">
+                <p class="font-display font-bold text-emerald-800 text-base">🌲 Evergreen (Tropical Rainforests)</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">• Do <strong>not</strong> shed leaves; green all year.</p>
+                <p class="text-xs font-bold text-slate-700">• <strong>Trees:</strong> Ebony, rosewood, mahogany.</p>
+                <p class="text-xs font-bold text-emerald-900 mt-1">📍 Western Ghats, North-East India, Andaman &amp; Nicobar Islands.</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 anim-pop delay-2">
+                <p class="font-display font-bold text-amber-800 text-base">🍂 Deciduous (Monsoon Forests)</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">• <strong>Shed leaves</strong> in the dry season.</p>
+                <p class="text-xs font-bold text-slate-700">• <strong>Trees:</strong> Teak, sal, sandalwood, mahua.</p>
+                <p class="text-xs font-bold text-amber-900 mt-1">📍 Deccan Plateau, Andhra Pradesh, Odisha, Bihar, Himalayan foothills.</p>
+              </div>
+            </div>
+            <div class="bg-white border-2 border-emerald-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Which forest sheds its leaves in the dry season?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(1, false, this, 'Evergreen trees stay green all year!')" class="px-5 py-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-300 font-display font-bold">Evergreen Forests</button>
+                <button onclick="checkScene(1, true, this, 'Correct! Deciduous (Monsoon) forests shed their leaves in the dry season! ⭐')" class="px-5 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 font-display font-bold">Deciduous Forests</button>
+              </div>
+              <p id="scene-fb-1" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 3
+      {
+        short: "3 More",
+        hasCheckpoint: true,
+        narration: "Now meet the other three amazing forests! Thorn Forests grow in dry states like Rajasthan, Gujarat, Haryana, and Madhya Pradesh—trees like babul, kikar, and date palms have long roots, thick bark, and sharp thorns. Mountain or Coniferous Forests grow in the Himalayas and Nilgiris—tall cone-shaped fir, spruce, and pine trees with needle-like leaves. Mangrove or Tidal Forests grow in the Ganga-Brahmaputra Delta with special roots above the ground, famous for the Sundari tree in the Sundarbans!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800 mb-2 anim-pop">
+              🌵🏔️🌊 Scene 3: Thorn, Mountain &amp; Mangrove Forests
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 text-left text-xs">
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 anim-pop delay-1">
+                <p class="font-display font-bold text-amber-800 text-sm">🌵 Thorn Forests</p>
+                <p class="font-bold text-slate-700 mt-1">Long roots, thick bark, sharp thorns, small leaves.</p>
+                <p class="text-amber-900 font-extrabold mt-1">Trees: Babul, kikar, date palms</p>
+                <p class="text-slate-600 font-bold">Area: Haryana, Rajasthan, Gujarat, MP</p>
+              </div>
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 anim-pop delay-2">
+                <p class="font-display font-bold text-sky-800 text-sm">🏔️ Mountain (Coniferous)</p>
+                <p class="font-bold text-slate-700 mt-1">Cone-shaped, needle leaves, bear cones.</p>
+                <p class="text-sky-900 font-extrabold mt-1">Trees: Fir, spruce, pine (+ shrubs)</p>
+                <p class="text-slate-600 font-bold">Area: Himalayas &amp; parts of Nilgiris</p>
+              </div>
+              <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-3 anim-pop delay-3">
+                <p class="font-display font-bold text-teal-800 text-sm">🌊 Mangrove (Tidal)</p>
+                <p class="font-bold text-slate-700 mt-1">River deltas; special roots grow <strong>above ground</strong>.</p>
+                <p class="text-teal-900 font-extrabold mt-1">Trees: Sundari tree (Sundarbans)</p>
+                <p class="text-slate-600 font-bold">Area: Ganga-Brahmaputra Delta</p>
+              </div>
+            </div>
+            <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3 anim-slide delay-4">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Where is the <strong>Sundari tree</strong> found?</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(2, false, this, 'Rajasthan has Thorn forests (babul, kikar).')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Rajasthan Desert</button>
+                <button onclick="checkScene(2, true, this, 'Yes! Sundari trees grow in Mangrove forests of the Ganga-Brahmaputra Delta! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Ganga-Brahmaputra Delta (Sundarbans)</button>
+              </div>
+              <p id="scene-fb-2" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 4
+      {
+        short: "Conserve",
+        hasCheckpoint: true,
+        narration: "Cutting down trees in large numbers is called deforestation, and it puts our forests under threat! How do we fix it? Remember two key words: Afforestation means planting trees in an ALL-NEW area. Reforestation means RE-planting trees on deforested land. The Government of India also launched Vana Mahotsava to protect and plant trees! Now answer the checkpoint below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800 mb-3 anim-pop">
+              🌱 Scene 4: Conservation of Forests
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+              <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 anim-pop delay-1">
+                <div class="text-3xl mb-1">🪓</div>
+                <p class="font-display font-bold text-rose-700">Deforestation</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">Cutting down trees in large numbers.</p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 anim-pop delay-2">
+                <div class="text-3xl mb-1">🌱</div>
+                <p class="font-display font-bold text-emerald-700">Afforestation</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">Planting trees in a <strong>NEW</strong> area.</p>
+              </div>
+              <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3 anim-pop delay-3">
+                <div class="text-3xl mb-1">🌳</div>
+                <p class="font-display font-bold text-teal-700">Reforestation</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">Planting trees on <strong>DEFORESTED</strong> land.</p>
+              </div>
+            </div>
+            <div class="bg-amber-100 border border-amber-300 rounded-xl px-4 py-1.5 inline-block text-xs sm:text-sm font-extrabold text-amber-900 mb-3">
+              🇮🇳 Government Program: <strong>Vana Mahotsava</strong> (Festival of Planting &amp; Protecting Trees)
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 anim-slide delay-4">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Planting trees in a <strong>brand-new area</strong> is called:</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(3, true, this, 'Spot on! A for Afforestation = All-New area! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-display font-bold">Afforestation</button>
+                <button onclick="checkScene(3, false, this, 'Reforestation is re-planting on deforested land!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-display font-bold">Reforestation</button>
+              </div>
+              <p id="scene-fb-3" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 5
+      {
+        short: "Heroes",
+        hasCheckpoint: false,
+        narration: "Meet the heroes of Indian forests! In 1973, during the famous Chipko Movement, brave village women embraced—or hugged—trees to stop them from being cut down! In 2018, Google dedicated a special Doodle to celebrate the Chipko Movement's 45th anniversary. Also remember from history: the Indian Forest Service was established in 1864 by the British colonial government as one of the first efforts to manage forests scientifically.",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800 mb-3 anim-pop">
+              🤗 Scene 5: Heroes of Indian Forests
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+              <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-4 anim-pop delay-1">
+                <div class="text-3xl mb-1">🌳🤗</div>
+                <p class="font-display font-bold text-teal-800 text-lg">Chipko Movement (1973)</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1.5">
+                  Village women in India <strong>embraced (hugged) trees</strong> to stop them from being cut down, showing how vital trees are to common people.
+                </p>
+                <p class="text-xs font-extrabold text-teal-700 mt-2 bg-white rounded-lg p-2 border border-teal-200">
+                  🎨 In <strong>2018</strong>, Google dedicated its Doodle Art to the Chipko Movement's 45th anniversary!
+                </p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 anim-pop delay-2">
+                <div class="text-3xl mb-1">📜🇮🇳</div>
+                <p class="font-display font-bold text-amber-900 text-lg">Indian Forest Service (1864)</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1.5">
+                  Established by the British colonial government in <strong>1864</strong>.
+                </p>
+                <p class="text-xs font-extrabold text-amber-800 mt-2 bg-white rounded-lg p-2 border border-amber-200">
+                  🔬 Marked the beginning of formal, <strong>scientific forest management</strong> efforts in India!
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 6
+      {
+        short: "Wildlife",
+        hasCheckpoint: false,
+        narration: "India is gifted with rich wildlife, but animals face threats from forest destruction, overuse of resources, and hunting for their skin, fur, horn, and tusks! To protect them, India has a network of 700 Protected Areas: 103 National Parks, 528 Wildlife Sanctuaries, 65 Conservation Reserves, and 4 Community Reserves. A National Park conserves both wildlife and plants, while a Wildlife Sanctuary is a naturally-occurring sanctuary that protects wildlife from being hunted.",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800 mb-3 anim-pop">
+              🦁 Scene 6: Wildlife Protection &amp; 700 Protected Areas
+            </h2>
+            <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold text-rose-900 anim-pop delay-1">
+              ⚠️ <strong>Threats to Wildlife:</strong> Destruction of forests, overuse of resources, and hunting for <strong>skin, fur, horn, and tusks</strong>.
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-left text-xs sm:text-sm">
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 anim-slide delay-2">
+                <p class="font-display font-bold text-emerald-800">🏞️ National Park</p>
+                <p class="font-bold text-slate-700 mt-1">A park in use for the conservation of <strong>wildlife and plants</strong>.</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 anim-slide delay-2">
+                <p class="font-display font-bold text-amber-800">🛡️ Wildlife Sanctuary</p>
+                <p class="font-bold text-slate-700 mt-1">A naturally-occurring sanctuary that protects wildlife species from being <strong>hunted</strong>.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-extrabold anim-pop delay-3">
+              <div class="bg-emerald-700 text-white rounded-xl p-2"><div class="text-lg font-display">103</div>National Parks</div>
+              <div class="bg-teal-600 text-white rounded-xl p-2"><div class="text-lg font-display">528</div>Wildlife Sanctuaries</div>
+              <div class="bg-amber-600 text-white rounded-xl p-2"><div class="text-lg font-display">65</div>Conservation Reserves</div>
+              <div class="bg-indigo-600 text-white rounded-xl p-2"><div class="text-lg font-display">4</div>Community Reserves</div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 7
+      {
+        short: "Parks",
+        hasCheckpoint: true,
+        narration: "Let's tour India's famous National Parks! Jim Corbett is in Uttarakhand, Kanha is in Madhya Pradesh, Gir is in Gujarat for Asiatic lions, Sundarbans is in West Bengal, Periyar is in Kerala, and Kaziranga and Manas are in Assam for the one-horned rhinoceros. In Rajasthan, we have Sariska, Ranthambore, and Keoladeo National Park—earlier called Bharatpur Bird Sanctuary—famous for spoonbill storks! Now solve the checkpoint!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-emerald-800 mb-2 anim-pop">
+              🗺️ Scene 7: Famous National Parks &amp; Sanctuaries
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-xs font-bold anim-pop delay-1">
+              <div class="bg-white border border-emerald-200 rounded-xl p-2"><strong class="text-emerald-800">Jim Corbett</strong><br/>Uttarakhand</div>
+              <div class="bg-white border border-emerald-200 rounded-xl p-2"><strong class="text-emerald-800">Kanha</strong><br/>Madhya Pradesh</div>
+              <div class="bg-amber-50 border border-amber-300 rounded-xl p-2"><strong class="text-amber-800">Gir (🦁 Lions)</strong><br/>Gujarat</div>
+              <div class="bg-white border border-emerald-200 rounded-xl p-2"><strong class="text-emerald-800">Sundarbans</strong><br/>West Bengal</div>
+              <div class="bg-white border border-emerald-200 rounded-xl p-2"><strong class="text-emerald-800">Periyar</strong><br/>Kerala</div>
+              <div class="bg-sky-50 border border-sky-300 rounded-xl p-2"><strong class="text-sky-800">Kaziranga &amp; Manas</strong><br/>Assam (🦏 Rhino)</div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2 col-span-2"><strong class="text-rose-800">Sariska, Ranthambore &amp; Keoladeo</strong><br/>Rajasthan (earlier Bharatpur Bird Sanctuary • Spoonbill storks)</div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Where is the <strong>One-Horned Rhinoceros</strong> protected?</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(6, false, this, 'Gir in Gujarat is famous for Asiatic Lions!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Gir (Gujarat)</button>
+                <button onclick="checkScene(6, true, this, 'Brilliant! Kaziranga National Park in Assam protects the One-Horned Rhinoceros! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Kaziranga (Assam)</button>
+                <button onclick="checkScene(6, false, this, 'Keoladeo in Rajasthan is famous for birds like spoonbill storks!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Keoladeo (Rajasthan)</button>
+              </div>
+              <p id="scene-fb-6" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 8
+      {
+        short: "Mastered!",
+        hasCheckpoint: false,
+        narration: "Amazing work! You have mastered Chapter 10: Our Forests and Wildlife Resources! Remember our trick: A for Afforestation means All-New area, and R for Reforestation means Re-planting deforested land. Now tap Practice ALL Questions to test yourself on every single fact!",
+        render: () => `
+          <div class="w-full max-w-xl text-center py-4 anim-pop">
+            <div class="text-6xl mb-3">🏆🌳🦁⭐</div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-emerald-800 mb-2">
+              Forest &amp; Wildlife Champion!
+            </h2>
+            <p class="text-slate-600 font-bold mb-4">
+              You finished all 8 scenes! Ready to conquer all 40 practice questions?
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="switchMainTab('practice')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold shadow-lg transition">
+                ✏️ Practice ALL Questions
+              </button>
+              <button onclick="switchMainTab('notebook')" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold shadow-lg transition">
+                📓 Open Topper's Notebook
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIDEO PLAYER ENGINE
+    // =========================================================================
+    function renderSceneDots() {
+      const container = document.getElementById('sceneDotsContainer');
+      container.innerHTML = scenes.map((s, idx) => {
+        const active = idx === currentSceneIndex;
+        const done = idx < currentSceneIndex;
+        return `
+          <button onclick="loadScene(${idx}, isPlaying)" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-display font-bold text-xs transition-all
+              ${active ? 'bg-emerald-600 text-white scale-110 ring-4 ring-emerald-200' :
+                done ? 'bg-amber-500 text-white' : 'bg-white text-slate-500 border-2 border-slate-200'}">
+              ${done ? '✓' : idx + 1}
+            </div>
+            <span class="hidden md:block text-[10px] font-extrabold mt-0.5 ${active ? 'text-emerald-800' : 'text-slate-500'}">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadScene(idx, autoSpeak = false) {
+      clearTimeout(autoAdvanceTimer);
+      stopSpeech();
+      currentSceneIndex = idx;
+      const scene = scenes[idx];
+
+      document.getElementById('sceneProgressLabel').textContent = `Scene ${idx + 1} of ${scenes.length}`;
+      document.getElementById('videoProgressBar').style.width = `${Math.round(((idx + 1) / scenes.length) * 100)}%`;
+      document.getElementById('sceneStage').innerHTML = scene.render();
+      document.getElementById('narrationText').textContent = scene.narration;
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === scenes.length - 1;
+      renderSceneDots();
+
+      if (idx === scenes.length - 1) launchConfetti();
+      if (autoSpeak || isPlaying) narrateScene();
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('mascotWrapper').classList.remove('mascot-talking');
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      ['065', '078', '095'].forEach(k => {
+        document.getElementById(`spd-${k}`).className = 'px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white';
+      });
+      const key = rate === 0.65 ? '065' : rate === 0.78 ? '078' : '095';
+      document.getElementById(`spd-${key}`).className = 'px-2.5 py-1 rounded-lg transition bg-emerald-600 text-white';
+      if (isPlaying) narrateScene();
+    }
+
+    function narrateScene() {
+      const scene = scenes[currentSceneIndex];
+      const mascot = document.getElementById('mascotWrapper');
+      const pill = document.getElementById('statusPill');
+
+      if (isPlaying) {
+        pill.classList.remove('hidden');
+        pill.textContent = scene.hasCheckpoint ? '⏸ Pauses for Checkpoint' : `🔊 Speaking (${speechRate}x)...`;
+      }
+
+      const onDone = () => {
+        mascot.classList.remove('mascot-talking');
+        if (!isPlaying) return;
+        if (scene.hasCheckpoint && !earnedStars.has(`scene-${currentSceneIndex}`)) {
+          pill.textContent = '👇 Tap your answer!';
+          return;
+        }
+        if (currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1300);
+        } else {
+          setPlayingState(false);
+        }
+      };
+
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(scene.narration);
+          u.rate = speechRate;
+          u.pitch = 1.03;
+          u.onstart = () => mascot.classList.add('mascot-talking');
+          u.onend = onDone;
+          u.onerror = onDone;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          autoAdvanceTimer = setTimeout(onDone, 6500);
+        }
+      } else {
+        autoAdvanceTimer = setTimeout(onDone, 6500);
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      document.getElementById('playIcon').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play';
+      const pill = document.getElementById('statusPill');
+      if (isPlaying) pill.classList.remove('hidden');
+      else { pill.classList.add('hidden'); clearTimeout(autoAdvanceTimer); stopSpeech(); }
+    }
+
+    function togglePlay() { if (isPlaying) setPlayingState(false); else { setPlayingState(true); narrateScene(); } }
+    function prevScene() { if (currentSceneIndex > 0) loadScene(currentSceneIndex - 1, isPlaying); }
+    function nextScene() { if (currentSceneIndex < scenes.length - 1) loadScene(currentSceneIndex + 1, isPlaying); }
+    function replayScene() { loadScene(currentSceneIndex, true); }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
+      if (!voiceEnabled) stopSpeech();
+    }
+
+    function checkScene(sceneIdx, ok, btn, msg) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (ok) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-emerald-700';
+        fb.textContent = msg;
+        awardStar(`scene-${sceneIdx}`);
+        if (isPlaying && currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1700);
+        }
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = msg;
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: PRACTICE ALL QUESTIONS (SECTIONS A, B, C, D)
+    // =========================================================================
+    const practiceSections = {
+      A: {
+        label: 'A. Fill in the Blanks (12)',
+        items: [
+          { id: 'a1', type: 'fill', prompt: '1. Forests cover more than ________ of India\'s total land area.', answers: ['one-fifth', 'one fifth', '1/5'], display: 'one-fifth', hint: 'Think of the fraction 1/5 written in words!' },
+          { id: 'a2', type: 'fill', prompt: '2. A forest is a gift of nature and is classified as a ________ resource.', answers: ['natural'], display: 'natural', hint: 'Resources given by nature are called ______ resources.' },
+          { id: 'a3', type: 'fill', prompt: '3. The roots of trees bind the soil and prevent soil ________.', answers: ['erosion'], display: 'erosion', hint: 'Washing away of topsoil is called soil ______.' },
+          { id: 'a4', type: 'fill', prompt: '4. Evergreen forests are also called ________ rainforests.', answers: ['tropical'], display: 'tropical', hint: 'Starts with T (page 76 table).' },
+          { id: 'a5', type: 'fill', prompt: '5. Deciduous forests are also called ________ forests.', answers: ['monsoon'], display: 'monsoon', hint: 'Named after the rainy season in India.' },
+          { id: 'a6', type: 'fill', prompt: '6. The ________ tree is found in the Sundarbans in the Ganga-Brahmaputra Delta.', answers: ['sundari'], display: 'Sundari', hint: 'The Sundarbans are named after this tree!' },
+          { id: 'a7', type: 'fill', prompt: '7. Cutting down trees in large numbers is called ________.', answers: ['deforestation'], display: 'deforestation', hint: 'Starts with De-.' },
+          { id: 'a8', type: 'fill', prompt: '8. Planting trees in a new area is called ________.', answers: ['afforestation'], display: 'afforestation', hint: 'A for All-new area!' },
+          { id: 'a9', type: 'fill', prompt: '9. Planting trees on deforested land is called ________.', answers: ['reforestation'], display: 'reforestation', hint: 'R for Re-planting!' },
+          { id: 'a10', type: 'fill', prompt: '10. The Government of India launched ________ to protect and plant trees.', answers: ['vana mahotsava', 'van mahotsava'], display: 'Vana Mahotsava', hint: 'Two words: Vana ________.' },
+          { id: 'a11', type: 'fill', prompt: '11. The ________ Movement took place in 1973 when village women embraced trees.', answers: ['chipko'], display: 'Chipko', hint: 'Means "to hug/stick to" in Hindi.' },
+          { id: 'a12', type: 'fill', prompt: '12. The Indian Forest Service was established in the year ________.', answers: ['1864'], display: '1864', hint: 'Look at the "My Roots, My Glory" box on page 77.' }
+        ]
+      },
+      B: {
+        label: 'B. True or False (8)',
+        items: [
+          { id: 'b1', type: 'tf', prompt: '1. Evergreen forest trees shed all their leaves in the dry season.', answer: 'False', hint: 'Deciduous trees shed leaves; Evergreen trees stay green all year!' },
+          { id: 'b2', type: 'tf', prompt: '2. Thorn forest trees have long roots, thick bark, and sharp thorns to survive without water.', answer: 'True', hint: 'Found in dry areas like Rajasthan and Gujarat.' },
+          { id: 'b3', type: 'tf', prompt: '3. Fir, spruce, and pine are coniferous trees found in Mountain Forests.', answer: 'True', hint: 'They are tall, cone-shaped trees with needle-like leaves.' },
+          { id: 'b4', type: 'tf', prompt: '4. Mangrove forests have special roots that grow above the ground.', answer: 'True', hint: 'They grow in muddy river deltas like the Ganga-Brahmaputra Delta.' },
+          { id: 'b5', type: 'tf', prompt: '5. The Chipko Movement took place in 1973 and Google honoured it with a Doodle in 2018.', answer: 'True', hint: '2018 was its 45th anniversary!' },
+          { id: 'b6', type: 'tf', prompt: '6. A National Park protects only animals and not plants.', answer: 'False', hint: 'Look Up box (p. 78): A National Park conserves BOTH wildlife and plants.' },
+          { id: 'b7', type: 'tf', prompt: '7. Animals are hunted by humans for their skin, fur, horn, and tusks.', answer: 'True', hint: 'This is a major threat to wildlife in India.' },
+          { id: 'b8', type: 'tf', prompt: '8. Keoladeo National Park in Rajasthan was earlier known as Bharatpur Bird Sanctuary.', answer: 'True', hint: 'Famous for spoonbill storks!' }
+        ]
+      },
+      C: {
+        label: 'C. Match Forests & Parks (12)',
+        items: [
+          { id: 'c1', type: 'match', prompt: '1. Evergreen Forests → Trees & Area', options: ['Ebony, rosewood, mahogany (Western Ghats, NE India)', 'Teak, sal, sandalwood (Deccan Plateau)', 'Babul, kikar, date palms (Rajasthan, Gujarat)'], answer: 'Ebony, rosewood, mahogany (Western Ghats, NE India)', hint: 'Heavy rainfall hardwood trees!' },
+          { id: 'c2', type: 'match', prompt: '2. Deciduous Forests → Trees & Area', options: ['Sundari tree (Ganga-Brahmaputra Delta)', 'Teak, sal, sandalwood, mahua (Deccan Plateau, Odisha, Bihar)', 'Fir, spruce, pine (Himalayas)'], answer: 'Teak, sal, sandalwood, mahua (Deccan Plateau, Odisha, Bihar)', hint: 'Monsoon forests.' },
+          { id: 'c3', type: 'match', prompt: '3. Thorn Forests → Trees & Area', options: ['Babul, kikar, date palms (Haryana, Rajasthan, Gujarat, MP)', 'Ebony & mahogany (Andaman Islands)', 'Sundari tree (Sundarbans)'], answer: 'Babul, kikar, date palms (Haryana, Rajasthan, Gujarat, MP)', hint: 'Dry regions with thorny bushes.' },
+          { id: 'c4', type: 'match', prompt: '4. Mountain Forests → Trees & Area', options: ['Fir, spruce, pine (Himalayan region & Nilgiris)', 'Teak & sal (Andhra Pradesh)', 'Babul & kikar (Rajasthan)'], answer: 'Fir, spruce, pine (Himalayan region & Nilgiris)', hint: 'Coniferous cone-bearing trees.' },
+          { id: 'c5', type: 'match', prompt: '5. Mangrove Forests → Trees & Area', options: ['Fir & pine (Himalayas)', 'Sundari tree (Ganga-Brahmaputra Delta)', 'Mahua & sandalwood (Bihar)'], answer: 'Sundari tree (Ganga-Brahmaputra Delta)', hint: 'Tidal forests in river deltas.' },
+          { id: 'c6', type: 'match', prompt: '6. Jim Corbett National Park → State', options: ['Uttarakhand', 'Kerala', 'Gujarat', 'Assam'], answer: 'Uttarakhand', hint: 'Located in the Himalayan foothills state of Uttarakhand.' },
+          { id: 'c7', type: 'match', prompt: '7. Kanha National Park → State', options: ['Rajasthan', 'Madhya Pradesh', 'West Bengal', 'Kerala'], answer: 'Madhya Pradesh', hint: 'Located in central India (MP).' },
+          { id: 'c8', type: 'match', prompt: '8. Gir Wildlife Sanctuary (Asiatic Lions) → State', options: ['Gujarat', 'Assam', 'Uttarakhand', 'West Bengal'], answer: 'Gujarat', hint: 'Home of the Asiatic lion!' },
+          { id: 'c9', type: 'match', prompt: '9. Sundarbans → State', options: ['Kerala', 'Madhya Pradesh', 'West Bengal', 'Gujarat'], answer: 'West Bengal', hint: 'Ganga-Brahmaputra Delta in eastern India.' },
+          { id: 'c10', type: 'match', prompt: '10. Periyar National Park → State', options: ['Kerala', 'Rajasthan', 'Assam', 'Uttarakhand'], answer: 'Kerala', hint: 'Located in southern India.' },
+          { id: 'c11', type: 'match', prompt: '11. Kaziranga & Manas National Parks (One-horned Rhino) → State', options: ['Assam', 'Gujarat', 'Rajasthan', 'Madhya Pradesh'], answer: 'Assam', hint: 'North-east India.' },
+          { id: 'c12', type: 'match', prompt: '12. Sariska, Ranthambore & Keoladeo National Park → State', options: ['Rajasthan', 'Kerala', 'West Bengal', 'Assam'], answer: 'Rajasthan', hint: 'Keoladeo was earlier Bharatpur Bird Sanctuary.' }
+        ]
+      },
+      D: {
+        label: 'D. Think, Analyse & Q&A (8)',
+        items: [
+          {
+            id: 'd1', type: 'qa',
+            badge: 'Think about it! (Page 74)',
+            prompt: 'India is known to be a megadiverse country. What do you think this means?',
+            modelAnswer: 'It means India is home to a huge variety of plants, trees, birds, and wild animals across its many different landforms and climates (mountains, deserts, rainforests, and deltas).'
+          },
+          {
+            id: 'd2', type: 'qa',
+            badge: 'I Analyse Q1 (Page 78)',
+            prompt: '\'Saving forests means saving our environment.\' Do you agree? Why?',
+            modelAnswer: 'Yes, I agree! Forests give us oxygen to breathe, absorb carbon dioxide to control climate change, prevent soil erosion, promote rainfall, and provide shelter to wildlife. Without forests, the entire environment would be harmed.'
+          },
+          {
+            id: 'd3', type: 'qa',
+            badge: 'I Analyse Q2 (Page 78)',
+            prompt: 'What are the challenges that we may face while conserving forests and wildlife? Can you think of any solution to such challenges?',
+            modelAnswer: 'Challenges: Deforestation (cutting trees for cities/wood), overuse of forest resources, and illegal hunting of animals for skin, fur, horn, and tusks. Solutions: Practice afforestation and reforestation, celebrate Vana Mahotsava, enforce strict anti-hunting laws, and protect National Parks and Wildlife Sanctuaries.'
+          },
+          {
+            id: 'd4', type: 'qa',
+            badge: 'Short Answer',
+            prompt: 'List any four important uses of forests.',
+            modelAnswer: '1) Give oxygen and absorb carbon dioxide. 2) Roots bind soil and prevent soil erosion. 3) Improve soil quality and promote rainfall. 4) Provide fruits, medicines, fodder, timber (houses, furniture, paper), and shelter for animals.'
+          },
+          {
+            id: 'd5', type: 'qa',
+            badge: 'Short Answer',
+            prompt: 'What is the difference between Afforestation and Reforestation?',
+            modelAnswer: 'Afforestation is the practice of planting trees in a brand-new area where there was no forest before. Reforestation is the practice of planting trees on deforested land where trees were previously cut down.'
+          },
+          {
+            id: 'd6', type: 'qa',
+            badge: 'Short Answer',
+            prompt: 'Distinguish between a National Park and a Wildlife Sanctuary.',
+            modelAnswer: 'A National Park is a park in use for the conservation of both wildlife and plants. A Wildlife Sanctuary is a naturally-occurring sanctuary that protects wildlife species from being hunted.'
+          },
+          {
+            id: 'd7', type: 'qa',
+            badge: 'Short Answer',
+            prompt: 'Why is wildlife in India facing threats today?',
+            modelAnswer: 'Wildlife in India is facing threats due to the destruction of forests, overuse of forest resources, and hunting—animals are killed by humans for their skin, fur, horn, and tusks.'
+          },
+          {
+            id: 'd8', type: 'qa',
+            badge: 'Long Answer',
+            prompt: 'Write a short note on the Chipko Movement.',
+            modelAnswer: 'The Chipko Movement took place in 1973 in India. Village women embraced (hugged) trees to stop them from being cut down. This movement highlighted the importance of trees in the lives of common people. In 2018, Google dedicated a Doodle to its 45th anniversary.'
+          }
+        ]
+      }
+    };
+
+    let activeSection = 'A';
+
+    function renderPracticeTabs() {
+      const container = document.getElementById('practiceSubTabs');
+      container.innerHTML = Object.keys(practiceSections).map(key => {
+        const active = key === activeSection;
+        return `
+          <button onclick="selectPracticeSection('${key}')" class="px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition border-2
+            ${active ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300'}">
+            ${practiceSections[key].label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPracticeSection(key) {
+      activeSection = key;
+      renderPracticeTabs();
+      renderPracticeItems();
+      updateSectionScore();
+    }
+
+    function updateSectionScore() {
+      const items = practiceSections[activeSection].items;
+      const solved = items.filter(it => earnedStars.has(`q-${it.id}`)).length;
+      document.getElementById('sectionScoreText').textContent = `${solved} / ${items.length}`;
+    }
+
+    function renderPracticeItems() {
+      const items = practiceSections[activeSection].items;
+      const container = document.getElementById('practiceContainer');
+
+      container.innerHTML = items.map(item => {
+        const solved = earnedStars.has(`q-${item.id}`);
+        if (item.type === 'fill') {
+          return `
+            <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <p class="font-bold text-slate-800 text-sm sm:text-base">${item.prompt}</p>
+                ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐ Solved</span>' : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <input id="in-${item.id}" type="text" placeholder="Type answer..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:outline-none font-bold text-sm" />
+                <button onclick="checkFill('${item.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm">Check Answer</button>
+              </div>
+              <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1.5"></p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 px-2.5 py-1 rounded-lg">👁 Show Answer</button>
+              </div>
+              <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+              <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg p-2">✅ Answer: ${item.display}</p>
+            </div>
+          `;
+        }
+
+        if (item.type === 'tf') {
+          return `
+            <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <p class="font-bold text-slate-800 text-sm sm:text-base">${item.prompt}</p>
+                ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐ Solved</span>' : ''}
+              </div>
+              <div class="flex gap-2 mb-2">
+                <button onclick="checkTF('${item.id}', 'True', '${item.answer}', this)" class="px-5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border-2 border-slate-300 font-display font-bold text-sm">True</button>
+                <button onclick="checkTF('${item.id}', 'False', '${item.answer}', this)" class="px-5 py-1.5 rounded-xl bg-slate-50 hover:bg-rose-50 border-2 border-slate-300 font-display font-bold text-sm">False</button>
+              </div>
+              <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1.5"></p>
+              <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">💡 Hint</button>
+              <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+            </div>
+          `;
+        }
+
+        if (item.type === 'match') {
+          return `
+            <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <p class="font-bold text-slate-800 text-sm sm:text-base">${item.prompt}</p>
+                ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐ Solved</span>' : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <select id="sel-${item.id}" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:outline-none font-bold text-xs sm:text-sm bg-white">
+                  <option value="">-- Choose the correct match --</option>
+                  ${item.options.map(o => `<option value="${o.replace(/"/g, '&quot;')}">${o}</option>`).join('')}
+                </select>
+                <button onclick="checkMatch('${item.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm">Check</button>
+              </div>
+              <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1.5"></p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 px-2.5 py-1 rounded-lg">👁 Show Answer</button>
+              </div>
+              <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+              <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg p-2">✅ Answer: ${item.answer}</p>
+            </div>
+          `;
+        }
+
+        // Section D: Model Topper Q&A
+        return `
+          <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${item.badge}</span>
+              ${solved ? '<span class="text-xs font-extrabold text-emerald-600">⭐ Reviewed</span>' : ''}
+            </div>
+            <p class="font-bold text-slate-800 text-sm sm:text-base mb-3">${item.prompt}</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="revealModelAnswer('${item.id}')" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm">
+                👁 Show Model Topper Answer
+              </button>
+            </div>
+            <div id="qa-${item.id}" class="hidden mt-3 text-xs sm:text-sm font-bold text-emerald-950 bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3 leading-relaxed">
+              ✨ <strong>Topper's Model Answer:</strong> ${item.modelAnswer}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleEl(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    function checkFill(id) {
+      const item = practiceSections.A.items.find(i => i.id === id);
+      const val = document.getElementById(`in-${id}`).value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const fb = document.getElementById(`fb-${id}`);
+      if (item.answers.includes(val)) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Spot on! Star earned! ⭐';
+        awardStar(`q-${id}`);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Almost! Check your spelling or tap 💡 Hint.';
+      }
+    }
+
+    function checkTF(id, picked, correct, btn) {
+      const fb = document.getElementById(`fb-${id}`);
+      if (picked === correct) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Correct! Star earned! ⭐';
+        awardStar(`q-${id}`);
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Not quite—tap 💡 Hint and try again!';
+      }
+    }
+
+    function checkMatch(id) {
+      const item = practiceSections.C.items.find(i => i.id === id);
+      const picked = document.getElementById(`sel-${id}`).value;
+      const fb = document.getElementById(`fb-${id}`);
+      if (picked === item.answer) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Perfect match! Star earned! ⭐';
+        awardStar(`q-${id}`);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Try another option or check 💡 Hint!';
+      }
+    }
+
+    function revealModelAnswer(id) {
+      document.getElementById(`qa-${id}`).classList.toggle('hidden');
+      awardStar(`q-${id}`);
+    }
+
+    // =========================================================================
+    // CONFETTI ANIMATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const colors = ['#059669', '#10B981', '#F59E0B', '#38BDF8', '#EC4899'];
+      for (let i = 0; i < 55; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 50,
+          w: 7 + Math.random() * 4,
+          h: 8 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 3.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 9
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else confettiAnimId = null;
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('resize', resizeConfetti);
+    window.onload = function () {
+      resizeConfetti();
+      loadScene(0, false);
+      renderPracticeTabs();
+      renderPracticeItems();
+      updateSectionScore();
+    };
+  </script>
+</body>
+</html>
