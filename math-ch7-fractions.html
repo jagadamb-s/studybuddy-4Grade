@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 7: Fractions — Interactive Video & Practice Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-friendly Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-hand: 'Patrick Hand', cursive;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #eef2ff 0%, #fef9c3 50%, #ecfdf5 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-hand {
+      font-family: var(--font-hand);
+    }
+
+    /* Smooth Scene & Element Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8) translateY(12px); }
+      70% { transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes mascotTalk {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.45); }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-slide {
+      opacity: 0;
+      animation: slideUp 0.45s ease-out forwards;
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.28s; }
+    .delay-3 { animation-delay: 0.44s; }
+    .delay-4 { animation-delay: 0.6s; }
+    .delay-5 { animation-delay: 0.76s; }
+
+    .mascot-talking .owl-beak {
+      transform-origin: center;
+      animation: mascotTalk 0.28s infinite;
+    }
+
+    /* Stacked Fraction Display */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 3px;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+    .frac-num {
+      border-bottom: 2.5px solid currentColor;
+      padding: 0 4px 1px 4px;
+    }
+    .frac-den {
+      padding: 1px 4px 0 4px;
+    }
+
+    /* Ruled Notebook Paper Style for Tab 3 */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+      background-size: 100% 32px;
+      border-left: 4px solid #f43f5e;
+    }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Print Styles for Topper's Notebook */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+      }
+      #tab-notebook {
+        display: block !important;
+      }
+      .notebook-paper {
+        background-image: none !important;
+        border-left: 3px solid #f43f5e !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="mainCard" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-indigo-200 overflow-hidden flex flex-col">
+
+    <!-- ==================== HEADER & STAR PROGRESS ==================== -->
+    <header class="no-print bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white px-4 py-3.5 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-inner">
+            🦉
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-2xl font-bold tracking-wide leading-tight">
+              Chapter 7: Fractions
+            </h1>
+            <p class="text-xs sm:text-sm text-indigo-100 font-semibold">
+              Grade 4 Maths • C.P. Goenka International School
+            </p>
+          </div>
+        </div>
+
+        <!-- Star Counter & Progress -->
+        <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">⭐</span>
+            <span id="starCount" class="font-display font-bold text-xl">0</span>
+          </div>
+          <div class="w-24 sm:w-32">
+            <div class="flex justify-between text-[10px] font-extrabold text-indigo-100 mb-0.5">
+              <span>Mastery</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="w-full h-2 bg-white/30 rounded-full overflow-hidden">
+              <div id="masteryBar" class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="mt-3.5 flex flex-wrap gap-2">
+        <button id="nav-video" onclick="switchMainTab('video')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md">
+          🎬 Interactive Video Lesson
+        </button>
+        <button id="nav-practice" onclick="switchMainTab('practice')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          ✏️ Practice Exercises (7A–7H)
+        </button>
+        <button id="nav-notebook" onclick="switchMainTab('notebook')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          📓 Topper's Notebook
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: INTERACTIVE ANIMATED VIDEO LESSON                            -->
+    <!-- =================================================================== -->
+    <section id="tab-video" class="no-print flex flex-col">
+      <!-- Scene Progress Dots -->
+      <div class="bg-indigo-50/90 px-4 py-2.5 border-b border-indigo-100">
+        <div class="flex items-center justify-between gap-1 sm:gap-2 max-w-3xl mx-auto" id="sceneDotsContainer"></div>
+      </div>
+
+      <!-- Animated Stage -->
+      <div class="relative bg-gradient-to-b from-sky-50/70 via-white to-amber-50/40 min-h-[440px] flex flex-col justify-between p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="sceneBadge" class="inline-flex items-center gap-1.5 bg-indigo-100 text-indigo-800 font-display font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full">
+            Scene 1 of 8
+          </span>
+          <span id="statusPill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 hidden">
+            🔊 Speaking calmly...
+          </span>
+        </div>
+
+        <!-- Dynamic Scene Content -->
+        <div id="sceneStage" class="flex-1 flex flex-col items-center justify-center w-full"></div>
+
+        <!-- Professor Hoot Mascot + Teacher Caption Box -->
+        <div class="mt-4 pt-3 border-t border-indigo-100 flex items-end gap-3 sm:gap-4">
+          <div id="mascotWrapper" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 anim-float">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#6366F1"/>
+              <ellipse cx="50" cy="66" rx="22" ry="23" fill="#E0E7FF"/>
+              <polygon points="22,30 30,14 40,26" fill="#4F46E5"/>
+              <polygon points="78,30 70,14 60,26" fill="#4F46E5"/>
+              <circle cx="37" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="63" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="38" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="62" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="40" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="64" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="37" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="63" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="49" y1="44" x2="51" y2="44" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon class="owl-beak" points="45,52 55,52 50,61" fill="#F59E0B"/>
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B"/>
+              <line x1="70" y1="22" x2="76" y2="34" stroke="#FACC15" stroke-width="2.5"/>
+              <circle cx="76" cy="35" r="3" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div class="flex-1 bg-white border-2 border-indigo-200 rounded-2xl rounded-bl-sm p-3.5 sm:p-4 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-500 mb-1">
+              Professor Hoot (Read Along):
+            </p>
+            <p id="narrationText" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls Bar with Speed Selector -->
+      <footer class="bg-slate-900 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <!-- Playback Controls -->
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" onclick="prevScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            ← <span class="hidden sm:inline">Prev</span>
+          </button>
+          <button id="btnPlayPause" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-2">
+            <span id="playIcon">▶️</span>
+            <span id="playLabel">Play Lesson</span>
+          </button>
+          <button id="btnNext" onclick="nextScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            <span class="hidden sm:inline">Next</span> →
+          </button>
+          <button onclick="replayScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-xs sm:text-sm" title="Replay Scene">
+            🔄
+          </button>
+        </div>
+
+        <!-- Calm Voice Speed Selector & Voice Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700 text-xs font-bold">
+            <span class="px-2 text-slate-400 hidden md:inline">Speed:</span>
+            <button id="spd-065" onclick="setSpeechSpeed(0.65)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.65x Slow</button>
+            <button id="spd-078" onclick="setSpeechSpeed(0.78)" class="px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white">0.78x Kid</button>
+            <button id="spd-095" onclick="setSpeechSpeed(0.95)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.95x</button>
+          </div>
+
+          <button id="btnVoice" onclick="toggleVoice()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">ON</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PRACTICE ALL TEXTBOOK EXERCISES (FUN TIME + 7A TO 7H)        -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="no-print hidden flex-col p-4 sm:p-6 bg-slate-50/70 min-h-[500px]">
+      <div class="mb-4">
+        <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700">
+          ✏️ Practice All Textbook Exercises
+        </h2>
+        <p class="text-sm text-slate-600 font-semibold">
+          Pick any exercise below, type or tap your answer, check it, and use the 💡 Hint if you need help!
+        </p>
+      </div>
+
+      <!-- Exercise Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-5" id="exerciseSubTabs"></div>
+
+      <!-- Active Exercise Questions Container -->
+      <div id="exerciseContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TOPPER'S NOTEBOOK (PRINTABLE REVISION SHEET)                 -->
+    <!-- =================================================================== -->
+    <section id="tab-notebook" class="hidden flex-col p-4 sm:p-6 bg-amber-50/30">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700">
+            📓 Topper's Notebook — Chapter 7: Fractions
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            100% textbook-accurate revision notes, formulas, and exam traps ready to print!
+          </p>
+        </div>
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-md active:scale-95 transition flex items-center gap-2">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+
+      <!-- Ruled Notebook Sheet -->
+      <div class="notebook-paper rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-800">
+        <div class="border-b-2 border-indigo-200 pb-3 flex flex-wrap justify-between items-end gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-500">C.P. Goenka International School • Grade 4 Maths</p>
+            <h3 class="text-2xl sm:text-3xl font-hand font-bold text-indigo-800">Chapter 7: Fractions — Complete Revision Sheet</h3>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full border border-amber-300">
+            100% Textbook Coverage
+          </span>
+        </div>
+
+        <!-- Section 1 -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-700 mb-2">1. Fractions as Parts of a Whole</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base font-semibold">
+            <li><span class="highlight-yellow">Equal parts of a whole are called fractions.</span> (If parts are unequal, it is NOT a fraction.)</li>
+            <li>2 equal parts → <strong>one-half</strong> (${1/2}$) &nbsp;|&nbsp; 3 equal parts → <strong>one-third</strong> (${1/3}$) &nbsp;|&nbsp; 4 equal parts → <strong>one-fourth</strong> or <strong>quarter</strong> (${1/4}$).</li>
+            <li><strong>Numerator (Top / North):</strong> Number of parts considered (shaded/taken).</li>
+            <li><strong>Denominator (Bottom / Down):</strong> Total number of equal parts in the whole.</li>
+          </ul>
+        </div>
+
+        <!-- Section 2 -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-700 mb-2">2. The 5 Types of Fractions</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold">
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+              <strong class="text-sky-800">Unit Fractions:</strong> Have <strong>1</strong> as the numerator. (e.g., 1/3, 1/5, 1/7, 1/9)
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+              <strong class="text-emerald-800">Like Fractions:</strong> Have the <strong>same denominator</strong>. (e.g., 1/5, 2/5, 3/5, 4/5)
+            </div>
+            <div class="bg-purple-50 border border-purple-200 rounded-xl p-3">
+              <strong class="text-purple-800">Unlike Fractions:</strong> Do <strong>not</strong> have the same denominator. (e.g., 2/3 and 3/4)
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+              <strong class="text-amber-800">Proper Fractions:</strong> Numerator <strong>&lt;</strong> Denominator. Less than 1 whole. (e.g., 2/3, 5/7, 9/10)
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 sm:col-span-2">
+              <strong class="text-rose-800">Improper (Top-Heavy) Fractions:</strong> Numerator <strong>≥</strong> Denominator. Represents 1 or more objects. (e.g., 3/2, 6/5, 11/7, 15/13)
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3 & 4 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4">
+            <h4 class="font-display font-bold text-base text-indigo-800 mb-1.5">3. Equivalent Fractions</h4>
+            <p class="text-sm font-semibold mb-1.5">Multiply or divide BOTH numerator and denominator by the same <strong>non-zero number</strong>.</p>
+            <p class="text-xs font-bold text-indigo-700">• 3/4 = 6/8 = 9/12 = 12/16 = 15/20</p>
+            <p class="text-xs font-bold text-indigo-700">• 32/48 = 16/24 = 8/12 = 4/6</p>
+          </div>
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+            <h4 class="font-display font-bold text-base text-emerald-800 mb-1.5">4. Fractions of a Collection</h4>
+            <p class="text-sm font-semibold mb-1.5"><strong>Remember Box:</strong> In fractions, the word <strong>'of'</strong> means <strong>multiplication (×)</strong>.</p>
+            <p class="text-xs font-bold text-emerald-700">• 1/3 of 18 = 1/3 × 18 = 18 ÷ 3 = 6 shells</p>
+          </div>
+        </div>
+
+        <!-- Section 5 -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-700 mb-2">5. Addition & Subtraction of Like Fractions</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold">
+            <div class="bg-white border-2 border-blue-200 rounded-xl p-3">
+              <p class="font-bold text-blue-700">Addition Formula:</p>
+              <p>Sum = (Sum of numerators) / (Common denominator)</p>
+              <p class="text-xs text-slate-600 mt-1">Example: 3/7 + 1/7 + 2/7 = 6/7</p>
+            </div>
+            <div class="bg-white border-2 border-lime-300 rounded-xl p-3">
+              <p class="font-bold text-lime-700">Subtraction Formula:</p>
+              <p>Difference = (Difference of numerators) / (Common denominator)</p>
+              <p class="text-xs text-slate-600 mt-1">Example: 9/10 − 3/10 = 6/10</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Traps Callout -->
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-rose-700 mb-1.5">⚠️ Topper's Exam Traps (Don't Lose Marks Here!)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-sm font-bold text-rose-900">
+            <li><strong>NEVER add or subtract the denominators!</strong> 3/7 + 1/7 = 4/7 (NOT 4/14).</li>
+            <li><strong>Watch the word "from":</strong> "Subtract 3/10 <em>from</em> 9/10" means 9/10 − 3/10 (the number after "from" goes first!).</li>
+            <li><strong>Remember Box:</strong> Numbers other than 0 are called <em>non-zero numbers</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== FINAL CELEBRATION MODAL ==================== -->
+  <div id="celebrationModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-amber-300 anim-pop">
+      <div class="text-6xl mb-3">🏆🎉</div>
+      <h2 class="text-2xl sm:text-3xl font-display font-bold text-indigo-700 mb-2">
+        Fraction Champion!
+      </h2>
+      <p class="text-slate-600 font-bold mb-4">
+        You finished all 8 scenes of Chapter 7: Fractions! Now try the Practice Exercises (7A–7H) to become unstoppable!
+      </p>
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 mb-6">
+        <p class="text-xs uppercase font-extrabold text-amber-700 tracking-wider">Stars Earned So Far</p>
+        <p class="text-4xl font-display font-bold text-amber-500 mt-1" id="finalStarsText">⭐ 0</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="goToPracticeFromModal()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold shadow-md transition">
+          ✏️ Practice Exercises
+        </button>
+        <button onclick="closeCelebration()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE
+    // =========================================================================
+    let currentMainTab = 'video';
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let speechRate = 0.78; // Calm, kid-friendly default pace
+    let autoAdvanceTimer = null;
+    const earnedStarKeys = new Set();
+    const TOTAL_MASTERY_GOAL = 25;
+
+    function frac(n, d, colorClass = '') {
+      return `<span class="frac ${colorClass}"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span>`;
+    }
+
+    function awardStar(key) {
+      if (!earnedStarKeys.has(key)) {
+        earnedStarKeys.add(key);
+        const count = earnedStarKeys.size;
+        document.getElementById('starCount').textContent = count;
+        const pct = Math.min(100, Math.round((count / TOTAL_MASTERY_GOAL) * 100));
+        document.getElementById('progressPercent').textContent = `${pct}%`;
+        document.getElementById('masteryBar').style.width = `${pct}%`;
+        launchConfetti();
+      }
+    }
+
+    // =========================================================================
+    // MAIN TAB SWITCHING
+    // =========================================================================
+    function switchMainTab(tab) {
+      currentMainTab = tab;
+      stopSpeech();
+      setPlayingState(false);
+
+      ['video', 'practice', 'notebook'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          sec.classList.add('flex');
+          btn.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('flex');
+          btn.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: 8 DEEPLY EXPLAINED ANIMATED SCENES
+    // =========================================================================
+    const scenes = [
+      // SCENE 1
+      {
+        shortTitle: "Warm Up",
+        title: "Arpit's Birthday Party (Equal Parts)",
+        hasCheckpoint: false,
+        narration: "Welcome to Chapter 7: Fractions! Let's start at Arpit's birthday party. Arpit's mother cut his cake into 4 equal parts, so each slice is one-fourth, also called a quarter. His grandmother cut each sandwich into 2 equal parts, making one-half. His aunt brought a pizza cut into 3 equal parts, making one-third. Remember this golden rule: parts MUST be equal in size to be called a fraction!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-3 anim-pop">
+              🎂 Scene 1: Arpit's Birthday Party
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3 flex flex-col items-center anim-pop delay-1">
+                <svg viewBox="0 0 120 120" class="w-24 h-24 mb-2">
+                  <circle cx="60" cy="60" r="46" fill="#FBCFE8" stroke="#DB2777" stroke-width="3"/>
+                  <path d="M60,60 L60,14 A46,46 0 0,1 106,60 Z" fill="#F472B6" stroke="#DB2777" stroke-width="2"/>
+                  <line x1="60" y1="14" x2="60" y2="106" stroke="#9D174D" stroke-width="2.5" stroke-dasharray="4,2"/>
+                  <line x1="14" y1="60" x2="106" y2="60" stroke="#9D174D" stroke-width="2.5" stroke-dasharray="4,2"/>
+                </svg>
+                <p class="font-display font-bold text-pink-700">Cake (4 equal parts)</p>
+                <p class="text-xs font-bold text-slate-600">${frac(1,4,'text-pink-700')} = One-fourth (Quarter)</p>
+              </div>
+
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex flex-col items-center anim-pop delay-2">
+                <svg viewBox="0 0 120 120" class="w-24 h-24 mb-2">
+                  <rect x="18" y="22" width="84" height="76" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+                  <polygon points="18,22 102,22 18,98" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
+                  <line x1="18" y1="98" x2="102" y2="22" stroke="#92400E" stroke-width="3" stroke-dasharray="5,3"/>
+                </svg>
+                <p class="font-display font-bold text-amber-700">Sandwich (2 equal parts)</p>
+                <p class="text-xs font-bold text-slate-600">${frac(1,2,'text-amber-700')} = One-half</p>
+              </div>
+
+              <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3 flex flex-col items-center anim-pop delay-3">
+                <svg viewBox="0 0 120 120" class="w-24 h-24 mb-2">
+                  <circle cx="60" cy="60" r="46" fill="#FED7AA" stroke="#EA580C" stroke-width="4"/>
+                  <path d="M60,60 L60,14 A46,46 0 0,1 100,83 Z" fill="#FB923C" stroke="#EA580C" stroke-width="2"/>
+                  <line x1="60" y1="60" x2="60" y2="14" stroke="#9A3412" stroke-width="2.5"/>
+                  <line x1="60" y1="60" x2="100" y2="83" stroke="#9A3412" stroke-width="2.5"/>
+                  <line x1="60" y1="60" x2="20" y2="83" stroke="#9A3412" stroke-width="2.5"/>
+                </svg>
+                <p class="font-display font-bold text-orange-700">Pizza (3 equal parts)</p>
+                <p class="text-xs font-bold text-slate-600">${frac(1,3,'text-orange-700')} = One-third</p>
+              </div>
+            </div>
+            <div class="bg-indigo-600 text-white rounded-2xl px-4 py-2.5 inline-block shadow-md anim-slide delay-4">
+              <p class="font-display font-bold text-sm sm:text-base">
+                ✨ Why Equal? If one slice is huge and another is tiny, it is NOT a fraction!
+              </p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 2
+      {
+        shortTitle: "N & D",
+        title: "Numerator & Denominator",
+        hasCheckpoint: true,
+        narration: "How do we write a fraction? Use the memory trick: N is for North, on TOP, showing the parts taken. D is for Down, on the BOTTOM, showing the total equal parts. Look at Example 1: 2 out of 6 triangles are yellow, so 2/6. Look at Example 2: 3 out of 8 parts are blue, so 3/8 are coloured and 5/8 are not coloured. Now try the quick checkpoint below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              🔢 Scene 2: Numerator & Denominator
+            </h2>
+
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2.5 mb-3 inline-flex items-center gap-4 anim-pop delay-1">
+              <div class="text-right text-xs sm:text-sm font-extrabold">
+                <div class="text-indigo-700">N = North (Top) →</div>
+                <div class="mt-2 text-emerald-700">D = Down (Bottom) →</div>
+              </div>
+              <div class="text-2xl font-display font-bold">
+                <div class="text-indigo-600 border-b-4 border-slate-800 px-3">Numerator</div>
+                <div class="text-emerald-600 px-3">Denominator</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-left">
+              <div class="bg-white border-2 border-slate-200 rounded-2xl p-3 anim-slide delay-2">
+                <p class="text-xs font-extrabold text-orange-600 uppercase mb-1">Example 1: 6 Equal Triangles</p>
+                <svg viewBox="0 0 210 52" class="w-full h-12 mb-1">
+                  <polygon points="10,45 28,10 46,45" fill="#FACC15" stroke="#1E293B" stroke-width="2"/>
+                  <polygon points="32,12 50,47 68,12" fill="#4ADE80" stroke="#1E293B" stroke-width="2"/>
+                  <polygon points="60,45 78,10 96,45" fill="#FACC15" stroke="#1E293B" stroke-width="2"/>
+                  <polygon points="82,12 100,47 118,12" fill="#4ADE80" stroke="#1E293B" stroke-width="2"/>
+                  <polygon points="110,45 128,10 146,45" fill="#4ADE80" stroke="#1E293B" stroke-width="2"/>
+                  <polygon points="132,12 150,47 168,12" fill="#4ADE80" stroke="#1E293B" stroke-width="2"/>
+                </svg>
+                <p class="text-xs font-bold">Yellow = ${frac(2,6,'text-amber-600')} &nbsp;|&nbsp; Green = ${frac(4,6,'text-emerald-600')}</p>
+              </div>
+              <div class="bg-white border-2 border-slate-200 rounded-2xl p-3 anim-slide delay-3">
+                <p class="text-xs font-extrabold text-blue-600 uppercase mb-1">Example 2: 8 Equal Parts</p>
+                <svg viewBox="0 0 256 44" class="w-full h-12 mb-1">
+                  <path d="M4,36 A14,14 0 0,1 32,36 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+                  <path d="M35,36 A14,14 0 0,1 63,36 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+                  <path d="M66,36 A14,14 0 0,1 94,36 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+                  <path d="M97,36 A14,14 0 0,1 125,36 Z" fill="#FFF" stroke="#1E293B" stroke-width="2"/>
+                  <path d="M128,36 A14,14 0 0,1 156,36 Z" fill="#FFF" stroke="#1E293B" stroke-width="2"/>
+                  <path d="M159,36 A14,14 0 0,1 187,36 Z" fill="#FFF" stroke="#1E293B" stroke-width="2"/>
+                  <path d="M190,36 A14,14 0 0,1 218,36 Z" fill="#FFF" stroke="#1E293B" stroke-width="2"/>
+                  <path d="M221,36 A14,14 0 0,1 249,36 Z" fill="#FFF" stroke="#1E293B" stroke-width="2"/>
+                </svg>
+                <p class="text-xs font-bold">Coloured = ${frac(3,8,'text-blue-600')} &nbsp;|&nbsp; Not Coloured = ${frac(5,8,'text-slate-600')}</p>
+              </div>
+            </div>
+
+            <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 anim-pop delay-4">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: In the fraction ${frac(5, 9, 'text-indigo-700')}, which number is the <strong>Denominator</strong>?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkSceneAnswer(1, false, this, '5 is on top (North), so 5 is the Numerator!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-display font-bold text-lg hover:bg-indigo-100">5</button>
+                <button onclick="checkSceneAnswer(1, true, this, 'Correct! 9 is Down at the bottom, so 9 is the Denominator! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-display font-bold text-lg hover:bg-indigo-100">9</button>
+              </div>
+              <p id="scene-fb-1" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 3
+      {
+        shortTitle: "Unit & Like",
+        title: "Types of Fractions (Part 1: Unit, Like & Unlike)",
+        hasCheckpoint: true,
+        narration: "Let's learn the first three types of fractions! First, Unit Fractions always have 1 as their numerator, like 1/3, 1/5, 1/7, and 1/9. Second, Like Fractions have the exact same denominator, like 1/5, 2/5, 3/5, and 4/5. Third, Unlike Fractions have different denominators, like 2/3 and 3/4. Now tap the pair of Like Fractions below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-3 anim-pop">
+              🧩 Scene 3: Unit, Like & Unlike Fractions
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 anim-pop delay-1">
+                <p class="font-display font-bold text-sky-700 text-base">Unit Fractions</p>
+                <p class="text-xs font-bold text-slate-600 mb-2">Numerator is always <strong>1</strong></p>
+                <p class="text-base font-bold text-sky-800">${frac(1,3)} ${frac(1,5)} ${frac(1,7)} ${frac(1,9)}</p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 anim-pop delay-2">
+                <p class="font-display font-bold text-emerald-700 text-base">Like Fractions</p>
+                <p class="text-xs font-bold text-slate-600 mb-2"><strong>Same</strong> denominator</p>
+                <p class="text-base font-bold text-emerald-800">${frac(1,5)} ${frac(2,5)} ${frac(3,5)} ${frac(4,5)}</p>
+              </div>
+              <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3 anim-pop delay-3">
+                <p class="font-display font-bold text-purple-700 text-base">Unlike Fractions</p>
+                <p class="text-xs font-bold text-slate-600 mb-2"><strong>Different</strong> denominators</p>
+                <p class="text-base font-bold text-purple-800">${frac(2,3)} and ${frac(3,4)}</p>
+              </div>
+            </div>
+
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 anim-slide delay-4">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Which pair are <strong>Like Fractions</strong>?</p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="checkSceneAnswer(2, false, this, 'Denominators 3 and 4 are different, so they are Unlike!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-bold hover:bg-emerald-100">${frac(2,3)} and ${frac(3,4)}</button>
+                <button onclick="checkSceneAnswer(2, true, this, 'Yes! Both have 7 as the denominator, so they are Like Fractions! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-bold hover:bg-emerald-100">${frac(2,7)} and ${frac(5,7)}</button>
+              </div>
+              <p id="scene-fb-2" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 4
+      {
+        shortTitle: "Proper/Imp",
+        title: "Proper vs. Improper (Top-Heavy) Fractions",
+        hasCheckpoint: true,
+        narration: "Now let's compare Proper and Improper fractions! In a Proper fraction, the numerator is smaller than the denominator, so it is always less than 1 whole object—like 2/3, 5/7, or 9/10. In an Improper fraction, the numerator is greater than or equal to the denominator—like 3/2, 6/5, or 11/7. That is why we call them top-heavy fractions! Tap the Improper fraction below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-3 anim-pop">
+              ⚖️ Scene 4: Proper vs. Improper Fractions
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 anim-pop delay-1">
+                <p class="font-display font-bold text-amber-800 text-lg">Proper Fractions</p>
+                <p class="text-xs font-bold text-slate-600 mb-2">Numerator &lt; Denominator (Less than 1 whole)</p>
+                <p class="text-lg font-bold text-amber-700">${frac(2,3)} &nbsp; ${frac(5,7)} &nbsp; ${frac(9,10)}</p>
+              </div>
+              <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 anim-pop delay-2">
+                <p class="font-display font-bold text-rose-800 text-lg">Improper ("Top-Heavy")</p>
+                <p class="text-xs font-bold text-slate-600 mb-2">Numerator ≥ Denominator (1 or more wholes)</p>
+                <p class="text-lg font-bold text-rose-700">${frac(3,2)} &nbsp; ${frac(6,5)} &nbsp; ${frac(11,7)} &nbsp; ${frac(15,13)}</p>
+              </div>
+            </div>
+
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Tap the <strong>Improper (Top-Heavy)</strong> fraction!</p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="checkSceneAnswer(3, false, this, '5/7 is Proper because 5 is smaller than 7.')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-bold text-lg hover:bg-rose-100">${frac(5,7)}</button>
+                <button onclick="checkSceneAnswer(3, true, this, 'Awesome! 13/9 is Improper (Top-Heavy) because 13 > 9! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-bold text-lg hover:bg-rose-100">${frac(13,9)}</button>
+                <button onclick="checkSceneAnswer(3, false, this, '1/9 is a Unit & Proper fraction!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-bold text-lg hover:bg-rose-100">${frac(1,9)}</button>
+              </div>
+              <p id="scene-fb-3" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 5
+      {
+        shortTitle: "Equivalent",
+        title: "Equivalent Fractions (Multiply & Divide Magic)",
+        hasCheckpoint: true,
+        narration: "Equivalent fractions look different, but show the exact same size! Look at the fraction wall: 1/2 equals 2/4, which equals 3/6. To create equivalent fractions, multiply or divide BOTH top and bottom by the same non-zero number. Remember: numbers other than 0 are called non-zero numbers! Now solve the checkpoint: 3/5 equals how many fifteenths?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              ✨ Scene 5: Equivalent Fractions
+            </h2>
+
+            <!-- Fraction Wall 1/2 = 2/4 = 3/6 -->
+            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3 mb-3 anim-pop delay-1">
+              <svg viewBox="0 0 360 96" class="w-full max-w-md mx-auto h-auto">
+                <rect x="0" y="4" width="360" height="24" rx="4" fill="#F8FAFC" stroke="#4F46E5" stroke-width="2"/>
+                <rect x="0" y="4" width="180" height="24" rx="4" fill="#818CF8" stroke="#4F46E5" stroke-width="2"/>
+                <text x="90" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFF">1/2</text>
+
+                <rect x="0" y="36" width="360" height="24" rx="4" fill="#F8FAFC" stroke="#059669" stroke-width="2"/>
+                <rect x="0" y="36" width="180" height="24" rx="4" fill="#34D399" stroke="#059669" stroke-width="2"/>
+                <line x1="90" y1="36" x2="90" y2="60" stroke="#059669" stroke-width="2"/>
+                <line x1="270" y1="36" x2="270" y2="60" stroke="#059669" stroke-width="2"/>
+                <text x="90" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#064E3B">2/4</text>
+
+                <rect x="0" y="68" width="360" height="24" rx="4" fill="#F8FAFC" stroke="#D97706" stroke-width="2"/>
+                <rect x="0" y="68" width="180" height="24" rx="4" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
+                <line x1="60" y1="68" x2="60" y2="92" stroke="#D97706" stroke-width="1.5"/>
+                <line x1="120" y1="68" x2="120" y2="92" stroke="#D97706" stroke-width="1.5"/>
+                <line x1="240" y1="68" x2="240" y2="92" stroke="#D97706" stroke-width="1.5"/>
+                <line x1="300" y1="68" x2="300" y2="92" stroke="#D97706" stroke-width="1.5"/>
+                <text x="90" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350F">3/6</text>
+              </svg>
+              <p class="text-xs font-bold text-slate-600 mt-1.5">
+                Multiply: ${frac(3,4)} = ${frac(6,8)} = ${frac(9,12)} = ${frac(12,16)} &nbsp;|&nbsp; Divide: ${frac(32,48)} = ${frac(16,24)} = ${frac(8,12)} = ${frac(4,6)}
+              </p>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: ${frac(3, 5)} = ${frac('?', 15)} (Hint: 5 × 3 = 15, so multiply 3 × 3!)</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkSceneAnswer(4, false, this, 'Multiply 3 by 3!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-display font-bold text-lg hover:bg-amber-100">6</button>
+                <button onclick="checkSceneAnswer(4, true, this, 'Spot on! 3 × 3 = 9, so 3/5 = 9/15! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-display font-bold text-lg hover:bg-amber-100">9</button>
+                <button onclick="checkSceneAnswer(4, false, this, 'Try 3 × 3!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-display font-bold text-lg hover:bg-amber-100">12</button>
+              </div>
+              <p id="scene-fb-4" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 6
+      {
+        shortTitle: "Collection",
+        title: "Fractions of a Collection (18 Shells)",
+        hasCheckpoint: true,
+        narration: "Ryan, Ali, and Joy collected 18 shells at the beach and shared them equally among 3 friends. Each friend gets one-third of 18 shells. Remember this super important rule: in fractions, the word 'of' means multiplication! So 1/3 of 18 equals 18 divided by 3, which is 6 shells each. Now solve: What is 1/4 of 40?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              🐚 Scene 6: Fractions of a Collection
+            </h2>
+            <div class="bg-white border-2 border-sky-200 rounded-2xl p-3 mb-3 max-w-xl mx-auto anim-pop delay-1">
+              <div class="space-y-1.5 text-sm font-bold">
+                <div class="flex items-center justify-between bg-sky-50 rounded-lg px-3 py-1"><span class="text-sky-800">Ryan</span><span>🐚 🐚 🐚 🐚 🐚 🐚</span><span class="bg-sky-200 px-2 rounded-full text-xs">6</span></div>
+                <div class="flex items-center justify-between bg-emerald-50 rounded-lg px-3 py-1"><span class="text-emerald-800">Ali</span><span>🐚 🐚 🐚 🐚 🐚 🐚</span><span class="bg-emerald-200 px-2 rounded-full text-xs">6</span></div>
+                <div class="flex items-center justify-between bg-amber-50 rounded-lg px-3 py-1"><span class="text-amber-800">Joy</span><span>🐚 🐚 🐚 🐚 🐚 🐚</span><span class="bg-amber-200 px-2 rounded-full text-xs">6</span></div>
+              </div>
+              <p class="mt-2 text-xs sm:text-sm font-extrabold text-indigo-700">
+                ${frac(1,3)} of 18 = ${frac(1,3)} × 18 = 18 ÷ 3 = <span class="text-emerald-600">6 shells</span>
+                &nbsp;|&nbsp; <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded">💡 'of' means ×</span>
+              </p>
+            </div>
+
+            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: What is ${frac(1, 4, 'text-indigo-700')} of <strong>40</strong>?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkSceneAnswer(5, false, this, 'Divide 40 by 4!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-display font-bold text-lg hover:bg-indigo-100">8</button>
+                <button onclick="checkSceneAnswer(5, true, this, 'Brilliant! 40 ÷ 4 = 10! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-display font-bold text-lg hover:bg-indigo-100">10</button>
+                <button onclick="checkSceneAnswer(5, false, this, 'Try 40 ÷ 4!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-display font-bold text-lg hover:bg-indigo-100">12</button>
+              </div>
+              <p id="scene-fb-5" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 7
+      {
+        shortTitle: "Addition",
+        title: "Addition of Like Fractions",
+        hasCheckpoint: true,
+        narration: "Adding like fractions is super easy! Look at the 7-part strip: 1 dark blue part plus 3 light blue parts gives 4 shaded parts out of 7. Just add the numerators and keep the common denominator. Warning: NEVER add the denominators! Now try this: What is 3/11 + 2/11 + 4/11?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              ➕ Scene 7: Addition of Like Fractions
+            </h2>
+            <div class="bg-white border-2 border-blue-200 rounded-2xl p-3 mb-3 anim-pop delay-1">
+              <svg viewBox="0 0 350 44" class="w-full max-w-md mx-auto h-auto mb-1.5">
+                <rect x="0" y="4" width="50" height="34" fill="#1D4ED8" stroke="#1E293B" stroke-width="2"/>
+                <rect x="50" y="4" width="50" height="34" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+                <rect x="100" y="4" width="50" height="34" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+                <rect x="150" y="4" width="50" height="34" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+                <rect x="200" y="4" width="50" height="34" fill="#38BDF8" stroke="#1E293B" stroke-width="2"/>
+                <rect x="250" y="4" width="50" height="34" fill="#38BDF8" stroke="#1E293B" stroke-width="2"/>
+                <rect x="300" y="4" width="50" height="34" fill="#38BDF8" stroke="#1E293B" stroke-width="2"/>
+              </svg>
+              <p class="text-sm font-extrabold">${frac(1,7,'text-blue-700')} + ${frac(3,7,'text-sky-600')} = ${frac('1 + 3', 7)} = ${frac(4,7,'text-indigo-700')}</p>
+              <p class="text-xs font-bold text-rose-600 mt-1">⚠️ NEVER add the denominators!</p>
+            </div>
+
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: ${frac(3,11)} + ${frac(2,11)} + ${frac(4,11)} = ?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkSceneAnswer(6, false, this, 'Never add the denominators! Keep 11 on the bottom.')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-sky-300 font-bold text-lg hover:bg-sky-100">${frac(9,33)}</button>
+                <button onclick="checkSceneAnswer(6, true, this, 'Super! 3 + 2 + 4 = 9, denominator stays 11 → 9/11! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-sky-300 font-bold text-lg hover:bg-sky-100">${frac(9,11)}</button>
+              </div>
+              <p id="scene-fb-6" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 8
+      {
+        shortTitle: "Subtraction",
+        title: "Subtraction of Like Fractions",
+        hasCheckpoint: true,
+        narration: "Finally, subtracting like fractions! On our 5-part strip, start with 3/5 and take away 1/5 to leave 2/5. Just subtract the numerators and keep the common denominator. Watch out for the word 'from': Subtract 3/10 from 9/10 means 9/10 minus 3/10, which equals 6/10! Solve this final challenge to win your trophy!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-700 mb-2 anim-pop">
+              ➖ Scene 8: Subtraction of Like Fractions
+            </h2>
+            <div class="bg-white border-2 border-emerald-200 rounded-2xl p-3 mb-3 anim-pop delay-1">
+              <svg viewBox="0 0 300 44" class="w-full max-w-sm mx-auto h-auto mb-1.5">
+                <rect x="0" y="4" width="60" height="34" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+                <rect x="60" y="4" width="60" height="34" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>
+                <rect x="120" y="4" width="60" height="34" fill="#84CC16" stroke="#1E293B" stroke-width="2"/>
+                <rect x="180" y="4" width="60" height="34" fill="#84CC16" stroke="#1E293B" stroke-width="2"/>
+                <rect x="240" y="4" width="60" height="34" fill="#FCA5A5" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,2"/>
+                <line x1="246" y1="10" x2="294" y2="32" stroke="#DC2626" stroke-width="3"/>
+                <line x1="294" y1="10" x2="246" y2="32" stroke="#DC2626" stroke-width="3"/>
+              </svg>
+              <p class="text-sm font-extrabold">${frac(3,5,'text-lime-700')} − ${frac(1,5,'text-red-600')} = ${frac('3 − 1', 5)} = ${frac(2,5,'text-emerald-700')}</p>
+              <p class="text-xs font-bold text-amber-700 mt-1">⚠️ "Subtract 3/10 <strong>from</strong> 9/10" → 9/10 − 3/10 = 6/10</p>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🏆 Final Challenge: ${frac(7,8)} − ${frac(3,8)} = ?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkSceneAnswer(7, true, this, 'Champion! 7 − 3 = 4, denominator stays 8 → 4/8! 🏆', true)" class="px-5 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-lg hover:bg-amber-100">${frac(4,8)}</button>
+                <button onclick="checkSceneAnswer(7, false, this, 'Remember: keep the common denominator 8!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold text-lg hover:bg-amber-100">${frac(4,0)}</button>
+              </div>
+              <p id="scene-fb-7" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIDEO PLAYER ENGINE
+    // =========================================================================
+    function renderProgressDots() {
+      const container = document.getElementById('sceneDotsContainer');
+      container.innerHTML = scenes.map((s, idx) => {
+        const isActive = idx === currentSceneIndex;
+        const isDone = idx < currentSceneIndex;
+        return `
+          <button onclick="goToScene(${idx})" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-display font-bold text-xs sm:text-sm transition-all
+              ${isActive ? 'bg-indigo-600 text-white scale-110 ring-4 ring-indigo-200 shadow-md' :
+                isDone ? 'bg-emerald-500 text-white' : 'bg-white text-slate-500 border-2 border-slate-200 group-hover:border-indigo-400'}">
+              ${isDone ? '✓' : idx + 1}
+            </div>
+            <span class="hidden md:block text-[10px] font-extrabold mt-1 ${isActive ? 'text-indigo-700' : 'text-slate-500'}">
+              ${s.shortTitle}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadScene(index, shouldAutoSpeak = false) {
+      clearTimeout(autoAdvanceTimer);
+      stopSpeech();
+      currentSceneIndex = index;
+      const scene = scenes[index];
+
+      document.getElementById('sceneBadge').textContent = `Scene ${index + 1} of ${scenes.length} — ${scene.title}`;
+      document.getElementById('sceneStage').innerHTML = scene.render();
+      document.getElementById('narrationText').textContent = scene.narration;
+      document.getElementById('btnPrev').disabled = index === 0;
+      document.getElementById('btnNext').disabled = index === scenes.length - 1;
+
+      renderProgressDots();
+      if (shouldAutoSpeak || isPlaying) narrateCurrentScene();
+    }
+
+    function stopSpeech() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      document.getElementById('mascotWrapper').classList.remove('mascot-talking');
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      ['065', '078', '095'].forEach(k => {
+        const btn = document.getElementById(`spd-${k}`);
+        btn.className = 'px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white';
+      });
+      const activeKey = rate === 0.65 ? '065' : rate === 0.78 ? '078' : '095';
+      document.getElementById(`spd-${activeKey}`).className = 'px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white';
+
+      if (isPlaying) narrateCurrentScene();
+    }
+
+    function narrateCurrentScene() {
+      const scene = scenes[currentSceneIndex];
+      const mascot = document.getElementById('mascotWrapper');
+      const statusPill = document.getElementById('statusPill');
+
+      if (isPlaying) {
+        statusPill.classList.remove('hidden');
+        statusPill.textContent = scene.hasCheckpoint ? '⏸️ Pauses for Checkpoint' : `🔊 Speaking (${speechRate}x)...`;
+      }
+
+      const handleEnd = () => {
+        mascot.classList.remove('mascot-talking');
+        if (!isPlaying) return;
+        if (scene.hasCheckpoint && !earnedStarKeys.has(`scene-${currentSceneIndex}`)) {
+          statusPill.textContent = '👇 Tap your answer!';
+          return;
+        }
+        if (currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => {
+            if (isPlaying) loadScene(currentSceneIndex + 1, true);
+          }, 1400);
+        } else {
+          setPlayingState(false);
+        }
+      };
+
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(scene.narration);
+          utter.rate = speechRate;
+          utter.pitch = 1.04;
+          utter.onstart = () => mascot.classList.add('mascot-talking');
+          utter.onend = handleEnd;
+          utter.onerror = handleEnd;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          autoAdvanceTimer = setTimeout(handleEnd, 7000);
+        }
+      } else {
+        autoAdvanceTimer = setTimeout(handleEnd, 7000);
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      document.getElementById('playIcon').textContent = isPlaying ? '⏸️' : '▶️';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play Lesson';
+      const pill = document.getElementById('statusPill');
+      if (isPlaying) pill.classList.remove('hidden');
+      else {
+        pill.classList.add('hidden');
+        clearTimeout(autoAdvanceTimer);
+        stopSpeech();
+      }
+    }
+
+    function togglePlay() {
+      if (isPlaying) setPlayingState(false);
+      else { setPlayingState(true); narrateCurrentScene(); }
+    }
+    function prevScene() { if (currentSceneIndex > 0) loadScene(currentSceneIndex - 1, isPlaying); }
+    function nextScene() { if (currentSceneIndex < scenes.length - 1) loadScene(currentSceneIndex + 1, isPlaying); }
+    function goToScene(idx) { loadScene(idx, isPlaying); }
+    function replayScene() { loadScene(currentSceneIndex, true); }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'ON' : 'OFF';
+      if (!voiceEnabled) stopSpeech();
+    }
+
+    function checkSceneAnswer(sceneIdx, isCorrect, btnEl, msg, isFinal = false) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (isCorrect) {
+        btnEl.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-emerald-700';
+        fb.textContent = msg;
+        awardStar(`scene-${sceneIdx}`);
+        if (isFinal) {
+          setTimeout(() => {
+            document.getElementById('finalStarsText').textContent = `⭐ ${earnedStarKeys.size}`;
+            const modal = document.getElementById('celebrationModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            launchConfetti();
+          }, 900);
+        } else if (isPlaying && currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1800);
+        }
+      } else {
+        btnEl.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btnEl.classList.remove('anim-shake'), 400);
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = msg;
+      }
+    }
+
+    function closeCelebration() {
+      document.getElementById('celebrationModal').classList.add('hidden');
+      document.getElementById('celebrationModal').classList.remove('flex');
+    }
+
+    function goToPracticeFromModal() {
+      closeCelebration();
+      switchMainTab('practice');
+    }
+
+    // =========================================================================
+    // TAB 2: PRACTICE ALL TEXTBOOK EXERCISES (FUN TIME + 7A TO 7H)
+    // =========================================================================
+    const exerciseSets = [
+      {
+        id: 'funtime',
+        label: 'Fun Time',
+        title: 'Fun Time — Harsh\'s 25 Marbles (Page 94)',
+        questions: [
+          { id: 'ft1', prompt: 'Harsh has 25 marbles: 6 are Blue. Write the fraction of Blue marbles (e.g., 6/25):', answer: '6/25', hint: 'Put Blue marbles (6) on top and total marbles (25) on the bottom → 6/25.' },
+          { id: 'ft2', prompt: '7 marbles are Green out of 25. Write the fraction of Green marbles:', answer: '7/25', hint: '7 green out of 25 total → 7/25.' },
+          { id: 'ft3', prompt: '9 marbles are Yellow out of 25. Write the fraction of Yellow marbles:', answer: '9/25', hint: '9 yellow out of 25 total → 9/25.' },
+          { id: 'ft4', prompt: 'The remaining marbles are Red. What is the fraction of Red marbles?', answer: '3/25', hint: '6 + 7 + 9 = 22. Remaining Red = 25 − 22 = 3. So 3/25!' }
+        ]
+      },
+      {
+        id: '7a',
+        label: 'Ex 7A',
+        title: 'Exercise 7A — Shaded Parts (Page 95)',
+        questions: [
+          { id: '7a1', prompt: 'A triangle is split into 4 equal parts and 1 part is shaded. Write the fraction:', answer: '1/4', hint: '1 shaded part out of 4 total equal parts = 1/4.' },
+          { id: '7a2', prompt: 'A grid has 8 equal squares and 3 are shaded green. Write the fraction:', answer: '3/8', hint: '3 shaded out of 8 total = 3/8.' },
+          { id: '7a3', prompt: 'A hexagon is split into 6 equal triangles and 1 is shaded. Write the fraction:', answer: '1/6', hint: '1 shaded out of 6 equal parts = 1/6.' }
+        ]
+      },
+      {
+        id: '7b',
+        label: 'Ex 7B',
+        title: 'Exercise 7B — Numerator, Denominator & Words (Page 96)',
+        questions: [
+          { id: '7b1', prompt: 'Write the fraction for: "Three-eighths"', answer: '3/8', hint: 'Three on top, eight on bottom → 3/8.' },
+          { id: '7b2', prompt: 'Write the fraction for: "Seven-tenths"', answer: '7/10', hint: 'Seven on top, ten on bottom → 7/10.' },
+          { id: '7b3', prompt: 'Write the fraction when Numerator (N) = 6 and Denominator (D) = 8:', answer: '6/8', hint: 'N goes on top, D goes on bottom → 6/8.' },
+          { id: '7b4', prompt: 'Write the fraction when N = 9 and D = 10:', answer: '9/10', hint: 'N=9 on top, D=10 on bottom → 9/10.' }
+        ]
+      },
+      {
+        id: '7c',
+        label: 'Ex 7C',
+        title: 'Exercise 7C — Unit & Improper Fractions (Page 97)',
+        questions: [
+          { id: '7c1', prompt: 'Which of these is a UNIT fraction?', options: ['4/5', '1/8', '7/3', '5/6'], answer: '1/8', hint: 'Unit fractions always have 1 as the numerator.' },
+          { id: '7c2', prompt: 'Which of these is an IMPROPER (Top-Heavy) fraction?', options: ['2/3', '1/5', '8/3', '7/9'], answer: '8/3', hint: 'Improper fractions have Numerator ≥ Denominator (8 > 3).' },
+          { id: '7c3', prompt: 'Which of these is ALSO an IMPROPER fraction?', options: ['4/2', '1/9', '3/9', '1/4'], answer: '4/2', hint: 'In 4/2, numerator 4 is greater than denominator 2.' }
+        ]
+      },
+      {
+        id: '7e',
+        label: 'Ex 7E',
+        title: 'Exercise 7E — Equivalent Fractions (Pages 100–101)',
+        questions: [
+          { id: '7e1', prompt: 'Fill in the missing numerator: 2/7 = [ ? ] / 70', answer: '20', hint: '7 × 10 = 70, so multiply top 2 × 10 = 20.' },
+          { id: '7e2', prompt: 'Fill in the missing numerator: 3/5 = [ ? ] / 15', answer: '9', hint: '5 × 3 = 15, so multiply top 3 × 3 = 9.' },
+          { id: '7e3', prompt: 'Fill in the missing denominator: 12/32 = 3 / [ ? ]', answer: '8', hint: '12 ÷ 4 = 3, so divide bottom 32 ÷ 4 = 8.' },
+          { id: '7e4', prompt: 'Are 4/5 and 12/15 equivalent fractions?', options: ['Yes', 'No'], answer: 'Yes', hint: 'Multiply 4/5 by 3/3 → 12/15. Yes, they are equivalent!' }
+        ]
+      },
+      {
+        id: '7f',
+        label: 'Ex 7F',
+        title: 'Exercise 7F — Fractions of a Collection (Pages 101–102)',
+        questions: [
+          { id: '7f1', prompt: 'Solve: 1/3 of 24 = ?', answer: '8', hint: '24 ÷ 3 = 8.' },
+          { id: '7f2', prompt: 'Solve: 1/2 of 98 = ?', answer: '49', hint: '98 ÷ 2 = 49.' },
+          { id: '7f3', prompt: 'Solve: 1/4 of 40 = ?', answer: '10', hint: '40 ÷ 4 = 10.' },
+          { id: '7f4', prompt: 'Solve: 1/3 of 51 = ?', answer: '17', hint: '51 ÷ 3 = 17.' },
+          { id: '7f5', prompt: 'Solve: 1/4 of 60 = ?', answer: '15', hint: '60 ÷ 4 = 15.' }
+        ]
+      },
+      {
+        id: '7g',
+        label: 'Ex 7G',
+        title: 'Exercise 7G — Addition of Like Fractions (Page 103)',
+        questions: [
+          { id: '7g1', prompt: 'Fill in the box: 2/10 + 1/10 = [ ? ] / 10', answer: '3', hint: 'Add numerators: 2 + 1 = 3.' },
+          { id: '7g2', prompt: 'Fill in the box: 3/7 + [ ? ] / 7 = 5/7', answer: '2', hint: '3 + 2 = 5.' },
+          { id: '7g3', prompt: 'Add: 3/11 + 2/11 + 4/11 = ? (write like 9/11)', answer: '9/11', hint: '3 + 2 + 4 = 9, keep denominator 11 → 9/11.' }
+        ]
+      },
+      {
+        id: '7h',
+        label: 'Ex 7H',
+        title: 'Exercise 7H — Subtraction of Like Fractions (Page 104)',
+        questions: [
+          { id: '7h1', prompt: 'Fill in the box: 7/10 − 3/10 = [ ? ] / 10', answer: '4', hint: 'Subtract numerators: 7 − 3 = 4.' },
+          { id: '7h2', prompt: 'Fill in the box: 13/37 − [ ? ] / 37 = 4/37', answer: '9', hint: '13 − 4 = 9.' },
+          { id: '7h3', prompt: 'Subtract: 8/11 − 2/11 = ? (write like 6/11)', answer: '6/11', hint: '8 − 2 = 6, keep denominator 11 → 6/11.' }
+        ]
+      }
+    ];
+
+    let activeExerciseId = 'funtime';
+
+    function renderExerciseTabs() {
+      const container = document.getElementById('exerciseSubTabs');
+      container.innerHTML = exerciseSets.map(ex => `
+        <button onclick="selectExercise('${ex.id}')" class="px-3.5 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm transition border-2
+          ${ex.id === activeExerciseId ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">
+          ${ex.label}
+        </button>
+      `).join('');
+    }
+
+    function selectExercise(id) {
+      activeExerciseId = id;
+      renderExerciseTabs();
+      renderExerciseQuestions();
+    }
+
+    function renderExerciseQuestions() {
+      const ex = exerciseSets.find(e => e.id === activeExerciseId);
+      const container = document.getElementById('exerciseContainer');
+      container.innerHTML = `
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-2.5 font-display font-bold text-indigo-800">
+          ${ex.title}
+        </div>
+        ${ex.questions.map((q, idx) => `
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm">
+            <p class="font-bold text-slate-800 text-sm sm:text-base mb-3">
+              <span class="inline-block bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-lg text-xs font-extrabold mr-1.5">Q${idx + 1}</span>
+              ${q.prompt}
+            </p>
+            ${q.options ? `
+              <div class="flex flex-wrap gap-2 mb-2">
+                ${q.options.map(opt => `
+                  <button onclick="checkExerciseOption('${q.id}', '${opt}', '${q.answer}', this)" class="px-4 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-display font-bold text-sm transition">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <input id="input-${q.id}" type="text" placeholder="Type answer..." class="px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm w-40" />
+                <button onclick="checkExerciseInput('${q.id}', '${q.answer}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm transition">
+                  Check Answer
+                </button>
+              </div>
+            `}
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+              <p id="ex-fb-${q.id}" class="text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+              <button onclick="toggleHint('${q.id}')" class="text-xs font-extrabold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1 rounded-lg transition">
+                💡 Show Step-by-Step Hint
+              </button>
+            </div>
+            <p id="hint-${q.id}" class="hidden mt-2 text-xs sm:text-sm font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+              💡 ${q.hint}
+            </p>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function toggleHint(qId) {
+      document.getElementById(`hint-${qId}`).classList.toggle('hidden');
+    }
+
+    function checkExerciseInput(qId, correctAns) {
+      const val = document.getElementById(`input-${qId}`).value.trim().replace(/\s+/g, '');
+      const fb = document.getElementById(`ex-fb-${qId}`);
+      if (val.toLowerCase() === correctAns.toLowerCase()) {
+        fb.className = 'text-xs sm:text-sm font-extrabold text-emerald-600';
+        fb.textContent = '🎉 Spot on! You earned a Star! ⭐';
+        awardStar(`ex-${qId}`);
+      } else {
+        fb.className = 'text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = 'Almost! Tap "💡 Show Step-by-Step Hint" and try again.';
+      }
+    }
+
+    function checkExerciseOption(qId, picked, correctAns, btnEl) {
+      const fb = document.getElementById(`ex-fb-${qId}`);
+      if (picked === correctAns) {
+        btnEl.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'text-xs sm:text-sm font-extrabold text-emerald-600';
+        fb.textContent = '🎉 Great job! Star earned! ⭐';
+        awardStar(`ex-${qId}`);
+      } else {
+        btnEl.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btnEl.classList.remove('anim-shake'), 400);
+        fb.className = 'text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = 'Not quite—check the hint and try another option!';
+      }
+    }
+
+    // =========================================================================
+    // CONFETTI ANIMATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const colors = ['#6366F1', '#EC4899', '#F59E0B', '#10B981', '#38BDF8'];
+      for (let i = 0; i < 65; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 60,
+          w: 7 + Math.random() * 5,
+          h: 9 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 3.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 9
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else confettiAnimId = null;
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('resize', resizeConfetti);
+    window.onload = function () {
+      resizeConfetti();
+      loadScene(0, false);
+      renderExerciseTabs();
+      renderExerciseQuestions();
+    };
+  </script>
+</body>
+</html>
