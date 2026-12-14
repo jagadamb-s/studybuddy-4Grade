@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4: The Digestive System — Grade 4 Science | StudyBuddy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-Friendly Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-hand: 'Patrick Hand', cursive;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #f0fdfa 0%, #fefce8 50%, #ecfdf5 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-hand {
+      font-family: var(--font-hand);
+    }
+
+    /* Smooth Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      70% { transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes mascotTalk {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.45); }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      animation: popIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-slide {
+      opacity: 0;
+      animation: slideUp 0.42s ease-out forwards;
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    .mascot-talking .owl-beak {
+      transform-origin: center;
+      animation: mascotTalk 0.28s infinite;
+    }
+
+    /* Ruled Notebook Paper */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+      background-size: 100% 32px;
+      border-left: 5px solid #e11d48;
+    }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .highlight-teal {
+      background: linear-gradient(120deg, #99f6e4 0%, #99f6e4 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Clean Print Styles for A4 Topper's Notebook */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      #tab-notebook {
+        display: flex !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .notebook-paper {
+        background-image: none !important;
+        box-shadow: none !important;
+        border-left: 3px solid #e11d48 !important;
+        padding: 10px 14px !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="mainCard" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-teal-200 overflow-hidden flex flex-col">
+
+    <!-- ==================== HEADER & 3-TAB NAVIGATION ==================== -->
+    <header class="no-print bg-gradient-to-r from-teal-700 via-emerald-700 to-cyan-700 text-white px-4 py-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Back to Hub Link -->
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-display font-bold transition shrink-0">
+            ← Back to Hub
+          </a>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-extrabold text-amber-300">
+              Grade 4 Science • C.P. Goenka International School
+            </p>
+            <h1 class="text-base sm:text-2xl font-bold tracking-wide leading-tight">
+              Unit 4: The Digestive System
+            </h1>
+          </div>
+        </div>
+
+        <!-- Live Star Counter -->
+        <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">⭐</span>
+            <span id="starCount" class="font-display font-bold text-xl">0</span>
+          </div>
+          <div class="text-xs font-extrabold text-teal-100 leading-tight">
+            <div>Stars Earned</div>
+            <div id="totalSolvedHeader" class="text-amber-200">0 Questions Solved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2">
+        <button id="nav-video" onclick="switchMainTab('video')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-teal-800 shadow-md">
+          🎬 Watch Video Lesson
+        </button>
+        <button id="nav-practice" onclick="switchMainTab('practice')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          ✏️ Practice ALL Exercises
+        </button>
+        <button id="nav-notebook" onclick="switchMainTab('notebook')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          📓 Topper's Notebook (Print)
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: WATCH VIDEO LESSON (9 CALM, KID-PACED ANIMATED SCENES)       -->
+    <!-- =================================================================== -->
+    <section id="tab-video" class="no-print flex flex-col">
+      <!-- Progress Bar & Scene Dots -->
+      <div class="bg-teal-50/90 px-4 py-3 border-b border-teal-100">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-extrabold text-teal-800 mb-1.5">
+            <span id="sceneProgressLabel">Scene 1 of 9</span>
+            <span id="statusPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 hidden">🔊 Speaking calmly...</span>
+          </div>
+          <div class="w-full h-2 bg-teal-200/70 rounded-full overflow-hidden mb-2.5">
+            <div id="videoProgressBar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 11%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1" id="sceneDotsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Animated Stage -->
+      <div class="relative bg-gradient-to-b from-amber-50/40 via-white to-teal-50/40 min-h-[440px] flex flex-col justify-between p-4 sm:p-6">
+        <div id="sceneStage" class="flex-1 flex flex-col items-center justify-center w-full"></div>
+
+        <!-- Professor Hoot Mascot + Teacher Caption Box -->
+        <div class="mt-4 pt-3 border-t border-teal-100 flex items-end gap-3 sm:gap-4">
+          <div id="mascotWrapper" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 anim-float">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md" aria-label="Professor Hoot Mascot">
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#0F766E"/>
+              <ellipse cx="50" cy="66" rx="22" ry="23" fill="#CCFBF1"/>
+              <polygon points="22,30 30,14 40,26" fill="#115E59"/>
+              <polygon points="78,30 70,14 60,26" fill="#115E59"/>
+              <circle cx="37" cy="44" r="11" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+              <circle cx="63" cy="44" r="11" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+              <circle cx="38" cy="44" r="5" fill="#1E293B"/>
+              <circle cx="62" cy="44" r="5" fill="#1E293B"/>
+              <circle cx="40" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="64" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="37" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="63" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="49" y1="44" x2="51" y2="44" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon class="owl-beak" points="45,52 55,52 50,61" fill="#F59E0B"/>
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B"/>
+              <line x1="70" y1="22" x2="76" y2="34" stroke="#FACC15" stroke-width="2.5"/>
+              <circle cx="76" cy="35" r="3" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div class="flex-1 bg-white border-2 border-teal-200 rounded-2xl rounded-bl-sm p-3.5 sm:p-4 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-600 mb-1">
+              Professor Hoot (Read Along):
+            </p>
+            <p id="narrationText" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls Bar -->
+      <footer class="bg-slate-900 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" onclick="prevScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            ← <span class="hidden sm:inline">Back</span>
+          </button>
+          <button id="btnPlayPause" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-500 hover:from-teal-500 hover:to-emerald-600 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-2">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="btnNext" onclick="nextScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            <span class="hidden sm:inline">Next</span> →
+          </button>
+          <button onclick="replayScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm" title="Replay Scene">
+            ↺
+          </button>
+        </div>
+
+        <!-- Speed Selector + Voice Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700 text-xs font-bold">
+            <button id="spd-065" onclick="setSpeechSpeed(0.65)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.65x Slow</button>
+            <button id="spd-078" onclick="setSpeechSpeed(0.78)" class="px-2.5 py-1 rounded-lg transition bg-teal-600 text-white">0.78x Kid</button>
+            <button id="spd-095" onclick="setSpeechSpeed(0.95)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.95x Normal</button>
+          </div>
+          <button id="btnVoice" onclick="toggleVoice()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 active:scale-95 transition font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">Voice ON</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PRACTICE ALL EXERCISES (100% OF PAGES 89–103)                -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="no-print hidden flex-col p-4 sm:p-6 bg-teal-50/30 min-h-[520px]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800">
+            ✏️ Practice ALL Exercises (Pages 89–103)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Every single textbook question, activity, and Check Your Progress test!
+          </p>
+        </div>
+        <div class="bg-teal-100 border-2 border-teal-300 text-teal-900 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          Section Score: <span id="sectionScoreText">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Exercise Section Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-5" id="practiceSubTabs"></div>
+
+      <!-- Active Exercise Container -->
+      <div id="practiceContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TOPPER'S NOTEBOOK (PRINTABLE A4 REVISION SHEET)              -->
+    <!-- =================================================================== -->
+    <section id="tab-notebook" class="hidden flex-col p-4 sm:p-6 bg-amber-50/30">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800">
+            📓 Topper's Notebook — Unit 4: The Digestive System
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Complete ruled revision sheet with labeled diagrams, James Lind's table, and exam traps.
+          </p>
+        </div>
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-display font-bold shadow-md active:scale-95 transition flex items-center gap-2">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+
+      <!-- Ruled Notebook Paper -->
+      <div class="notebook-paper rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-800">
+        <div class="border-b-2 border-teal-200 pb-3 flex flex-wrap justify-between items-end gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-teal-600">Grade 4 Science • C.P. Goenka International School • Pages 88–103</p>
+            <h3 class="text-2xl sm:text-3xl font-hand font-bold text-teal-900">Unit 4: The Digestive System — Complete Revision Sheet</h3>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full border border-amber-300">
+            100% Textbook Coverage
+          </span>
+        </div>
+
+        <!-- Sticky Note Memory Trick -->
+        <div class="bg-yellow-100 border-2 border-yellow-300 rounded-2xl p-4 shadow-sm">
+          <h4 class="font-display font-bold text-amber-900 text-base mb-1">📌 Sticky-Note Memory Trick: "M-O-S-S-L-A" (The 6 Digestive Stops!)</h4>
+          <p class="text-sm font-bold text-amber-950">
+            <strong>M</strong>outh &amp; Saliva → <strong>O</strong>esophagus → <strong>S</strong>tomach → <strong>S</strong>mall Intestine → <strong>L</strong>arge Intestine → <strong>A</strong>nus!
+          </p>
+        </div>
+
+        <!-- Labeled Inline SVG Diagrams Side-by-Side -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Diagram 1: Human Digestive System -->
+          <div class="bg-white border-2 border-teal-200 rounded-2xl p-3">
+            <p class="font-display font-bold text-sm text-teal-800 text-center mb-2">1. Human Digestive System (6 Stops)</p>
+            <svg viewBox="0 0 300 220" class="w-full h-auto">
+              <!-- Head & Torso Outline -->
+              <circle cx="110" cy="30" r="20" fill="#FEF3C7" stroke="#94A3B8" stroke-width="2"/>
+              <rect x="75" y="52" width="70" height="150" rx="22" fill="#FFFBEB" stroke="#94A3B8" stroke-width="2"/>
+              <!-- Mouth -->
+              <ellipse cx="102" cy="35" rx="7" ry="4" fill="#F43F5E"/>
+              <line x1="110" y1="35" x2="175" y2="25" stroke="#0F766E" stroke-width="1.5"/>
+              <text x="178" y="28" font-size="10" font-weight="bold" fill="#0F766E">1. Mouth &amp; Saliva</text>
+              <!-- Oesophagus -->
+              <line x1="110" y1="39" x2="110" y2="95" stroke="#FB923C" stroke-width="7" stroke-linecap="round"/>
+              <line x1="114" y1="68" x2="175" y2="62" stroke="#0F766E" stroke-width="1.5"/>
+              <text x="178" y="65" font-size="10" font-weight="bold" fill="#0F766E">2. Oesophagus</text>
+              <!-- Stomach -->
+              <path d="M110,95 C132,95 136,125 114,128 C98,130 96,112 106,105 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+              <line x1="128" y1="110" x2="175" y2="102" stroke="#0F766E" stroke-width="1.5"/>
+              <text x="178" y="105" font-size="10" font-weight="bold" fill="#0F766E">3. Stomach (juices)</text>
+              <!-- Small Intestine -->
+              <path d="M100,142 Q122,138 100,152 Q122,152 100,164 Q122,164 110,174" fill="none" stroke="#EC4899" stroke-width="6" stroke-linecap="round"/>
+              <line x1="120" y1="154" x2="175" y2="142" stroke="#0F766E" stroke-width="1.5"/>
+              <text x="178" y="145" font-size="10" font-weight="bold" fill="#0F766E">4. Small Intestine</text>
+              <!-- Large Intestine -->
+              <path d="M88,180 L88,136 L132,136 L132,180 L110,188" fill="none" stroke="#10B981" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <line x1="134" y1="175" x2="175" y2="175" stroke="#0F766E" stroke-width="1.5"/>
+              <text x="178" y="178" font-size="10" font-weight="bold" fill="#0F766E">5. Large Intestine</text>
+              <!-- Anus -->
+              <circle cx="110" cy="198" r="4" fill="#64748B"/>
+              <line x1="114" y1="198" x2="175" y2="203" stroke="#0F766E" stroke-width="1.5"/>
+              <text x="178" y="206" font-size="10" font-weight="bold" fill="#0F766E">6. Anus (waste out)</text>
+            </svg>
+          </div>
+
+          <!-- Diagram 2: Balanced Diet Food Pyramid -->
+          <div class="bg-white border-2 border-amber-200 rounded-2xl p-3">
+            <p class="font-display font-bold text-sm text-amber-800 text-center mb-2">2. Balanced Diet Food Pyramid</p>
+            <svg viewBox="0 0 300 220" class="w-full h-auto">
+              <!-- Tier 1: Fats -->
+              <polygon points="150,12 115,60 185,60" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+              <text x="150" y="48" text-anchor="middle" font-size="9" font-weight="bold" fill="#854D0E">Fats &amp; Sugar (Least)</text>
+              <!-- Tier 2: Proteins -->
+              <polygon points="115,62 82,110 218,110 185,62" fill="#FCA5A5" stroke="#DC2626" stroke-width="2"/>
+              <text x="150" y="90" text-anchor="middle" font-size="10" font-weight="bold" fill="#7F1D1D">Proteins (Grow &amp; Build)</text>
+              <!-- Tier 3: Carbohydrates -->
+              <polygon points="82,112 48,160 252,160 218,112" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/>
+              <text x="150" y="140" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E3A8A">Carbohydrates (Energy)</text>
+              <!-- Tier 4: Fruits & Veg -->
+              <polygon points="48,162 15,210 285,210 252,162" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+              <text x="150" y="190" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#14532D">Fruits &amp; Vegetables (Vitamins &amp; Minerals — Most!)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Exact Vocabulary Box -->
+        <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-teal-900 mb-2">📖 Exact Vocabulary Box (Pages 89 &amp; 96–97)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-semibold">
+            <div>• <strong>Digestion:</strong> Breaking food down into tiny particles the body can use.</div>
+            <div>• <strong>Saliva:</strong> Liquid in the mouth that moistens food and starts digesting starch.</div>
+            <div>• <strong>Oesophagus:</strong> Muscular tube that squeezes food from mouth to stomach.</div>
+            <div>• <strong>Small Intestine:</strong> Breaks food down further; digested food passes into blood.</div>
+            <div>• <strong>Large Intestine:</strong> Absorbs water back into blood; pushes undigested waste out.</div>
+            <div>• <strong>Balanced Diet:</strong> Eating the right kinds and right amounts of all food groups.</div>
+            <div>• <strong>Fibre:</strong> From plants; cannot be digested; helps food pass easily.</div>
+            <div>• <strong>Calcium / Iron / Sodium:</strong> Bones &amp; teeth / Healthy blood / Salt (too much is unhealthy).</div>
+          </div>
+        </div>
+
+        <!-- James Lind's 14-Day Table -->
+        <div>
+          <h4 class="font-display font-bold text-base text-teal-800 mb-2">🧪 James Lind's 14-Day Scurvy Experiment (12 Sailors, 6 Treatments)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-teal-700 text-white font-display">
+                  <th class="p-2 border border-teal-600">Treatment Given (2 Sailors Each)</th>
+                  <th class="p-2 border border-teal-600">Result After 14 Days</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b"><td class="p-2">Apple drink</td><td class="p-2 text-amber-700 font-bold">Some improvement (small amount of Vitamin C)</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2">Seawater / Garlic-mustard-radish / Vinegar / Weak sulfuric acid</td><td class="p-2 text-slate-600">No improvement</td></tr>
+                <tr class="bg-emerald-50"><td class="p-2 font-bold text-emerald-900">Oranges and lemons</td><td class="p-2 font-bold text-emerald-700">No signs of scurvy (Cured! Named Vitamin C in 1930s)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Common Exam Traps -->
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-rose-700 mb-1.5">⚠️ Topper's Exam Traps (Don't Lose Marks!)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm font-bold text-rose-900">
+            <li><strong>Trap 1:</strong> Digested food enters the blood from the <strong>SMALL intestine</strong>, while water is absorbed back from the <strong>LARGE intestine</strong>.</li>
+            <li><strong>Trap 2:</strong> <strong>Fibre</strong> does NOT give energy—it helps food pass smoothly through the digestive system!</li>
+            <li><strong>Trap 3:</strong> <strong>Proteins</strong> (not fats!) build muscles and help us grow.</li>
+            <li><strong>Trap 4:</strong> <strong>Iodine + Starch</strong> turns <strong>blue-black</strong>; chewed bread stays yellow-brown because saliva already digested the starch!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE
+    // =========================================================================
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let speechRate = 0.78;
+    let autoAdvanceTimer = null;
+    const earnedStars = new Set();
+
+    function awardStar(key) {
+      if (!earnedStars.has(key)) {
+        earnedStars.add(key);
+        document.getElementById('starCount').textContent = earnedStars.size;
+        updateSolvedCounts();
+        launchConfetti();
+      }
+    }
+
+    function updateSolvedCounts() {
+      const qSolved = Array.from(earnedStars).filter(k => k.startsWith('q-')).length;
+      document.getElementById('totalSolvedHeader').textContent = `${qSolved} Questions Solved`;
+      updateSectionScore();
+    }
+
+    function switchMainTab(tab) {
+      stopSpeech();
+      setPlayingState(false);
+      ['video', 'practice', 'notebook'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          sec.classList.add('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-teal-800 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: 9 ANIMATED VIDEO SCENES
+    // =========================================================================
+    const scenes = [
+      // SCENE 1
+      {
+        short: "Why Food",
+        hasCheckpoint: false,
+        narration: "Welcome to Unit 4: The Digestive System! Your body needs food to help it grow and to give you energy. But your body cannot use food just as it is! The digestive system changes food by breaking it down into tiny particles—this process is called digestion. The stomach and small intestine are the main organs, and digested food particles pass from the small intestine into the blood to reach every part of your body!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-3 anim-pop">
+              🍎 Scene 1: Why We Need Food &amp; What Digestion Is
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 anim-pop delay-1">
+                <div class="text-4xl mb-2">📏⚡</div>
+                <p class="font-display font-bold text-amber-800">Why Food?</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">Helps our body <strong>grow</strong> and gives us <strong>energy</strong>!</p>
+              </div>
+              <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4 anim-pop delay-2">
+                <div class="text-4xl mb-2">🔬✨</div>
+                <p class="font-display font-bold text-teal-800">What is Digestion?</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">Breaking food down into <strong>tiny particles</strong> the body can use.</p>
+              </div>
+              <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 anim-pop delay-3">
+                <div class="text-4xl mb-2">🩸💪</div>
+                <p class="font-display font-bold text-rose-800">Into the Blood!</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">Digested food passes from the <strong>small intestine</strong> into the <strong>blood</strong>.</p>
+              </div>
+            </div>
+            <div class="bg-teal-700 text-white rounded-2xl px-4 py-2 inline-block text-xs sm:text-sm font-display font-bold anim-slide delay-4">
+              Main Digestive Organs: <strong>Stomach</strong> &amp; <strong>Small Intestine</strong> (Mouth also digests some foods!)
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 2
+      {
+        short: "6 Stops",
+        hasCheckpoint: true,
+        narration: "Follow the 6-stop food journey using our memory trick M-O-S-S-L-A! Stop 1: Mouth—teeth chew and saliva moistens food. Stop 2: Oesophagus—muscles squeeze food down to the stomach. Stop 3: Stomach—mixes food with digestive juices into a thick porridge-like liquid. Stop 4: Small intestine—breaks food down even more until particles enter the blood. Stop 5: Large intestine—absorbs water back into blood. Stop 6: Anus—pushes solid waste out! Try the checkpoint!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-2 anim-pop">
+              🗺️ Scene 2: The 6-Stop Food Journey (M-O-S-S-L-A)
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3 text-left text-xs font-bold anim-pop delay-1">
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2"><strong class="text-rose-700">1. Mouth:</strong> Teeth chew; saliva moistens &amp; starts digestion.</div>
+              <div class="bg-orange-50 border border-orange-200 rounded-xl p-2"><strong class="text-orange-700">2. Oesophagus:</strong> Muscles squeeze food down to stomach.</div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-2"><strong class="text-amber-700">3. Stomach:</strong> Mixes with juices into thick porridge liquid.</div>
+              <div class="bg-pink-50 border border-pink-200 rounded-xl p-2"><strong class="text-pink-700">4. Small Intestine:</strong> Tiny particles move into the blood.</div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><strong class="text-emerald-700">5. Large Intestine:</strong> Absorbs water back into blood.</div>
+              <div class="bg-slate-100 border border-slate-300 rounded-xl p-2"><strong class="text-slate-700">6. Anus:</strong> Solid undigested waste pushed out.</div>
+            </div>
+            <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Which organ turns food into a thick liquid like porridge?</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(1, false, this, 'The oesophagus just pushes food down!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Oesophagus</button>
+                <button onclick="checkScene(1, true, this, 'Spot on! Inside the stomach, digestive juices turn food into thick porridge! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Stomach</button>
+                <button onclick="checkScene(1, false, this, 'The large intestine absorbs water back into the blood!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Large Intestine</button>
+              </div>
+              <p id="scene-fb-1" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 3
+      {
+        short: "Iodine Test",
+        hasCheckpoint: true,
+        narration: "Time to think like a scientist! Bread and rice contain starch. When we add yellow-brown iodine solution to unchewed bread, it turns blue-black—proving starch is present! Now chew a piece of bread for 3 minutes: it starts tasting sweeter because saliva breaks starch down into sugar! When we add iodine to the chewed bread, it stays yellow-brown because the starch is gone! Remember: never taste or swallow iodine, and keep it off your clothes.",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-2 anim-pop">
+              🧪 Scene 3: Digestion in the Mouth &amp; Iodine Starch Test
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3 anim-pop delay-1">
+                <div class="w-16 h-16 rounded-full bg-indigo-950 mx-auto mb-2 flex items-center justify-center text-white font-display text-xs shadow-inner">Blue-Black</div>
+                <p class="font-display font-bold text-indigo-900">Unchewed Bread + Iodine</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">Turns <strong>blue-black</strong> → Proves bread contains <strong>starch</strong>!</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-pop delay-2">
+                <div class="w-16 h-16 rounded-full bg-amber-600 mx-auto mb-2 flex items-center justify-center text-white font-display text-xs shadow-inner">Yellow-Brown</div>
+                <p class="font-display font-bold text-amber-900">Chewed Bread (3 mins) + Iodine</p>
+                <p class="text-xs font-bold text-slate-700 mt-1">Tastes sweeter &amp; stays <strong>yellow-brown</strong> → <strong>Saliva</strong> digested the starch!</p>
+              </div>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: What colour does iodine turn when starch is present?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(2, false, this, 'Iodine starts yellow-brown, then changes colour with starch!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-bold">Bright Green</button>
+                <button onclick="checkScene(2, true, this, 'Yes! Yellow-brown iodine turns blue-black when starch is present! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-bold">Blue-Black</button>
+              </div>
+              <p id="scene-fb-2" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 4
+      {
+        short: "Cat vs Rabbit",
+        hasCheckpoint: true,
+        narration: "Many vertebrates have digestive systems similar to ours—including mouth, oesophagus, stomach, small intestine, large intestine, appendix, and anus. Look at the cat and the rabbit! A cat eats meat, which is easier to digest, so it has a larger stomach and shorter intestines. A rabbit eats tough plants, so it has a much longer small intestine, a longer large intestine, and a much bigger appendix—meaning digestion takes longer in a rabbit!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-2 anim-pop">
+              🐱🐰 Scene 4: Cat vs. Rabbit Digestive Systems
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-left text-xs sm:text-sm">
+              <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3.5 anim-pop delay-1">
+                <p class="font-display font-bold text-orange-800 text-base">🐱 Cat (Meat-Eater)</p>
+                <p class="font-bold text-slate-700 mt-1">• Bigger stomach, <strong>shorter</strong> small &amp; large intestines.</p>
+                <p class="font-bold text-slate-700">• Small appendix.</p>
+                <p class="font-bold text-orange-800 mt-1">Meat digests faster!</p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 anim-pop delay-2">
+                <p class="font-display font-bold text-emerald-800 text-base">🐰 Rabbit (Plant-Eater)</p>
+                <p class="font-bold text-slate-700 mt-1">• Much <strong>longer</strong> small &amp; large intestines.</p>
+                <p class="font-bold text-slate-700">• Much <strong>bigger</strong> appendix.</p>
+                <p class="font-bold text-emerald-800 mt-1">Plants take <strong>longer</strong> to digest!</p>
+              </div>
+            </div>
+            <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: In which animal does digestion take LONGER?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(3, false, this, 'Cats eat meat, which digests faster in shorter intestines!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-display font-bold">Cat</button>
+                <button onclick="checkScene(3, true, this, 'Correct! Rabbits have much longer intestines because plants take longer to digest! ⭐')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-display font-bold">Rabbit</button>
+              </div>
+              <p id="scene-fb-3" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 5
+      {
+        short: "Balanced Diet",
+        hasCheckpoint: true,
+        narration: "A balanced diet means eating the right kinds and right amounts of food from all food groups! Eat the MOST fruits and vegetables for vitamins and minerals, and healthy carbohydrates like wholewheat bread and brown rice for energy. Eat proteins like fish, eggs, chicken, and beans to grow and build muscles. Eat the LEAST fats, oils, and sugar—too much sugar in cakes, candy, and cola is unhealthy!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-2 anim-pop">
+              🥗 Scene 5: Balanced Diet &amp; Good vs. Bad Carbs
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-xs font-bold anim-pop delay-1">
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-2.5"><div class="text-2xl">🥦🍎</div><strong class="text-emerald-800">Fruits &amp; Veg</strong><br/>Vitamins &amp; Minerals (Most!)</div>
+              <div class="bg-sky-50 border-2 border-sky-300 rounded-xl p-2.5"><div class="text-2xl">🍞🌾</div><strong class="text-sky-800">Carbohydrates</strong><br/>Energy (Wholewheat &gt; White)</div>
+              <div class="bg-rose-50 border-2 border-rose-300 rounded-xl p-2.5"><div class="text-2xl">🐟🍗</div><strong class="text-rose-800">Proteins</strong><br/>Grow &amp; Build Muscles</div>
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-2.5"><div class="text-2xl">🧁🥤</div><strong class="text-amber-800">Fats &amp; Sugar</strong><br/>Store energy (Eat Least!)</div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Which food group builds our muscles and helps us grow?</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(4, false, this, 'Fats store energy, they do not build muscles!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Fats &amp; Oils</button>
+                <button onclick="checkScene(4, true, this, 'Awesome! Proteins build our bodies and make us grow! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Proteins</button>
+                <button onclick="checkScene(4, false, this, 'Carbohydrates give us energy!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Carbohydrates</button>
+              </div>
+              <p id="scene-fb-4" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 6
+      {
+        short: "Water & Fibre",
+        hasCheckpoint: false,
+        narration: "A balanced diet also needs water, fibre, vitamins, and minerals! Water carries dissolved substances in blood, helps digestion, cools you down in sweat, and removes waste. Fibre comes from plants like beans, lentils, and whole-wheat bread—your body cannot digest it, but it helps food pass easily! For minerals: Calcium makes bones and teeth strong, Iron keeps blood healthy, and Sodium is found in salt—too much salt is unhealthy!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-3 anim-pop">
+              💧🌾 Scene 6: Water, Fibre, Vitamins &amp; Minerals
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs sm:text-sm">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 anim-pop delay-1">
+                <p class="font-display font-bold text-sky-800 text-base">💧 Water</p>
+                <p class="font-bold text-slate-700 mt-1">• Dissolves substances in blood.<br/>• Helps digestion.<br/>• Sweat cools you down &amp; removes waste.</p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 anim-pop delay-2">
+                <p class="font-display font-bold text-emerald-800 text-base">🌾 Fibre (from Plants)</p>
+                <p class="font-bold text-slate-700 mt-1">• Cannot be digested.<br/>• Helps food pass easily.<br/>• In veg, fruits, beans, lentils, brown rice.</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 anim-pop delay-3">
+                <p class="font-display font-bold text-amber-800 text-base">🦴 Minerals</p>
+                <p class="font-bold text-slate-700 mt-1">• <strong>Calcium:</strong> Strong bones &amp; teeth.<br/>• <strong>Iron:</strong> Healthy blood.<br/>• <strong>Sodium:</strong> Salt (too much is unhealthy).</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 7
+      {
+        short: "Labels",
+        hasCheckpoint: false,
+        narration: "Zara checked the label on 100 grams of instant noodles: 60g carbohydrate, 15g fat, 10g protein, only 2g fibre, and 2g salt! Is it a balanced meal? No—it has too much fat and salt, very little fibre, and no fruits or vegetables! Also remember the 3 scientific variables: the variable you change is Independent, the one you observe or measure is Dependent, and the ones you keep the same are Controlled variables!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-2 anim-pop">
+              🍜📊 Scene 7: Food Labels &amp; Scientific Variables
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left text-xs sm:text-sm">
+              <div class="bg-white border-2 border-amber-300 rounded-2xl p-3.5 anim-pop delay-1">
+                <p class="font-display font-bold text-amber-800 mb-2">🍜 Zara's Noodles (per 100g)</p>
+                <div class="space-y-1.5 font-bold">
+                  <div>Carbohydrate (60g) <div class="w-full bg-slate-100 h-2.5 rounded-full"><div class="bg-sky-500 h-2.5 rounded-full" style="width:100%"></div></div></div>
+                  <div>Fat (15g) <div class="w-full bg-slate-100 h-2.5 rounded-full"><div class="bg-amber-500 h-2.5 rounded-full" style="width:25%"></div></div></div>
+                  <div>Protein (10g) <div class="w-full bg-slate-100 h-2.5 rounded-full"><div class="bg-rose-500 h-2.5 rounded-full" style="width:17%"></div></div></div>
+                  <div>Fibre (2g) &amp; Salt (2g) <div class="w-full bg-slate-100 h-2.5 rounded-full"><div class="bg-emerald-500 h-2.5 rounded-full" style="width:4%"></div></div></div>
+                </div>
+                <p class="text-rose-700 font-extrabold mt-2 text-xs">❌ Not balanced: High fat &amp; salt, very low fibre!</p>
+              </div>
+              <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-3.5 anim-pop delay-2 flex flex-col justify-center">
+                <p class="font-display font-bold text-teal-800 mb-2">🔬 3 Scientific Variables (Page 99)</p>
+                <ul class="space-y-1.5 font-bold text-slate-700">
+                  <li>• <strong>Independent:</strong> Variable you <strong>CHANGE</strong>.</li>
+                  <li>• <strong>Dependent:</strong> Variable you <strong>OBSERVE / MEASURE</strong>.</li>
+                  <li>• <strong>Controlled:</strong> Variables you <strong>KEEP THE SAME</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 8
+      {
+        short: "Vitamin C",
+        hasCheckpoint: true,
+        narration: "300 years ago, 380 out of 510 sailors on a long voyage died of scurvy—a terrible disease causing sores, bleeding gums, and teeth falling out! Scottish doctor James Lind tested 6 treatments on 12 sailors for 14 days. The two sailors who ate oranges and lemons had NO signs of scurvy, and the apple drink group showed some improvement! In the 1930s, scientists discovered the curing substance and named it Vitamin C!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-2 anim-pop">
+              🍊⛵ Scene 8: James Lind &amp; The Discovery of Vitamin C
+            </h2>
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold text-slate-700 anim-pop delay-1">
+              <strong>Scurvy:</strong> Sores on body, bleeding gums, teeth falling out. &nbsp;|&nbsp;
+              <strong>Lind's Test:</strong> 12 sailors, 6 treatments, 14 days.<br/>
+              <span class="text-emerald-700">🍊 Oranges &amp; Lemons → Cured (No signs of scurvy)!</span> &nbsp;|&nbsp;
+              <span class="text-amber-700">🍎 Apple drink → Some improvement!</span>
+            </div>
+            <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Which vitamin prevents and cures scurvy (named in the 1930s)?</p>
+              <div class="flex justify-center gap-3">
+                <button onclick="checkScene(7, false, this, 'Vitamin D is for bones, not scurvy!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Vitamin D</button>
+                <button onclick="checkScene(7, true, this, 'Yes! Vitamin C in oranges and lemons prevents and cures scurvy! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Vitamin C</button>
+                <button onclick="checkScene(7, false, this, 'Try the vitamin found in oranges and lemons!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Vitamin K</button>
+              </div>
+              <p id="scene-fb-7" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 9
+      {
+        short: "Mastered!",
+        hasCheckpoint: false,
+        narration: "Congratulations! You finished all 9 scenes of Unit 4: The Digestive System! Remember M-O-S-S-L-A for the 6 digestive stops, eat a balanced diet with water and fibre, and now jump into Practice ALL Exercises to conquer every single textbook question!",
+        render: () => `
+          <div class="w-full max-w-xl text-center py-4 anim-pop">
+            <div class="text-6xl mb-3">🏆🔬🥗⭐</div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-teal-800 mb-2">
+              Science Super-Star!
+            </h2>
+            <p class="text-slate-600 font-bold mb-5">
+              You mastered all 9 scenes! Now practice every exercise from Pages 89–103!
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="switchMainTab('practice')" class="px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold shadow-lg transition">
+                ✏️ Practice ALL Exercises
+              </button>
+              <button onclick="switchMainTab('notebook')" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold shadow-lg transition">
+                📓 Open Topper's Notebook
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIDEO PLAYER ENGINE
+    // =========================================================================
+    function renderSceneDots() {
+      const container = document.getElementById('sceneDotsContainer');
+      container.innerHTML = scenes.map((s, idx) => {
+        const active = idx === currentSceneIndex;
+        const done = idx < currentSceneIndex;
+        return `
+          <button onclick="loadScene(${idx}, isPlaying)" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-display font-bold text-xs transition-all
+              ${active ? 'bg-teal-600 text-white scale-110 ring-4 ring-teal-200' :
+                done ? 'bg-emerald-500 text-white' : 'bg-white text-slate-500 border-2 border-slate-200'}">
+              ${done ? '✓' : idx + 1}
+            </div>
+            <span class="hidden md:block text-[10px] font-extrabold mt-0.5 ${active ? 'text-teal-800' : 'text-slate-500'}">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadScene(idx, autoSpeak = false) {
+      clearTimeout(autoAdvanceTimer);
+      stopSpeech();
+      currentSceneIndex = idx;
+      const scene = scenes[idx];
+
+      document.getElementById('sceneProgressLabel').textContent = `Scene ${idx + 1} of ${scenes.length}`;
+      document.getElementById('videoProgressBar').style.width = `${Math.round(((idx + 1) / scenes.length) * 100)}%`;
+      document.getElementById('sceneStage').innerHTML = scene.render();
+      document.getElementById('narrationText').textContent = scene.narration;
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === scenes.length - 1;
+      renderSceneDots();
+
+      if (idx === scenes.length - 1) launchConfetti();
+      if (autoSpeak || isPlaying) narrateScene();
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('mascotWrapper').classList.remove('mascot-talking');
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      ['065', '078', '095'].forEach(k => {
+        document.getElementById(`spd-${k}`).className = 'px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white';
+      });
+      const key = rate === 0.65 ? '065' : rate === 0.78 ? '078' : '095';
+      document.getElementById(`spd-${key}`).className = 'px-2.5 py-1 rounded-lg transition bg-teal-600 text-white';
+      if (isPlaying) narrateScene();
+    }
+
+    function narrateScene() {
+      const scene = scenes[currentSceneIndex];
+      const mascot = document.getElementById('mascotWrapper');
+      const pill = document.getElementById('statusPill');
+
+      if (isPlaying) {
+        pill.classList.remove('hidden');
+        pill.textContent = scene.hasCheckpoint ? '⏸ Pauses for Checkpoint' : `🔊 Speaking (${speechRate}x)...`;
+      }
+
+      const onDone = () => {
+        mascot.classList.remove('mascot-talking');
+        if (!isPlaying) return;
+        if (scene.hasCheckpoint && !earnedStars.has(`scene-${currentSceneIndex}`)) {
+          pill.textContent = '👇 Tap your answer!';
+          return;
+        }
+        if (currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1300);
+        } else {
+          setPlayingState(false);
+        }
+      };
+
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(scene.narration);
+          u.rate = speechRate;
+          u.pitch = 1.03;
+          u.onstart = () => mascot.classList.add('mascot-talking');
+          u.onend = onDone;
+          u.onerror = onDone;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          autoAdvanceTimer = setTimeout(onDone, 6500);
+        }
+      } else {
+        autoAdvanceTimer = setTimeout(onDone, 6500);
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      document.getElementById('playIcon').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play';
+      const pill = document.getElementById('statusPill');
+      if (isPlaying) pill.classList.remove('hidden');
+      else { pill.classList.add('hidden'); clearTimeout(autoAdvanceTimer); stopSpeech(); }
+    }
+
+    function togglePlay() { if (isPlaying) setPlayingState(false); else { setPlayingState(true); narrateScene(); } }
+    function prevScene() { if (currentSceneIndex > 0) loadScene(currentSceneIndex - 1, isPlaying); }
+    function nextScene() { if (currentSceneIndex < scenes.length - 1) loadScene(currentSceneIndex + 1, isPlaying); }
+    function replayScene() { loadScene(currentSceneIndex, true); }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
+      if (!voiceEnabled) stopSpeech();
+    }
+
+    function checkScene(sceneIdx, ok, btn, msg) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (ok) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-emerald-700';
+        fb.textContent = msg;
+        awardStar(`scene-${sceneIdx}`);
+        if (isPlaying && currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1700);
+        }
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = msg;
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: PRACTICE ALL EXERCISES (SECTIONS A TO G — 100% PAGES 89–103)
+    // =========================================================================
+    const modelOptions = [
+      'Food being eaten',
+      'Saliva',
+      'Stomach digestive juices / acid',
+      'Stomach',
+      'Small intestine',
+      'Blood / body absorbing nutrients',
+      'Large intestine',
+      'Anus'
+    ];
+
+    const practiceSections = {
+      A: {
+        label: 'A. Activity 1 (p.90)',
+        title: 'Section A: Activity 1 — Model Digestive System (Page 90)',
+        items: [
+          { id: 'a1a', type: 'match', prompt: 'Q1a) Cracker and banana represent:', options: modelOptions, answer: 'Food being eaten', hint: 'These are the actual items being broken down!' },
+          { id: 'a1b', type: 'match', prompt: 'Q1b) Water represents:', options: modelOptions, answer: 'Saliva', hint: 'Liquid that moistens food in the mouth.' },
+          { id: 'a1c', type: 'match', prompt: 'Q1c) Orange juice represents:', options: modelOptions, answer: 'Stomach digestive juices / acid', hint: 'Acidic liquid added inside the bag (stomach).' },
+          { id: 'a1d', type: 'match', prompt: 'Q1d) Plastic bag represents:', options: modelOptions, answer: 'Stomach', hint: 'Where food is squashed and mixed with juices.' },
+          { id: 'a1e', type: 'match', prompt: 'Q1e) Tights leg represents:', options: modelOptions, answer: 'Small intestine', hint: 'Long tube where nutrients squeeze out into the tray.' },
+          { id: 'a1f', type: 'match', prompt: 'Q1f) Tray represents:', options: modelOptions, answer: 'Blood / body absorbing nutrients', hint: 'Catches the liquid nutrients squeezed out of the tights.' },
+          { id: 'a1g', type: 'match', prompt: 'Q1g) Plastic squeezy bottle represents:', options: modelOptions, answer: 'Large intestine', hint: 'Holds the leftover solid undigested waste.' },
+          { id: 'a1h', type: 'match', prompt: 'Q1h) Nozzle of the bottle represents:', options: modelOptions, answer: 'Anus', hint: 'Opening where waste is pushed out.' },
+          { id: 'a2', type: 'qa', badge: 'Activity 1 Q2', prompt: 'Q2) How is this model different from the human digestive system?', modelAnswer: 'It has no teeth or oesophagus, uses hands instead of real muscles, uses orange juice instead of real digestive enzymes/acids, and is much shorter than the real human intestines.' }
+        ]
+      },
+      B: {
+        label: 'B. 4.1 Questions (p.91)',
+        title: 'Section B: 4.1 Questions — Human Digestive System (Page 91)',
+        items: [
+          { id: 'b1', type: 'qa', badge: 'Q1', prompt: '1. Why do we need food?', modelAnswer: 'Our body needs food to help it grow and to give us energy.' },
+          { id: 'b2', type: 'qa', badge: 'Q2', prompt: '2. Why must food be digested?', modelAnswer: 'Our body cannot use food just as it is; it must be broken down into tiny particles so it can pass into the blood and be used by the body.' },
+          { id: 'b3', type: 'qa', badge: 'Q3', prompt: '3. How does the mouth help digestion?', modelAnswer: 'Teeth chew and chop food into smaller pieces, saliva makes it moist for easy swallowing, and digestive juices in saliva start digesting some foods (starch).' },
+          { id: 'b4', type: 'fill', prompt: '4. What is the name of the tube that joins the mouth to the stomach?', answers: ['oesophagus', 'esophagus'], display: 'oesophagus', hint: 'Starts with O (in UK/Cambridge spelling: oeso...).' },
+          { id: 'b5', type: 'qa', badge: 'Q5', prompt: '5. What is the stomach\'s function in digestion?', modelAnswer: 'Inside the stomach, food mixes with digestive juices that turn it into a thick liquid similar to porridge.' },
+          { id: 'b6', type: 'fill', prompt: '6. Which part of the digestive system removes undigested wastes?', answers: ['large intestine', 'anus', 'large intestine and anus'], display: 'large intestine / anus', hint: 'The last stop (large intestine / anus).' },
+          { id: 'b7', type: 'qa', badge: 'Q7', prompt: '7. How does the digested food reach all parts of the body?', modelAnswer: 'Digested food particles pass from the small intestine into the blood, and the blood carries them to all parts of the body.' }
+        ]
+      },
+      C: {
+        label: 'C. Iodine Test (p.92)',
+        title: 'Section C: Think Like a Scientist 2 — Iodine Starch Test (Page 92)',
+        items: [
+          { id: 'c1', type: 'qa', badge: 'Q1a–b', prompt: '1. Unchewed bread + drop of iodine: (a) What do you observe? (b) What does this show?', modelAnswer: '(a) The iodine turns from yellow-brown to blue-black. (b) This shows that bread contains starch.' },
+          { id: 'c2', type: 'qa', badge: 'Q2', prompt: '2. Chew bread for 3 minutes without swallowing. How does the taste change?', modelAnswer: 'The bread starts to taste sweeter because saliva breaks down the starch into sugar.' },
+          { id: 'c3', type: 'qa', badge: 'Q3a–c', prompt: '3. Chewed bread + iodine: (a) What do you observe? (b–c) What does this tell you about how the bread changed?', modelAnswer: '(a) It stays yellow-brown (or much less blue-black). (b–c) The starch is no longer there because saliva in the mouth started digesting it.' },
+          { id: 'c4', type: 'qa', badge: 'Q4a–b', prompt: '4. (a) What could be dangerous in this investigation? (b) How can you work safely?', modelAnswer: '(a) Iodine is harmful if swallowed and stains clothes. (b) Do not taste or swallow any iodine, use a dropper carefully, and wear an apron/goggles.' },
+          { id: 'c5', type: 'qa', badge: 'Q5a–b', prompt: '5. Make a conclusion for the investigation and say why.', modelAnswer: 'Conclusion: Saliva in the mouth starts digesting starch. Reason: Unchewed bread turned iodine blue-black (starch present), while chewed bread did not.' }
+        ]
+      },
+      D: {
+        label: 'D. Animals (p.93)',
+        title: 'Section D: Digestive Systems of Other Animals (Page 93)',
+        items: [
+          { id: 'd1', type: 'qa', badge: 'Q1', prompt: '1. Which parts of the cat and rabbit digestive systems are the same as humans?', modelAnswer: 'Mouth, oesophagus, stomach, small intestine, large intestine, appendix, and anus.' },
+          { id: 'd2', type: 'qa', badge: 'Q2 (a–d)', prompt: '2. Compare the cat and rabbit for: (a) oesophagus, (b) stomach, (c) small intestine, (d) large intestine.', modelAnswer: '(a) Oesophagus: both have a long narrow tube. (b) Stomach: cat\'s stomach is relatively larger. (c) Small intestine: rabbit\'s is much longer and more coiled. (d) Large intestine: rabbit\'s is much longer and wider (with a large appendix).' },
+          { id: 'd3', type: 'match', prompt: '3. In which animal does digestion take longer?', options: ['Cat', 'Rabbit'], answer: 'Rabbit', hint: 'Plants are tougher to digest than meat!' },
+          { id: 'd4', type: 'qa', badge: 'Q4', prompt: '4. Why are the digestive systems of the cat and rabbit different?', modelAnswer: 'Because they eat different diets: a cat is a carnivore (meat is easier to digest), while a rabbit is a herbivore (plants are harder to digest and need longer intestines).' }
+        ]
+      },
+      E: {
+        label: 'E. Balanced Diet (p.97–99)',
+        title: 'Section E: 4.2 Balanced Diets, Zara\'s Noodles & Variables (Pages 97–99)',
+        extraHeaderHtml: `
+          <div class="bg-white border-2 border-amber-200 rounded-2xl p-4 shadow-sm mb-3">
+            <p class="font-display font-bold text-amber-800 text-sm mb-2">📊 Zara's Instant Noodles Bar Chart (per 100g — Page 98)</p>
+            <div class="space-y-2 text-xs font-bold">
+              <div class="flex items-center gap-2"><span class="w-28">Carbohydrate</span><div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden"><div class="bg-sky-500 h-4 rounded-full text-white text-[10px] px-2 flex items-center" style="width:100%">60g</div></div></div>
+              <div class="flex items-center gap-2"><span class="w-28">Fat</span><div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden"><div class="bg-amber-500 h-4 rounded-full text-white text-[10px] px-2 flex items-center" style="width:25%">15g</div></div></div>
+              <div class="flex items-center gap-2"><span class="w-28">Protein</span><div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden"><div class="bg-rose-500 h-4 rounded-full text-white text-[10px] px-2 flex items-center" style="width:17%">10g</div></div></div>
+              <div class="flex items-center gap-2"><span class="w-28">Fibre</span><div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden"><div class="bg-emerald-500 h-4 rounded-full text-white text-[10px] px-1 flex items-center" style="width:5%">2g</div></div></div>
+              <div class="flex items-center gap-2"><span class="w-28">Salt (Sodium)</span><div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden"><div class="bg-slate-600 h-4 rounded-full text-white text-[10px] px-1 flex items-center" style="width:5%">2g</div></div></div>
+            </div>
+          </div>
+        `,
+        items: [
+          { id: 'e1', type: 'qa', badge: 'p.97 Q2–Q3', prompt: 'Which food groups should we eat MOST of, and which should we eat LEAST of?', modelAnswer: 'Eat MOST of: Fruits & vegetables and healthy carbohydrates. Eat LEAST of: Fats, oils, and sugar.' },
+          { id: 'e2', type: 'fill', prompt: 'p.97 Q4: Which food group builds our muscles and helps us to grow?', answers: ['protein', 'proteins'], display: 'Proteins', hint: 'Found in fish, chicken, eggs, beans, and milk.' },
+          { id: 'e3', type: 'qa', badge: 'p.97 Q5', prompt: 'Suggest a healthy school snack containing foods from 3 food groups.', modelAnswer: 'Example: Wholewheat bread sandwich (carbohydrates) with boiled egg or paneer (protein) and cucumber/tomato slices + an apple (fruits & vegetables).' },
+          { id: 'e4', type: 'qa', badge: 'p.98 Noodles Q2', prompt: 'Are Zara\'s instant noodles a balanced meal? Say why or why not.', modelAnswer: 'No! They are too high in fat (15g) and salt (2g), very low in fibre (2g), and missing vitamins and minerals from fruits and vegetables.' },
+          { id: 'e5', type: 'match', prompt: 'p.99 Q2a: The variable you OBSERVE or MEASURE is called the:', options: ['Dependent variable', 'Independent variable', 'Controlled variable'], answer: 'Dependent variable', hint: 'It DEPENDS on what you change!' },
+          { id: 'e6', type: 'match', prompt: 'p.99 Q2b: The variable you KEEP THE SAME is called the:', options: ['Dependent variable', 'Independent variable', 'Controlled variable'], answer: 'Controlled variable', hint: 'You CONTROL it so the test is fair.' },
+          { id: 'e7', type: 'match', prompt: 'p.99 Q2c: The variable you CHANGE is called the:', options: ['Dependent variable', 'Independent variable', 'Controlled variable'], answer: 'Independent variable', hint: 'I change it → Independent!' }
+        ]
+      },
+      F: {
+        label: 'F. Project: Vitamins (p.100–101)',
+        title: 'Section F: Project — James Lind & Vitamins (Pages 100–101)',
+        extraHeaderHtml: `
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mb-3 text-xs sm:text-sm font-semibold">
+            <p class="font-display font-bold text-emerald-800 mb-1.5">🥦 Part 2 Quick Reference — Food Sources of Vitamins:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <div>• <strong>Vitamin A:</strong> Carrots, spinach, sweet potato, milk</div>
+              <div>• <strong>Vitamin B group:</strong> Whole grains, eggs, beans, meat</div>
+              <div>• <strong>Vitamin C:</strong> Oranges, lemons, guava, tomatoes, peppers</div>
+              <div>• <strong>Vitamin D:</strong> Sunlight, oily fish, egg yolk, fortified milk</div>
+              <div>• <strong>Vitamin E:</strong> Nuts (almonds), seeds, vegetable oils</div>
+              <div>• <strong>Vitamin K:</strong> Green leafy vegetables (spinach, broccoli)</div>
+            </div>
+          </div>
+        `,
+        items: [
+          { id: 'f1', type: 'qa', badge: 'Q1', prompt: '1. What are the effects of scurvy on the body?', modelAnswer: 'Sores on the body, bleeding gums, and teeth falling out (and it could even cause death).' },
+          { id: 'f2', type: 'qa', badge: 'Q2', prompt: '2. What did doctors long ago think caused scurvy?', modelAnswer: 'Food that wasn\'t properly digested, bad water, too much hard work, and living in damp conditions.' },
+          { id: 'f3', type: 'qa', badge: 'Q3', prompt: '3. How did James Lind find out more about scurvy?', modelAnswer: 'He read medical reports to gather information and carried out an investigation testing 6 different treatments on 12 sailors with scurvy for 14 days.' },
+          { id: 'f4', type: 'match', prompt: '4. Which was the BEST treatment for scurvy in Lind\'s investigation?', options: ['Apple drink', 'Seawater', 'Vinegar', 'Oranges and lemons'], answer: 'Oranges and lemons', hint: 'These two sailors had NO signs of scurvy after 14 days!' },
+          { id: 'f5', type: 'qa', badge: 'Q5', prompt: '5. Why did the sailors who had the apple drink show some improvement?', modelAnswer: 'Because apples contain a small amount of Vitamin C (less than oranges and lemons, so only partial improvement).' },
+          { id: 'f6', type: 'qa', badge: 'Q6a–b', prompt: '6. (a) What could Lind conclude? (b) How did our knowledge change in the 1930s?', modelAnswer: '(a) Eating oranges and lemons cures scurvy. (b) In the 1930s, scientists did experiments and discovered the exact substance in fruits/vegetables that prevents and cures scurvy, naming it Vitamin C.' }
+        ]
+      },
+      G: {
+        label: 'G. Check Your Progress (p.102–103)',
+        title: 'Section G: Check Your Progress — Exam Questions (Pages 102–103)',
+        extraHeaderHtml: `
+          <div class="bg-white border-2 border-teal-200 rounded-2xl p-4 shadow-sm mb-3">
+            <p class="font-display font-bold text-teal-800 text-sm mb-2">🥫 Q5 Reference: Mrs Pather's Supermarket Cans (per 100g — Page 103)</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs font-bold border border-slate-300">
+                <thead>
+                  <tr class="bg-teal-700 text-white">
+                    <th class="p-2 border">Nutrient (in 100g)</th>
+                    <th class="p-2 border bg-amber-600">Butterbeans</th>
+                    <th class="p-2 border bg-amber-500">Creamed Corn</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b"><td class="p-1.5 border">Protein</td><td class="p-1.5 border">15g</td><td class="p-1.5 border">4.5g</td></tr>
+                  <tr class="border-b bg-slate-50"><td class="p-1.5 border">Carbohydrate</td><td class="p-1.5 border">36g</td><td class="p-1.5 border">38g</td></tr>
+                  <tr class="border-b"><td class="p-1.5 border">Fat</td><td class="p-1.5 border">1g</td><td class="p-1.5 border">1g</td></tr>
+                  <tr class="border-b bg-slate-50"><td class="p-1.5 border">Fibre</td><td class="p-1.5 border">12g</td><td class="p-1.5 border">3g</td></tr>
+                  <tr class="border-b"><td class="p-1.5 border">Sugars</td><td class="p-1.5 border">5g</td><td class="p-1.5 border">9g</td></tr>
+                  <tr class="border-b bg-slate-50"><td class="p-1.5 border">Calcium</td><td class="p-1.5 border">80mg</td><td class="p-1.5 border">8mg</td></tr>
+                  <tr><td class="p-1.5 border">Iron</td><td class="p-1.5 border">7mg</td><td class="p-1.5 border">7mg</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        items: [
+          { id: 'g1a', type: 'fill', prompt: 'Q1a) Food is pushed down the ________ into the stomach.', answers: ['oesophagus', 'esophagus'], display: 'oesophagus', hint: 'Word bank: mouth, stomach, small intestine, oesophagus, large intestine.' },
+          { id: 'g1b', type: 'fill', prompt: 'Q1b) In the ________ the food is broken down into very small particles.', answers: ['small intestine'], display: 'small intestine', hint: 'Where food breaks into tiny particles for the blood.' },
+          { id: 'g1c', type: 'fill', prompt: 'Q1c) The food is mixed with digestive juices in the ________.', answers: ['stomach'], display: 'stomach', hint: 'Turns food into porridge-like liquid.' },
+          { id: 'g1d', type: 'fill', prompt: 'Q1d) Undigested food is pushed out of the body through the end of the ________.', answers: ['large intestine'], display: 'large intestine', hint: 'Last part of the digestive tube.' },
+          { id: 'g1e', type: 'fill', prompt: 'Q1e) The food is chewed in the ________.', answers: ['mouth'], display: 'mouth', hint: 'Where your teeth are!' },
+          { id: 'g2', type: 'fill', prompt: 'Q2) Sort Q1 letters (a–e) into the correct order of digestion (e.g., e, a, c, b, d):', answers: ['e,a,c,b,d', 'e a c b d', 'eacbd', 'e, a, c, b, d'], display: 'e → a → c → b → d', hint: 'Mouth (e) → Oesophagus (a) → Stomach (c) → Small intestine (b) → Large intestine (d).' },
+          { id: 'g3a', type: 'tf', prompt: 'Q3a) We get energy from carbohydrates.', answer: 'True', hint: 'Carbohydrates are our main energy food group.' },
+          { id: 'g3b', type: 'tf', prompt: 'Q3b) We need to eat fat to help us grow and build our bodies.', answer: 'False', hint: 'Proteins help us grow and build muscles, not fat!' },
+          { id: 'g3c', type: 'tf', prompt: 'Q3c) Fibre in our food gives us energy.', answer: 'False', hint: 'Fibre cannot be digested; it helps food pass smoothly.' },
+          { id: 'g3d', type: 'tf', prompt: 'Q3d) We can drink juice and cola instead of water.', answer: 'False', hint: 'Cola and juice have too much sugar; we need plain water!' },
+          { id: 'g3e', type: 'tf', prompt: 'Q3e) Fruits and vegetables contain lots of vitamins and minerals.', answer: 'True', hint: 'They keep our body healthy!' },
+          { id: 'g3f', type: 'tf', prompt: 'Q3f) Calcium helps to make our teeth and bones strong.', answer: 'True', hint: 'Calcium is a key mineral for bones and teeth.' },
+          { id: 'g4a', type: 'match', prompt: 'Q4a) Arun\'s lunch (noodles, chicken, orange, cola): Which food helps Arun GROW?', options: ['Noodles', 'Chicken', 'Orange', 'Cola'], answer: 'Chicken', hint: 'Protein builds muscles and helps us grow.' },
+          { id: 'g4b', type: 'match', prompt: 'Q4b) Which food gives Arun ENERGY?', options: ['Noodles', 'Chicken', 'Orange', 'Cola'], answer: 'Noodles', hint: 'Carbohydrates give energy.' },
+          { id: 'g4c', type: 'match', prompt: 'Q4c) Which food gives Arun VITAMINS & MINERALS?', options: ['Noodles', 'Chicken', 'Orange', 'Cola'], answer: 'Orange', hint: 'Fruits are packed with vitamins & minerals.' },
+          { id: 'g4d', type: 'qa', badge: 'Q4d', prompt: 'Q4d) Identify two foods Arun can change to make his meal healthier and give a reason.', modelAnswer: '1) Swap cola for water (removes unhealthy sugar). 2) Swap plain white noodles for wholewheat noodles/brown rice or add vegetables (adds fibre, vitamins, and minerals).' },
+          { id: 'g5a', type: 'match', prompt: 'Q5a) Mrs Pather\'s Cans: Which food has the MOST protein?', options: ['Butterbeans', 'Creamed corn'], answer: 'Butterbeans', hint: 'Compare 15g vs 4.5g!' },
+          { id: 'g5b', type: 'match', prompt: 'Q5b) Which food has the MOST sugar?', options: ['Butterbeans', 'Creamed corn'], answer: 'Creamed corn', hint: 'Compare 5g vs 9g!' },
+          { id: 'g5c', type: 'fill', prompt: 'Q5c) Name the two minerals found in the canned foods:', answers: ['calcium and iron', 'iron and calcium', 'calcium, iron', 'iron, calcium'], display: 'Calcium and Iron', hint: 'Look at the bottom two rows of the table!' },
+          { id: 'g5d', type: 'match', prompt: 'Q5d) Which can should Mrs Pather choose as part of a balanced diet?', options: ['Butterbeans', 'Creamed corn'], answer: 'Butterbeans', hint: 'Look for more protein, fibre, calcium, and less sugar.' },
+          { id: 'g5e', type: 'qa', badge: 'Q5e', prompt: 'Q5e) Explain your answer to part d.', modelAnswer: 'Butterbeans have much more protein (15g vs 4.5g), 4x more fibre (12g vs 3g), 10x more calcium (80mg vs 8mg), and less sugar (5g vs 9g) than creamed corn.' }
+        ]
+      }
+    };
+
+    let activeSection = 'A';
+
+    function renderPracticeTabs() {
+      const container = document.getElementById('practiceSubTabs');
+      container.innerHTML = Object.keys(practiceSections).map(key => {
+        const active = key === activeSection;
+        return `
+          <button onclick="selectPracticeSection('${key}')" class="px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition border-2
+            ${active ? 'bg-teal-700 text-white border-teal-700 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-teal-300'}">
+            ${practiceSections[key].label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPracticeSection(key) {
+      activeSection = key;
+      renderPracticeTabs();
+      renderPracticeItems();
+      updateSectionScore();
+    }
+
+    function updateSectionScore() {
+      const items = practiceSections[activeSection].items;
+      const solved = items.filter(it => earnedStars.has(`q-${it.id}`)).length;
+      document.getElementById('sectionScoreText').textContent = `${solved} / ${items.length}`;
+    }
+
+    function renderPracticeItems() {
+      const sec = practiceSections[activeSection];
+      const container = document.getElementById('practiceContainer');
+
+      container.innerHTML = `
+        <div class="bg-teal-100/70 border border-teal-200 rounded-2xl px-4 py-2.5 font-display font-bold text-teal-900">
+          ${sec.title}
+        </div>
+        ${sec.extraHeaderHtml || ''}
+        ${sec.items.map(item => {
+          const solved = earnedStars.has(`q-${item.id}`);
+
+          if (item.type === 'fill') {
+            return `
+              <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <p class="font-bold text-slate-800 text-sm sm:text-base">${item.prompt}</p>
+                  ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐ Solved</span>' : ''}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <input id="in-${item.id}" type="text" placeholder="Type answer..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-teal-500 focus:outline-none font-bold text-sm" />
+                  <button onclick="checkFill('${item.id}')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xs sm:text-sm">Check Answer</button>
+                </div>
+                <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1.5"></p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                  <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-teal-800 bg-teal-100 hover:bg-teal-200 px-2.5 py-1 rounded-lg">👁 Show Answer</button>
+                </div>
+                <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-teal-900 bg-teal-50 border border-teal-200 rounded-lg p-2">✅ Answer: ${item.display}</p>
+              </div>
+            `;
+          }
+
+          if (item.type === 'tf') {
+            return `
+              <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <p class="font-bold text-slate-800 text-sm sm:text-base">${item.prompt}</p>
+                  ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐ Solved</span>' : ''}
+                </div>
+                <div class="flex gap-2 mb-2">
+                  <button onclick="checkTF('${item.id}', 'True', '${item.answer}', this)" class="px-5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border-2 border-slate-300 font-display font-bold text-sm">True</button>
+                  <button onclick="checkTF('${item.id}', 'False', '${item.answer}', this)" class="px-5 py-1.5 rounded-xl bg-slate-50 hover:bg-rose-50 border-2 border-slate-300 font-display font-bold text-sm">False</button>
+                </div>
+                <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1.5"></p>
+                <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+              </div>
+            `;
+          }
+
+          if (item.type === 'match') {
+            return `
+              <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <p class="font-bold text-slate-800 text-sm sm:text-base">${item.prompt}</p>
+                  ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐ Solved</span>' : ''}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <select id="sel-${item.id}" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border-2 border-slate-300 focus:border-teal-500 focus:outline-none font-bold text-xs sm:text-sm bg-white">
+                    <option value="">-- Choose the correct answer --</option>
+                    ${item.options.map(o => `<option value="${o.replace(/"/g, '&quot;')}">${o}</option>`).join('')}
+                  </select>
+                  <button onclick="checkMatch('${item.id}')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xs sm:text-sm">Check</button>
+                </div>
+                <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1.5"></p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                  <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-teal-800 bg-teal-100 hover:bg-teal-200 px-2.5 py-1 rounded-lg">👁 Show Answer</button>
+                </div>
+                <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-teal-900 bg-teal-50 border border-teal-200 rounded-lg p-2">✅ Answer: ${item.answer}</p>
+              </div>
+            `;
+          }
+
+          // Model Topper Q&A
+          return `
+            <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${item.badge}</span>
+                ${solved ? '<span class="text-xs font-extrabold text-emerald-600">⭐ Reviewed</span>' : ''}
+              </div>
+              <p class="font-bold text-slate-800 text-sm sm:text-base mb-3">${item.prompt}</p>
+              <button onclick="revealModelAnswer('${item.id}')" class="px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xs sm:text-sm">
+                👁 Show Model Topper Answer
+              </button>
+              <div id="qa-${item.id}" class="hidden mt-3 text-xs sm:text-sm font-bold text-teal-950 bg-teal-50 border-2 border-teal-200 rounded-xl p-3 leading-relaxed">
+                ✨ <strong>Topper's Model Answer:</strong> ${item.modelAnswer}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function toggleEl(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    function checkFill(id) {
+      const item = practiceSections[activeSection].items.find(i => i.id === id);
+      const val = document.getElementById(`in-${id}`).value.trim().toLowerCase().replace(/\s+/g, ' ');
+      const fb = document.getElementById(`fb-${id}`);
+      if (item.answers.includes(val)) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Spot on! Star earned! ⭐';
+        awardStar(`q-${id}`);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Almost! Check your spelling or tap 💡 Hint.';
+      }
+    }
+
+    function checkTF(id, picked, correct, btn) {
+      const fb = document.getElementById(`fb-${id}`);
+      if (picked === correct) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Correct! Star earned! ⭐';
+        awardStar(`q-${id}`);
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Not quite—tap 💡 Hint and try again!';
+      }
+    }
+
+    function checkMatch(id) {
+      const item = practiceSections[activeSection].items.find(i => i.id === id);
+      const picked = document.getElementById(`sel-${id}`).value;
+      const fb = document.getElementById(`fb-${id}`);
+      if (picked === item.answer) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = '🎉 Perfect match! Star earned! ⭐';
+        awardStar(`q-${id}`);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = 'Try another option or check 💡 Hint!';
+      }
+    }
+
+    function revealModelAnswer(id) {
+      document.getElementById(`qa-${id}`).classList.toggle('hidden');
+      awardStar(`q-${id}`);
+    }
+
+    // =========================================================================
+    // CONFETTI ANIMATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const colors = ['#0D9488', '#10B981', '#F59E0B', '#38BDF8', '#EC4899'];
+      for (let i = 0; i < 55; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 50,
+          w: 7 + Math.random() * 4,
+          h: 8 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 3.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 9
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else confettiAnimId = null;
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('resize', resizeConfetti);
+    window.onload = function () {
+      resizeConfetti();
+      loadScene(0, false);
+      renderPracticeTabs();
+      renderPracticeItems();
+      updateSectionScore();
+    };
+  </script>
+</body>
+</html>
