@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch 24: Simple Future Tense — Grade 4 English Grammar | StudyBuddy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-Friendly Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-hand: 'Patrick Hand', cursive;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #fefce8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-hand {
+      font-family: var(--font-hand);
+    }
+
+    /* Smooth Scene & Element Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      70% { transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes rocketMove {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(14px) translateY(-4px); }
+    }
+
+    @keyframes vanDrive {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes mascotTalk {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.45); }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      animation: popIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-slide {
+      opacity: 0;
+      animation: slideUp 0.42s ease-out forwards;
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-rocket {
+      animation: rocketMove 2.6s ease-in-out infinite;
+    }
+
+    .anim-van {
+      animation: vanDrive 3s ease-in-out infinite;
+    }
+
+    .anim-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    .mascot-talking .owl-beak {
+      transform-origin: center;
+      animation: mascotTalk 0.28s infinite;
+    }
+
+    /* Inline Passage Inputs */
+    .story-input {
+      display: inline-block;
+      width: 124px;
+      padding: 2px 8px;
+      margin: 2px 3px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background-color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #1e293b;
+      transition: all 0.2s ease;
+    }
+    .story-input:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .story-input.correct {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+      color: #065f46;
+    }
+    .story-input.wrong {
+      border-color: #f43f5e;
+      background-color: #fff1f2;
+      color: #9f1239;
+    }
+
+    /* Ruled Notebook Paper */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+      background-size: 100% 32px;
+      border-left: 5px solid #e11d48;
+    }
+
+    .notebook-hand-mode {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      line-height: 1.55;
+    }
+
+    .notebook-clean-mode {
+      font-family: var(--font-body);
+    }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .highlight-sky {
+      background: linear-gradient(120deg, #bae6fd 0%, #bae6fd 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Print Styles for Topper's Notebook */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      #tab-notebook {
+        display: flex !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .notebook-paper {
+        background-image: none !important;
+        box-shadow: none !important;
+        border-left: 3px solid #e11d48 !important;
+        padding: 10px 14px !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="mainCard" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-indigo-200 overflow-hidden flex flex-col">
+
+    <!-- ==================== HEADER & 3-TAB NAVIGATION ==================== -->
+    <header class="no-print bg-gradient-to-r from-indigo-700 via-sky-600 to-indigo-600 text-white px-4 py-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Back to Hub Link -->
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-display font-bold transition shrink-0">
+            ← Back to Hub
+          </a>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-extrabold text-amber-300">
+              Grade 4 English Grammar • C.P. Goenka International School
+            </p>
+            <h1 class="text-base sm:text-2xl font-bold tracking-wide leading-tight">
+              Ch 24: Simple Future Tense
+            </h1>
+          </div>
+        </div>
+
+        <!-- Live Star Counter (Persisted in localStorage) -->
+        <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">⭐</span>
+            <span id="starCount" class="font-display font-bold text-xl">0</span>
+          </div>
+          <div class="text-xs font-extrabold text-sky-100 leading-tight">
+            <div>Stars Earned</div>
+            <div id="totalSolvedHeader" class="text-amber-200">0 / 38 Solved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2">
+        <button id="nav-video" onclick="switchMainTab('video')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md">
+          🎬 Watch Video Lesson
+        </button>
+        <button id="nav-practice" onclick="switchMainTab('practice')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          ✏️ Practice ALL Exercises (Pages 85–86)
+        </button>
+        <button id="nav-notebook" onclick="switchMainTab('notebook')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          📓 Topper's Notebook (Print)
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: WATCH VIDEO LESSON (7 ANIMATED SCENES)                       -->
+    <!-- =================================================================== -->
+    <section id="tab-video" class="no-print flex flex-col">
+      <!-- Progress Bar & Scene Dots -->
+      <div class="bg-indigo-50/90 px-4 py-3 border-b border-indigo-100">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-extrabold text-indigo-800 mb-1.5">
+            <span id="sceneProgressLabel">Scene 1 of 7</span>
+            <span id="statusPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 hidden">🔊 Speaking calmly...</span>
+          </div>
+          <div class="w-full h-2 bg-indigo-200/70 rounded-full overflow-hidden mb-2.5">
+            <div id="videoProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-500 rounded-full transition-all duration-500" style="width: 14%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1" id="sceneDotsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Animated Stage -->
+      <div class="relative bg-gradient-to-b from-sky-50/50 via-white to-amber-50/40 min-h-[450px] flex flex-col justify-between p-4 sm:p-6">
+        <div id="sceneStage" class="flex-1 flex flex-col items-center justify-center w-full"></div>
+
+        <!-- Professor Hoot Mascot + Teacher Speech Bubble -->
+        <div class="mt-4 pt-3 border-t border-indigo-100 flex items-end gap-3 sm:gap-4">
+          <div id="mascotWrapper" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 anim-float">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md" aria-label="Professor Hoot Mascot">
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#4F46E5"/>
+              <ellipse cx="50" cy="66" rx="22" ry="23" fill="#E0E7FF"/>
+              <polygon points="22,30 30,14 40,26" fill="#3730A3"/>
+              <polygon points="78,30 70,14 60,26" fill="#3730A3"/>
+              <circle cx="37" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="63" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="38" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="62" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="40" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="64" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="37" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="63" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="49" y1="44" x2="51" y2="44" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon class="owl-beak" points="45,52 55,52 50,61" fill="#F59E0B"/>
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B"/>
+              <line x1="70" y1="22" x2="76" y2="34" stroke="#FACC15" stroke-width="2.5"/>
+              <circle cx="76" cy="35" r="3" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div class="flex-1 bg-white border-2 border-indigo-200 rounded-2xl rounded-bl-sm p-3.5 sm:p-4 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-500 mb-1">
+              Professor Hoot (Read Along):
+            </p>
+            <p id="narrationText" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls Bar -->
+      <footer class="bg-slate-900 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" onclick="prevScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            ← <span class="hidden sm:inline">Prev</span>
+          </button>
+          <button id="btnPlayPause" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-500 hover:to-indigo-600 text-white font-display font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-2">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="btnNext" onclick="nextScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            <span class="hidden sm:inline">Next</span> →
+          </button>
+          <button onclick="replayScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm" title="Replay Scene">
+            ↺
+          </button>
+        </div>
+
+        <!-- Speed Selector + Voice Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700 text-xs font-bold">
+            <button id="spd-065" onclick="setSpeechSpeed(0.65)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.65x Slow</button>
+            <button id="spd-078" onclick="setSpeechSpeed(0.78)" class="px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white">0.78x Kid</button>
+            <button id="spd-095" onclick="setSpeechSpeed(0.95)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.95x Normal</button>
+          </div>
+          <button id="btnVoice" onclick="toggleVoice()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">Voice ON</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PRACTICE ALL EXERCISES (100% OF PAGES 85–86)                 -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="no-print hidden flex-col p-4 sm:p-6 bg-slate-50/70 min-h-[520px]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800">
+            ✏️ Practice ALL Exercises (Pages 85–86)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Every single question from Exercise A, Exercise B (tap to underline!), Exercise C, and the Soldier's Day Activity Corner!
+          </p>
+        </div>
+        <div class="bg-emerald-100 border-2 border-emerald-300 text-emerald-800 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          Section Progress: <span id="sectionScoreText">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Exercise Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-5" id="practiceSubTabs"></div>
+
+      <!-- Active Exercise Container -->
+      <div id="practiceContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TOPPER'S NOTEBOOK (PRINT VIEW)                               -->
+    <!-- =================================================================== -->
+    <section id="tab-notebook" class="hidden flex-col p-4 sm:p-6 bg-amber-50/30">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800">
+            📓 Topper's Notebook — Ch 24: Simple Future Tense
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Neat ruled revision sheet with the Golden Formula, Tricky Verbs, Time Clues, Exam Traps &amp; 3-Tense Table.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnFontToggle" onclick="toggleNotebookFont()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-display font-bold text-xs sm:text-sm transition">
+            ✍️ Font: Handwriting
+          </button>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow-md active:scale-95 transition flex items-center gap-2">
+            🖨️ Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Ruled Notebook Paper -->
+      <div id="notebookSheet" class="notebook-paper notebook-hand-mode rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-800">
+        <div class="border-b-2 border-indigo-200 pb-3 flex flex-wrap justify-between items-end gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-500 font-sans">Grade 4 English Grammar • C.P. Goenka International School • Pages 85–86</p>
+            <h3 class="text-2xl sm:text-3xl font-bold text-indigo-900">Chapter 24: Simple Future Tense</h3>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full border border-amber-300 font-sans">
+            Topper's Revision Sheet
+          </span>
+        </div>
+
+        <!-- 1. Golden Formula & Sticky-Note Memory Trick -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+            <h4 class="font-display font-bold text-base text-emerald-800 mb-1.5">⭐ Golden Formula (Exact Textbook Rule)</h4>
+            <p class="font-semibold">
+              The simple future tense is formed by adding <span class="highlight-yellow">will</span> before the verb: <strong>will + base form of the verb</strong>.
+            </p>
+            <p class="text-sm font-bold text-emerald-900 mt-2">• I <strong>will finish</strong> my art project later today.</p>
+            <p class="text-sm font-bold text-emerald-900">• The sun <strong>will rise</strong> at 6:30 am.</p>
+          </div>
+
+          <div class="bg-yellow-100 border-2 border-yellow-300 rounded-2xl p-4 shadow-sm">
+            <h4 class="font-display font-bold text-base text-amber-900 mb-1.5">📌 Sticky-Note Memory Trick</h4>
+            <p class="font-bold text-amber-950">
+              "<strong>WILL</strong> is the Super-Friendly Helper — it works with <strong>EVERYONE</strong> (I, You, He, She, It, We, They) and keeps the verb <strong>PURE</strong> (base form)!"
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Tricky Verb Spotlight & Future Time-Clue Words -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans">
+          <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+            <h4 class="font-display font-bold text-base text-indigo-800 mb-1.5">🔎 Tricky Verb Spotlight</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm font-bold text-slate-700">
+              <li><strong>will be:</strong> Next week my son <u>will be</u> six years old.</li>
+              <li><strong>will have:</strong> We hope they <u>will have</u> a happy holiday.</li>
+              <li><strong>Question Form:</strong> <u>Will</u> you <u>go</u> out with her? (<em>Will</em> jumps to the front; base verb <em>go</em> stays after <em>you</em>!)</li>
+            </ul>
+          </div>
+
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+            <h4 class="font-display font-bold text-base text-sky-800 mb-1.5">⏰ Future Time-Clue Words</h4>
+            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+              <span class="bg-white border border-sky-300 text-sky-800 px-2.5 py-1 rounded-lg">tomorrow</span>
+              <span class="bg-white border border-sky-300 text-sky-800 px-2.5 py-1 rounded-lg">next week</span>
+              <span class="bg-white border border-sky-300 text-sky-800 px-2.5 py-1 rounded-lg">next year</span>
+              <span class="bg-white border border-sky-300 text-sky-800 px-2.5 py-1 rounded-lg">soon</span>
+              <span class="bg-white border border-sky-300 text-sky-800 px-2.5 py-1 rounded-lg">later</span>
+              <span class="bg-white border border-sky-300 text-sky-800 px-2.5 py-1 rounded-lg">in the evening</span>
+              <span class="bg-white border border-sky-300 text-sky-800 px-2.5 py-1 rounded-lg">at 1 pm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 3 Exam Traps -->
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-rose-700 mb-1.5">🚨 Don't Lose Marks Here! (3 Biggest Exam Traps)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-sm font-bold text-rose-900">
+            <li><strong>Trap 1:</strong> NEVER add <em>-s</em> after <em>will</em>! Write <strong>She will win</strong> (NOT <em>will wins</em> ❌).</li>
+            <li><strong>Trap 2:</strong> NEVER use past tense after <em>will</em>! Write <strong>They will go</strong> (NOT <em>will went</em> ❌).</li>
+            <li><strong>Trap 3:</strong> NEVER forget <em>will</em>! Write <strong>He will clean later</strong> (NOT <em>He clean later</em> ❌).</li>
+          </ul>
+        </div>
+
+        <!-- 4. Complete Reference Table: Indian Army Soldier's Day -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-800 mb-2">🪖 Complete 3-Tense Reference Table (Indian Army Soldier's Day — Page 86)</h4>
+          <div class="overflow-x-auto font-sans">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-indigo-700 text-white font-display">
+                  <th class="p-2 border border-indigo-600">Simple Present Tense</th>
+                  <th class="p-2 border border-indigo-600">Simple Past Tense</th>
+                  <th class="p-2 border border-indigo-600">Simple Future Tense</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b"><td class="p-2">A soldier usually wakes up before sunrise.</td><td class="p-2">A soldier woke up before sunrise.</td><td class="p-2">A soldier will wake up before sunrise.</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2">He dresses smartly and neatly in a uniform after a bath.</td><td class="p-2">He dressed smartly and neatly in a uniform after a bath.</td><td class="p-2">He will dress smartly and neatly in a uniform after a bath.</td></tr>
+                <tr class="border-b"><td class="p-2">All the soldiers assemble according to rank.</td><td class="p-2">All the soldiers assembled according to rank.</td><td class="p-2">All the soldiers will assemble according to rank.</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2">The soldiers are inspected by their officers.</td><td class="p-2">The soldiers were inspected by their officers.</td><td class="p-2">The soldiers will be inspected by their officers.</td></tr>
+                <tr class="border-b"><td class="p-2">After breakfast, they attend a training class.</td><td class="p-2">After breakfast, they attended a training class.</td><td class="p-2">After breakfast, they will attend a training class.</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2">The soldiers play hockey, football and basketball.</td><td class="p-2">The soldiers played hockey, football and basketball.</td><td class="p-2">The soldiers will play hockey, football and basketball.</td></tr>
+                <tr><td class="p-2">The Retreat bugle is sounded before sunset.</td><td class="p-2">The Retreat bugle was sounded before sunset.</td><td class="p-2">The Retreat bugle will be sounded before sunset.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Quick 1-Mark Revision Summary -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 font-sans text-xs sm:text-sm font-bold text-slate-700">
+          <p class="font-display text-indigo-800 text-base mb-1">⚡ Quick 1-Mark Revision Summary</p>
+          <p>• Simple Future = <strong>will + base verb</strong>. &nbsp;|&nbsp; • Bhatia Passage: <strong>will leave, will go, will join, will study, will make, will live</strong>. &nbsp;|&nbsp; • Passive Future: <strong>will be + past participle</strong> (<em>will be inspected, will be sounded</em>).</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE & SAFE LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'studybuddy_eng_ch24_v1';
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let speechRate = 0.78;
+    let autoAdvanceTimer = null;
+    let isHandwritingFont = true;
+    const earnedStars = new Set();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) arr.forEach(k => earnedStars.add(k));
+        }
+      } catch (e) {}
+      updateStarUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(earnedStars)));
+      } catch (e) {}
+    }
+
+    function awardStar(key, points = 1) {
+      if (!earnedStars.has(key)) {
+        earnedStars.add(key);
+        saveProgress();
+        updateStarUI();
+        launchConfetti();
+      }
+    }
+
+    function updateStarUI() {
+      // Scene checkpoints give 10 stars, each exercise item gives 1 star
+      let totalStars = 0;
+      earnedStars.forEach(k => { totalStars += k.startsWith('scene-') ? 10 : 1; });
+      document.getElementById('starCount').textContent = totalStars;
+      const exSolved = Array.from(earnedStars).filter(k => k.startsWith('ex-')).length;
+      document.getElementById('totalSolvedHeader').textContent = `${exSolved} / 38 Solved`;
+      updateSectionScore();
+    }
+
+    function switchMainTab(tab) {
+      stopSpeech();
+      setPlayingState(false);
+      ['video', 'practice', 'notebook'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          sec.classList.add('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: 7 ANIMATED VIDEO SCENES
+    // =========================================================================
+    const scenes = [
+      // SCENE 1
+      {
+        short: "Time Machine",
+        hasCheckpoint: false,
+        narration: "Welcome to Chapter 24: Simple Future Tense! Hop aboard our Future Time Machine! Simple Future Tense talks about actions that have NOT happened yet—things that will happen tomorrow, next week, or next year. Past is behind us, Present is right now, and Future is straight ahead!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              🚀 Scene 1: Meet the Future Time Machine!
+            </h2>
+            <div class="bg-white border-2 border-sky-200 rounded-2xl p-4 max-w-2xl mx-auto mb-3 anim-pop delay-1">
+              <svg viewBox="0 0 460 120" class="w-full h-auto">
+                <!-- Timeline Arrow -->
+                <line x1="30" y1="75" x2="420" y2="75" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="428,75 412,66 412,84" fill="#4F46E5"/>
+                <!-- Past -->
+                <circle cx="70" cy="75" r="14" fill="#CBD5E1"/>
+                <text x="70" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748B">PAST</text>
+                <!-- Present -->
+                <circle cx="210" cy="75" r="14" fill="#38BDF8"/>
+                <text x="210" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#0284C7">PRESENT</text>
+                <!-- Future -->
+                <circle cx="365" cy="75" r="18" fill="#4F46E5"/>
+                <text x="365" y="108" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338CA">FUTURE!</text>
+                <!-- Animated Rocket -->
+                <g class="anim-rocket">
+                  <path d="M290,34 L335,34 L350,44 L335,54 L290,54 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+                  <polygon points="290,34 276,24 282,44 276,64 290,54" fill="#EF4444"/>
+                  <circle cx="318" cy="44" r="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                </g>
+              </svg>
+            </div>
+            <p class="text-sm font-bold text-slate-600 anim-slide delay-2">
+              Tomorrow • Next Week • Next Year → Actions that have <strong>NOT happened yet</strong>!
+            </p>
+          </div>
+        `
+      },
+
+      // SCENE 2
+      {
+        short: "Formula",
+        hasCheckpoint: true,
+        narration: "Here is the Golden Formula: The simple future tense is formed by adding WILL before the base form of the verb! For example: 'I will finish my art project later today' and 'The sun will rise at 6:30 am.' Best of all, WILL works with ALL subjects—I, You, He, She, It, We, and They—without ever changing! Now try the checkpoint below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              ✨ Scene 2: The Golden Formula (will + Base Verb)
+            </h2>
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-3 anim-pop delay-1">
+              <div class="bg-indigo-600 text-white px-5 py-2.5 rounded-2xl font-display font-bold text-xl shadow">will</div>
+              <span class="text-2xl font-extrabold text-slate-400">+</span>
+              <div class="bg-emerald-100 border-2 border-emerald-400 text-emerald-800 px-5 py-2.5 rounded-2xl font-display font-bold text-lg">Base Verb</div>
+            </div>
+            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3 mb-3 text-xs sm:text-sm font-bold text-slate-700 max-w-xl mx-auto anim-slide delay-2">
+              • I <span class="text-indigo-700">will finish</span> my art project later today.<br/>
+              • The sun <span class="text-indigo-700">will rise</span> at 6:30 am.
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): She _________ <em>(win)</em> this game.</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(1, true, this, 'Spot on! will + base verb → She will win this game! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">will win</button>
+                <button onclick="checkScene(1, false, this, 'Never add -s after will! Keep the verb pure: win.')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">will wins</button>
+                <button onclick="checkScene(1, false, this, 'Never use past tense (won) after will!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">will won</button>
+              </div>
+              <p id="scene-fb-1" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 3
+      {
+        short: "Bhatia Story",
+        hasCheckpoint: true,
+        narration: "Story Time! Next year, the Bhatia family is moving from Mumbai to Delhi! Watch how every verb gets WILL in front: leave becomes will leave, go becomes will go, join becomes will join, study becomes will study, make becomes will make, and live becomes will live. Now try the quick checkpoint for Chetan!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              🚚 Scene 3: The Bhatia Family Moves to Delhi!
+            </h2>
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 mb-3 max-w-xl mx-auto anim-pop delay-1">
+              <svg viewBox="0 0 420 82" class="w-full h-auto">
+                <text x="40" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369A1">Mumbai</text>
+                <text x="380" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">Delhi</text>
+                <line x1="20" y1="68" x2="400" y2="68" stroke="#64748B" stroke-width="4" stroke-dasharray="10,6"/>
+                <g class="anim-van">
+                  <rect x="135" y="22" width="82" height="36" rx="6" fill="#4F46E5"/>
+                  <path d="M217,32 L242,32 L252,44 L252,58 L217,58 Z" fill="#F59E0B"/>
+                  <rect x="223" y="36" width="18" height="10" rx="2" fill="#E0F2FE"/>
+                  <text x="176" y="45" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">BHATIAS</text>
+                  <circle cx="158" cy="60" r="8" fill="#1E293B"/>
+                  <circle cx="232" cy="60" r="8" fill="#1E293B"/>
+                </g>
+              </svg>
+              <p class="text-xs font-bold text-slate-700 mt-1">will leave • will go • will join • will study • will make • will live</p>
+            </div>
+            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): Chetan _________ <em>(join)</em> a new school.</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(2, false, this, 'Remember: Simple Future needs WILL + base verb!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">joined</button>
+                <button onclick="checkScene(2, true, this, 'Awesome! Chetan will join a new school! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">will join</button>
+                <button onclick="checkScene(2, false, this, 'Keep the verb pure — no -s after will!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">will joins</button>
+              </div>
+              <p id="scene-fb-2" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 4
+      {
+        short: "Tricky Verbs",
+        hasCheckpoint: true,
+        narration: "Watch out for 3 special patterns! First, 'will be': Next week my son will be six years old. Second, 'will have': We hope they will have a happy holiday. Third, Question Form: 'Will you go out with her?' Notice how WILL jumps to the front, while the base verb GO stays after YOU! Test yourself below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              🧩 Scene 4: Tricky Future Verbs (will be, will have, Questions!)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 text-xs font-bold anim-pop delay-1">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-2.5"><strong class="text-sky-800 font-display text-sm">1. will be</strong><br/>Next week my son <u>will be</u> six years old.</div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-2.5"><strong class="text-emerald-800 font-display text-sm">2. will have</strong><br/>We hope they <u>will have</u> a happy holiday.</div>
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-2.5"><strong class="text-amber-800 font-display text-sm">3. Question Form</strong><br/><u>Will</u> you <u>go</u> out with her?</div>
+            </div>
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): Spot the Simple Future verb in: <strong>"Will you go out with her?"</strong></p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(3, false, this, 'Don\'t forget the main verb GO!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-sky-300 font-bold">Will you</button>
+                <button onclick="checkScene(3, true, this, 'Brilliant! In questions, WILL and GO are separated by YOU! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-sky-300 font-bold">Will ... go</button>
+                <button onclick="checkScene(3, false, this, 'Out is not the verb — look for Will + go!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-sky-300 font-bold">go out</button>
+              </div>
+              <p id="scene-fb-3" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 5
+      {
+        short: "Time Clues",
+        hasCheckpoint: false,
+        narration: "Be a grammar detective! Whenever you spot Future Time-Clue words like tomorrow, next week, next year, soon, later, in the evening, or at 1 pm, they are giant clues pointing straight to the Simple Future Tense!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              🔍 Scene 5: Future Time-Clue Words
+            </h2>
+            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-5 max-w-2xl mx-auto anim-pop delay-1">
+              <div class="text-4xl mb-3 anim-float">🔍</div>
+              <div class="flex flex-wrap justify-center gap-2.5 text-sm sm:text-base font-display font-bold">
+                <span class="bg-indigo-100 text-indigo-800 px-3.5 py-1.5 rounded-full">tomorrow</span>
+                <span class="bg-sky-100 text-sky-800 px-3.5 py-1.5 rounded-full">next week</span>
+                <span class="bg-emerald-100 text-emerald-800 px-3.5 py-1.5 rounded-full">next year</span>
+                <span class="bg-amber-100 text-amber-800 px-3.5 py-1.5 rounded-full">soon</span>
+                <span class="bg-rose-100 text-rose-800 px-3.5 py-1.5 rounded-full">later</span>
+                <span class="bg-purple-100 text-purple-800 px-3.5 py-1.5 rounded-full">in the evening</span>
+                <span class="bg-teal-100 text-teal-800 px-3.5 py-1.5 rounded-full">at 1 pm</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 6
+      {
+        short: "3-Tense",
+        hasCheckpoint: true,
+        narration: "Now let's test our 3-Tense Time Machine on an Indian Army Soldier's Day! Simple Present: A soldier wakes up. Simple Past: A soldier woke up. Simple Future: A soldier will wake up! Watch passive helpers too: 'are inspected' becomes 'were inspected' in Past and 'will be inspected' in Future! Now convert 'The soldiers played hockey' to Simple Future!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              🪖 Scene 6: The 3-Tense Time Machine (Soldier's Day)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 text-xs font-bold anim-pop delay-1">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-2.5"><strong class="text-sky-800">Simple Present</strong><br/>wakes up<br/>are inspected<br/>is sounded</div>
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-2.5"><strong class="text-amber-800">Simple Past</strong><br/>woke up<br/>were inspected<br/>was sounded</div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-2.5"><strong class="text-emerald-800">Simple Future</strong><br/>will wake up<br/>will be inspected<br/>will be sounded</div>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): Convert <strong>"The soldiers played hockey"</strong> to Simple Future:</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(5, false, this, 'Reset played to base verb play after will!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-bold">The soldiers will played hockey.</button>
+                <button onclick="checkScene(5, true, this, 'Salute! The soldiers will play hockey! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-emerald-300 font-bold">The soldiers will play hockey.</button>
+              </div>
+              <p id="scene-fb-5" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 7
+      {
+        short: "Traps!",
+        hasCheckpoint: false,
+        narration: "Congratulations! Before you start practicing, remember the 3 biggest Grade 4 exam traps: Never add -s like 'will goes', never use past tense like 'will went', and never forget the word 'will'! You are ready to crush every exercise on pages 85 and 86!",
+        render: () => `
+          <div class="w-full max-w-2xl text-center py-2 anim-pop">
+            <div class="text-5xl mb-2">🏆🚀⭐</div>
+            <h2 class="text-2xl font-display font-bold text-indigo-800 mb-3">
+              Topper's Exam Traps &amp; Celebration!
+            </h2>
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 text-left text-xs sm:text-sm font-bold text-rose-900 mb-4 space-y-1">
+              <p>❌ NEVER add -s: <s>will goes</s> → ✅ <strong>will go</strong></p>
+              <p>❌ NEVER use past tense: <s>will went</s> → ✅ <strong>will go</strong></p>
+              <p>❌ NEVER forget will: <s>He clean later</s> → ✅ <strong>He will clean later</strong></p>
+            </div>
+            <button onclick="switchMainTab('practice')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-lg transition">
+              ✏️ Start Practicing ALL Exercises →
+            </button>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIDEO PLAYER ENGINE
+    // =========================================================================
+    function renderSceneDots() {
+      const container = document.getElementById('sceneDotsContainer');
+      container.innerHTML = scenes.map((s, idx) => {
+        const active = idx === currentSceneIndex;
+        const done = idx < currentSceneIndex;
+        return `
+          <button onclick="loadScene(${idx}, isPlaying)" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-display font-bold text-xs transition-all
+              ${active ? 'bg-indigo-600 text-white scale-110 ring-4 ring-indigo-200' :
+                done ? 'bg-emerald-500 text-white' : 'bg-white text-slate-500 border-2 border-slate-200'}">
+              ${done ? '✓' : idx + 1}
+            </div>
+            <span class="hidden sm:block text-[10px] font-extrabold mt-0.5 ${active ? 'text-indigo-800' : 'text-slate-500'}">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadScene(idx, autoSpeak = false) {
+      clearTimeout(autoAdvanceTimer);
+      stopSpeech();
+      currentSceneIndex = idx;
+      const scene = scenes[idx];
+
+      document.getElementById('sceneProgressLabel').textContent = `Scene ${idx + 1} of ${scenes.length}`;
+      document.getElementById('videoProgressBar').style.width = `${Math.round(((idx + 1) / scenes.length) * 100)}%`;
+      document.getElementById('sceneStage').innerHTML = scene.render();
+      document.getElementById('narrationText').textContent = scene.narration;
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === scenes.length - 1;
+      renderSceneDots();
+
+      if (idx === scenes.length - 1) launchConfetti();
+      if (autoSpeak || isPlaying) narrateScene();
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('mascotWrapper').classList.remove('mascot-talking');
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      ['065', '078', '095'].forEach(k => {
+        document.getElementById(`spd-${k}`).className = 'px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white';
+      });
+      const key = rate === 0.65 ? '065' : rate === 0.78 ? '078' : '095';
+      document.getElementById(`spd-${key}`).className = 'px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white';
+      if (isPlaying) narrateScene();
+    }
+
+    function narrateScene() {
+      const scene = scenes[currentSceneIndex];
+      const mascot = document.getElementById('mascotWrapper');
+      const pill = document.getElementById('statusPill');
+
+      if (isPlaying) {
+        pill.classList.remove('hidden');
+        pill.textContent = scene.hasCheckpoint ? '⏸ Pauses for Checkpoint' : `🔊 Speaking (${speechRate}x)...`;
+      }
+
+      const onDone = () => {
+        mascot.classList.remove('mascot-talking');
+        if (!isPlaying) return;
+        if (scene.hasCheckpoint && !earnedStars.has(`scene-${currentSceneIndex}`)) {
+          pill.textContent = '👇 Tap your answer!';
+          return;
+        }
+        if (currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1300);
+        } else {
+          setPlayingState(false);
+        }
+      };
+
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(scene.narration);
+          u.rate = speechRate;
+          u.pitch = 1.03;
+          u.onstart = () => mascot.classList.add('mascot-talking');
+          u.onend = onDone;
+          u.onerror = onDone;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          autoAdvanceTimer = setTimeout(onDone, 6500);
+        }
+      } else {
+        autoAdvanceTimer = setTimeout(onDone, 6500);
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      document.getElementById('playIcon').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play';
+      const pill = document.getElementById('statusPill');
+      if (isPlaying) pill.classList.remove('hidden');
+      else { pill.classList.add('hidden'); clearTimeout(autoAdvanceTimer); stopSpeech(); }
+    }
+
+    function togglePlay() { if (isPlaying) setPlayingState(false); else { setPlayingState(true); narrateScene(); } }
+    function prevScene() { if (currentSceneIndex > 0) loadScene(currentSceneIndex - 1, isPlaying); }
+    function nextScene() { if (currentSceneIndex < scenes.length - 1) loadScene(currentSceneIndex + 1, isPlaying); }
+    function replayScene() { loadScene(currentSceneIndex, true); }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
+      if (!voiceEnabled) stopSpeech();
+    }
+
+    function checkScene(sceneIdx, ok, btn, msg) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (ok) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-emerald-700';
+        fb.textContent = msg;
+        awardStar(`scene-${sceneIdx}`);
+        if (isPlaying && currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1700);
+        }
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = msg;
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: PRACTICE ALL EXERCISES (100% OF PAGES 85–86)
+    // =========================================================================
+    const exABlanks = [
+      { id: 'ex-a1', ans: 'will leave' },
+      { id: 'ex-a2', ans: 'will go' },
+      { id: 'ex-a3', ans: 'will join' },
+      { id: 'ex-a4', ans: 'will study' },
+      { id: 'ex-a5', ans: 'will make' },
+      { id: 'ex-a6', ans: 'will live' }
+    ];
+
+    const exBItems = [
+      { id: 'ex-b1', words: ['Next', 'week', 'my', 'son', 'will', 'be', 'six', 'years', 'old.'], targets: [4, 5], display: 'will be', hint: 'Look for will + the base verb "be".' },
+      { id: 'ex-b2', words: ['The', 'drink', 'will', 'chill', 'soon.'], targets: [2, 3], display: 'will chill', hint: 'Tap "will" and "chill".' },
+      { id: 'ex-b3', words: ['We', 'hope', 'they', 'will', 'have', 'a', 'happy', 'holiday.'], targets: [3, 4], display: 'will have', hint: 'Tap "will" and "have".' },
+      { id: 'ex-b4', words: ['She', 'will', 'hit', 'that', 'ball.'], targets: [1, 2], display: 'will hit', hint: 'Tap "will" and "hit".' },
+      { id: 'ex-b5', words: ['These', 'plants', 'will', 'survive', 'in', 'the', 'shade.'], targets: [2, 3], display: 'will survive', hint: 'Tap "will" and "survive".' },
+      { id: 'ex-b6', words: ['They', 'will', 'finish', 'soon.'], targets: [1, 2], display: 'will finish', hint: 'Tap "will" and "finish".' },
+      { id: 'ex-b7', words: ['He', 'will', 'clean', 'his', 'room', 'later.'], targets: [1, 2], display: 'will clean', hint: 'Tap "will" and "clean".' },
+      { id: 'ex-b8', words: ['She', 'will', 'win', 'this', 'game.'], targets: [1, 2], display: 'will win', hint: 'Tap "will" and "win".' },
+      { id: 'ex-b9', words: ['Will', 'you', 'go', 'out', 'with', 'her?'], targets: [0, 2], display: 'Will ... go', hint: 'In questions, "Will" and the verb "go" are separated by "you"!' },
+      { id: 'ex-b10', words: ['They', 'will', 'meet', 'grandma', 'tomorrow', 'morning.'], targets: [1, 2], display: 'will meet', hint: 'Tap "will" and "meet".' }
+    ];
+
+    const exCItems = [
+      { id: 'ex-c1', prompt: '1. My brother __________ a cake for my mum on her birthday. (bake)', ans: 'will bake', hint: 'will + bake' },
+      { id: 'ex-c2', prompt: '2. She __________ the grass tomorrow. (mow)', ans: 'will mow', hint: 'will + mow' },
+      { id: 'ex-c3', prompt: '3. They __________ the lunch at 1 pm. (serve)', ans: 'will serve', hint: 'will + serve' },
+      { id: 'ex-c4', prompt: '4. Rashi __________ up his folder from me today. (pick)', ans: 'will pick', hint: 'will + pick' },
+      { id: 'ex-c5', prompt: '5. We __________ the movie in the evening. (watch)', ans: 'will watch', hint: 'will + watch' },
+      { id: 'ex-c6', prompt: '6. The train __________ in Hisar for an hour. (stop)', ans: 'will stop', hint: 'will + stop' },
+      { id: 'ex-c7', prompt: '7. Sheema __________ the flute at the concert. (play)', ans: 'will play', hint: 'will + play' },
+      { id: 'ex-c8', prompt: '8. Malashri __________ the book every morning. (read)', ans: 'will read', hint: 'will + read' },
+      { id: 'ex-c9', prompt: '9. The team __________ in the concert. (participate)', ans: 'will participate', hint: 'will + participate' },
+      { id: 'ex-c10', prompt: '10. I __________ you the parcel when I get free. (send)', ans: 'will send', hint: 'will + send' }
+    ];
+
+    const actRows = [
+      {
+        rowNum: 2,
+        present: { given: true, text: 'He dresses smartly and neatly in a uniform after a bath.' },
+        past: { id: 'ex-act-2p', ans: 'He dressed smartly and neatly in a uniform after a bath.', hint: 'Change "dresses" to past tense "dressed".' },
+        future: { id: 'ex-act-2f', ans: 'He will dress smartly and neatly in a uniform after a bath.', hint: 'Use "will dress".' }
+      },
+      {
+        rowNum: 3,
+        present: { id: 'ex-act-3pr', ans: 'All the soldiers assemble according to rank.', hint: 'Remove "will" → "assemble".' },
+        past: { id: 'ex-act-3p', ans: 'All the soldiers assembled according to rank.', hint: 'Past tense of assemble → "assembled".' },
+        future: { given: true, text: 'All the soldiers will assemble according to rank.' }
+      },
+      {
+        rowNum: 4,
+        present: { id: 'ex-act-4pr', ans: 'The soldiers are inspected by their officers.', hint: 'Change "were" to present "are".' },
+        past: { given: true, text: 'The soldiers were inspected by their officers.' },
+        future: { id: 'ex-act-4f', ans: 'The soldiers will be inspected by their officers.', hint: 'Change "were" to future "will be".' }
+      },
+      {
+        rowNum: 5,
+        present: { id: 'ex-act-5pr', ans: 'After breakfast, they attend a training class.', hint: 'Remove "will" → "attend".' },
+        past: { id: 'ex-act-5p', ans: 'After breakfast, they attended a training class.', hint: 'Past tense of attend → "attended".' },
+        future: { given: true, text: 'After breakfast, they will attend a training class.' }
+      },
+      {
+        rowNum: 6,
+        present: { id: 'ex-act-6pr', ans: 'The soldiers play hockey, football and basketball.', hint: 'Present tense of played → "play".' },
+        past: { given: true, text: 'The soldiers played hockey, football and basketball.' },
+        future: { id: 'ex-act-6f', ans: 'The soldiers will play hockey, football and basketball.', hint: 'Future → "will play".' }
+      },
+      {
+        rowNum: 7,
+        present: { id: 'ex-act-7pr', ans: 'The Retreat bugle is sounded before sunset.', hint: 'Change "will be" to present "is".' },
+        past: { id: 'ex-act-7p', ans: 'The Retreat bugle was sounded before sunset.', hint: 'Change "will be" to past "was".' },
+        future: { given: true, text: 'The Retreat bugle will be sounded before sunset.' }
+      }
+    ];
+
+    const practiceTabs = [
+      { id: 'A', label: 'Ex A: Bhatia Passage (6)' },
+      { id: 'B', label: 'Ex B: Underline Verbs (10)' },
+      { id: 'C', label: 'Ex C: Fill Blanks (10)' },
+      { id: 'Act', label: 'Activity: Soldier\'s Day (12)' }
+    ];
+
+    let activePracticeTab = 'A';
+    const wordSelections = {};
+
+    function normSentence(str) {
+      return str.trim().toLowerCase().replace(/\.+$/, '').replace(/\s+/g, ' ');
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practiceSubTabs').innerHTML = practiceTabs.map(t => `
+        <button onclick="selectPracticeTab('${t.id}')" class="px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition border-2
+          ${t.id === activePracticeTab ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">
+          ${t.label}
+        </button>
+      `).join('');
+    }
+
+    function selectPracticeTab(id) {
+      activePracticeTab = id;
+      renderPracticeTabs();
+      renderPracticeContent();
+      updateSectionScore();
+    }
+
+    function updateSectionScore() {
+      let ids = [];
+      if (activePracticeTab === 'A') ids = exABlanks.map(b => b.id);
+      else if (activePracticeTab === 'B') ids = exBItems.map(b => b.id);
+      else if (activePracticeTab === 'C') ids = exCItems.map(b => b.id);
+      else {
+        actRows.forEach(r => {
+          ['present', 'past', 'future'].forEach(k => { if (!r[k].given) ids.push(r[k].id); });
+        });
+      }
+      const solved = ids.filter(id => earnedStars.has(id)).length;
+      document.getElementById('sectionScoreText').textContent = `${solved} / ${ids.length}`;
+    }
+
+    function renderPracticeContent() {
+      const container = document.getElementById('practiceContainer');
+
+      if (activePracticeTab === 'A') {
+        container.innerHTML = `
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-2.5 font-display font-bold text-indigo-900">
+            Exercise A (Page 85) — Fill in the blanks in the Bhatia Family passage with Simple Future Tense:
+          </div>
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 shadow-sm leading-loose text-sm sm:text-base font-semibold text-slate-800">
+            <p>
+              Next year, the Bhatia family
+              <input id="in-ex-a1" class="story-input" placeholder="(leave)" /> (leave) Mumbai. They
+              <input id="in-ex-a2" class="story-input" placeholder="(go)" /> (go) to Delhi. Chetan
+              <input id="in-ex-a3" class="story-input" placeholder="(join)" /> (join) a new school, while Chitra
+              <input id="in-ex-a4" class="story-input" placeholder="(study)" /> (study) in a college. Mrs Bhatia
+              <input id="in-ex-a5" class="story-input" placeholder="(make)" /> (make) new friends at the colony where they
+              <input id="in-ex-a6" class="story-input" placeholder="(live)" /> (live).
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+              <button onclick="checkExA()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow">Check All 6 Blanks</button>
+              <button onclick="toggleEl('hint-exA')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">💡 Hint</button>
+              <button onclick="toggleEl('ans-exA')" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs">👁 Show Answers</button>
+            </div>
+            <p id="fb-exA" class="mt-2.5 text-sm font-extrabold min-h-[20px]"></p>
+            <div id="hint-exA" class="hidden mt-2 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              💡 Simply put <strong>will</strong> before each base verb in brackets! (e.g., <em>leave → will leave</em>).
+            </div>
+            <div id="ans-exA" class="hidden mt-2 text-xs font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-xl p-3">
+              ✅ 1. will leave | 2. will go | 3. will join | 4. will study | 5. will make | 6. will live
+            </div>
+          </div>
+        `;
+      } else if (activePracticeTab === 'B') {
+        container.innerHTML = `
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-2.5 font-display font-bold text-indigo-900">
+            Exercise B (Page 85) — Tap the words that form the Simple Future verb to underline them!
+          </div>
+          ${exBItems.map((item, idx) => {
+            const solved = earnedStars.has(item.id);
+            if (!wordSelections[item.id]) wordSelections[item.id] = new Set();
+            return `
+              <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-extrabold text-indigo-600 uppercase">Sentence ${idx + 1}</span>
+                  ${solved ? '<span class="text-xs font-extrabold text-emerald-600">⭐ Solved</span>' : ''}
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  ${item.words.map((w, wIdx) => `
+                    <button id="word-${item.id}-${wIdx}" onclick="toggleWord('${item.id}', ${wIdx})"
+                      class="px-3 py-1.5 rounded-xl border-2 font-bold text-sm transition ${wordSelections[item.id].has(wIdx) ? 'bg-indigo-600 text-white border-indigo-600 underline decoration-amber-300 decoration-2' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-indigo-400'}">
+                      ${w}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="checkExB('${item.id}')" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm">Check</button>
+                  <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1.5 rounded-lg">💡 Hint</button>
+                  <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-sky-800 bg-sky-100 hover:bg-sky-200 px-2.5 py-1.5 rounded-lg">👁 Show Answer</button>
+                </div>
+                <p id="fb-${item.id}" class="mt-1.5 text-xs font-extrabold min-h-[16px]"></p>
+                <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-lg p-2">✅ Simple Future Verb: <u>${item.display}</u></p>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else if (activePracticeTab === 'C') {
+        container.innerHTML = `
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-2.5 font-display font-bold text-indigo-900">
+            Exercise C (Pages 85–86) — Fill in the blanks with Simple Future forms of the verbs in brackets:
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${exCItems.map(item => {
+              const solved = earnedStars.has(item.id);
+              return `
+                <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                      <p class="font-bold text-slate-800 text-sm">${item.prompt}</p>
+                      ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐</span>' : ''}
+                    </div>
+                    <div class="flex gap-2 mb-2">
+                      <input id="in-${item.id}" type="text" placeholder="will ..." class="flex-1 px-3 py-1.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+                      <button onclick="checkExC('${item.id}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs">Check</button>
+                    </div>
+                  </div>
+                  <div>
+                    <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1"></p>
+                    <div class="flex gap-2">
+                      <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                      <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-sky-800 bg-sky-100 px-2.5 py-1 rounded-lg">👁 Answer</button>
+                    </div>
+                    <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                    <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-lg p-2">✅ ${item.ans}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 font-display font-bold text-amber-900">
+            🪖 Activity Corner (Page 86) — Indian Army Soldier's Day (3-Tense Table)
+          </div>
+          <!-- Example Row 1 -->
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm font-bold">
+            <span class="bg-emerald-200 text-emerald-900 px-2.5 py-0.5 rounded-full text-[11px] uppercase">Row 1 (Example — Done for You)</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-2">
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-200"><span class="text-[10px] uppercase text-sky-600 block">Simple Present</span>A soldier usually wakes up before sunrise.</div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-200"><span class="text-[10px] uppercase text-amber-600 block">Simple Past</span>A soldier woke up before sunrise.</div>
+              <div class="bg-white rounded-xl p-2.5 border border-emerald-200"><span class="text-[10px] uppercase text-emerald-600 block">Simple Future</span>A soldier will wake up before sunrise.</div>
+            </div>
+          </div>
+          <!-- Rows 2–7 -->
+          ${actRows.map(row => `
+            <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <p class="font-display font-bold text-indigo-800 text-sm">Row ${row.rowNum}</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${['present', 'past', 'future'].map(tense => {
+                  const cell = row[tense];
+                  const label = tense === 'present' ? 'Simple Present' : tense === 'past' ? 'Simple Past' : 'Simple Future';
+                  if (cell.given) {
+                    return `
+                      <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 text-xs sm:text-sm font-bold text-indigo-950">
+                        <span class="text-[10px] uppercase text-indigo-600 block mb-1">${label} (Given)</span>
+                        ${cell.text}
+                      </div>
+                    `;
+                  }
+                  const solved = earnedStars.has(cell.id);
+                  return `
+                    <div class="bg-slate-50 border-2 ${solved ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} rounded-xl p-3 flex flex-col justify-between">
+                      <div>
+                        <div class="flex justify-between items-center mb-1">
+                          <span class="text-[10px] uppercase font-extrabold text-slate-500">${label}</span>
+                          ${solved ? '<span class="text-[11px] font-extrabold text-emerald-600">⭐</span>' : ''}
+                        </div>
+                        <textarea id="in-${cell.id}" rows="2" placeholder="Write ${label}..." class="w-full px-2.5 py-1.5 rounded-lg border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-xs font-bold"></textarea>
+                      </div>
+                      <div class="mt-2">
+                        <div class="flex flex-wrap gap-1.5">
+                          <button onclick="checkActCell('${cell.id}', '${cell.ans.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-[11px]">Check</button>
+                          <button onclick="toggleEl('hint-${cell.id}')" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-[10px]">💡 Hint</button>
+                          <button onclick="toggleEl('ans-${cell.id}')" class="px-2 py-1 rounded-lg bg-sky-100 text-sky-900 font-bold text-[10px]">👁 Answer</button>
+                        </div>
+                        <p id="fb-${cell.id}" class="text-[11px] font-extrabold mt-1 min-h-[14px]"></p>
+                        <p id="hint-${cell.id}" class="hidden mt-1 text-[11px] font-bold text-amber-900 bg-amber-50 p-1.5 rounded">💡 ${cell.hint}</p>
+                        <p id="ans-${cell.id}" class="hidden mt-1 text-[11px] font-bold text-sky-900 bg-sky-50 p-1.5 rounded">✅ ${cell.ans}</p>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+    }
+
+    function toggleEl(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    function checkExA() {
+      let okCount = 0;
+      exABlanks.forEach(b => {
+        const input = document.getElementById(`in-${b.id}`);
+        if (normSentence(input.value) === b.ans) {
+          input.classList.remove('wrong'); input.classList.add('correct');
+          okCount++; awardStar(b.id);
+        } else {
+          input.classList.remove('correct'); input.classList.add('wrong');
+        }
+      });
+      const fb = document.getElementById('fb-exA');
+      if (okCount === exABlanks.length) {
+        fb.className = 'mt-2.5 text-sm font-extrabold text-emerald-600';
+        fb.textContent = '🎉 Fantastic! All 6 Bhatia family blanks are 100% correct! ⭐';
+      } else {
+        fb.className = 'mt-2.5 text-sm font-extrabold text-amber-700';
+        fb.textContent = `You got ${okCount} of 6 right! Fix the red boxes or tap 💡 Hint.`;
+      }
+    }
+
+    function toggleWord(itemId, wIdx) {
+      if (!wordSelections[itemId]) wordSelections[itemId] = new Set();
+      const set = wordSelections[itemId];
+      const btn = document.getElementById(`word-${itemId}-${wIdx}`);
+      if (set.has(wIdx)) {
+        set.delete(wIdx);
+        btn.className = 'px-3 py-1.5 rounded-xl border-2 font-bold text-sm transition bg-slate-50 text-slate-800 border-slate-200 hover:border-indigo-400';
+      } else {
+        set.add(wIdx);
+        btn.className = 'px-3 py-1.5 rounded-xl border-2 font-bold text-sm transition bg-indigo-600 text-white border-indigo-600 underline decoration-amber-300 decoration-2';
+      }
+    }
+
+    function checkExB(itemId) {
+      const item = exBItems.find(x => x.id === itemId);
+      const picked = Array.from(wordSelections[itemId] || []).sort((a, b) => a - b);
+      const target = [...item.targets].sort((a, b) => a - b);
+      const fb = document.getElementById(`fb-${itemId}`);
+      if (JSON.stringify(picked) === JSON.stringify(target)) {
+        fb.className = 'mt-1.5 text-xs font-extrabold text-emerald-600';
+        fb.textContent = `🎉 Spot on! "${item.display}" is the Simple Future verb! ⭐`;
+        awardStar(itemId);
+      } else {
+        fb.className = 'mt-1.5 text-xs font-extrabold text-rose-600';
+        fb.textContent = 'Almost! Tap ONLY the Simple Future verb words (or check 💡 Hint).';
+      }
+    }
+
+    function checkExC(id) {
+      const item = exCItems.find(x => x.id === id);
+      const val = normSentence(document.getElementById(`in-${id}`).value);
+      const fb = document.getElementById(`fb-${id}`);
+      if (val === item.ans) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1';
+        fb.textContent = '🎉 Correct! Star earned! ⭐';
+        awardStar(id);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1';
+        fb.textContent = 'Remember: will + base verb! Tap 💡 Hint.';
+      }
+    }
+
+    function checkActCell(id, correctAns) {
+      const val = normSentence(document.getElementById(`in-${id}`).value);
+      const fb = document.getElementById(`fb-${id}`);
+      if (val === normSentence(correctAns)) {
+        fb.className = 'text-[11px] font-extrabold text-emerald-600 mt-1';
+        fb.textContent = '🎉 Spot on! ⭐';
+        awardStar(id);
+      } else {
+        fb.className = 'text-[11px] font-extrabold text-rose-600 mt-1';
+        fb.textContent = 'Check your verb tense or tap 💡 Hint!';
+      }
+    }
+
+    // =========================================================================
+    // TAB 3: NOTEBOOK TOGGLES
+    // =========================================================================
+    function toggleNotebookFont() {
+      isHandwritingFont = !isHandwritingFont;
+      const sheet = document.getElementById('notebookSheet');
+      const btn = document.getElementById('btnFontToggle');
+      if (isHandwritingFont) {
+        sheet.classList.add('notebook-hand-mode');
+        sheet.classList.remove('notebook-clean-mode');
+        btn.textContent = '✍️ Font: Handwriting';
+      } else {
+        sheet.classList.remove('notebook-hand-mode');
+        sheet.classList.add('notebook-clean-mode');
+        btn.textContent = '🔤 Font: Clean Print';
+      }
+    }
+
+    // =========================================================================
+    // CONFETTI ANIMATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const colors = ['#4F46E5', '#0EA5E9', '#10B981', '#F59E0B', '#EC4899'];
+      for (let i = 0; i < 55; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 50,
+          w: 7 + Math.random() * 4,
+          h: 8 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 3.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 9
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else confettiAnimId = null;
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('resize', resizeConfetti);
+    window.onload = function () {
+      resizeConfetti();
+      loadProgress();
+      loadScene(0, false);
+      renderPracticeTabs();
+      renderPracticeContent();
+      updateSectionScore();
+    };
+  </script>
+</body>
+</html>

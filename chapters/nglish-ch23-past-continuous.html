@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 23: Past Continuous Tense — Grade 4 English Grammar | StudyBuddy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-Friendly Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-hand: 'Patrick Hand', cursive;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #f0fdfa 0%, #eef2ff 50%, #fefce8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-hand {
+      font-family: var(--font-hand);
+    }
+
+    /* Smooth Scene & Element Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      70% { transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes mascotTalk {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.45); }
+    }
+
+    @keyframes cakeRise {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-4px) scaleY(1.08); }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      animation: popIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-slide {
+      opacity: 0;
+      animation: slideUp 0.42s ease-out forwards;
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .anim-cake {
+      transform-origin: bottom center;
+      animation: cakeRise 2.2s ease-in-out infinite;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    .mascot-talking .owl-beak {
+      transform-origin: center;
+      animation: mascotTalk 0.28s infinite;
+    }
+
+    /* Inline Story Blanks */
+    .story-input {
+      display: inline-block;
+      width: 128px;
+      padding: 2px 8px;
+      margin: 2px 3px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background-color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #1e293b;
+      transition: all 0.2s ease;
+    }
+    .story-input:focus {
+      outline: none;
+      border-color: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+    .story-input.correct {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+      color: #065f46;
+    }
+    .story-input.wrong {
+      border-color: #f43f5e;
+      background-color: #fff1f2;
+      color: #9f1239;
+    }
+
+    /* Ruled Notebook Paper */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+      background-size: 100% 32px;
+      border-left: 5px solid #e11d48;
+    }
+
+    .notebook-hand-mode {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      line-height: 1.55;
+    }
+
+    .notebook-clean-mode {
+      font-family: var(--font-body);
+    }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .highlight-teal {
+      background: linear-gradient(120deg, #99f6e4 0%, #99f6e4 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Clean Print Styles for Topper's Notebook */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      #tab-notebook {
+        display: flex !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .notebook-paper {
+        background-image: none !important;
+        box-shadow: none !important;
+        border-left: 3px solid #e11d48 !important;
+        padding: 10px 14px !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="mainCard" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-teal-200 overflow-hidden flex flex-col">
+
+    <!-- ==================== HEADER & 3-TAB NAVIGATION ==================== -->
+    <header class="no-print bg-gradient-to-r from-teal-700 via-indigo-700 to-indigo-600 text-white px-4 py-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Back to Hub Link -->
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-display font-bold transition shrink-0">
+            ← Back to Hub
+          </a>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-extrabold text-amber-300">
+              English Grammar • Grade 4 • C.P. Goenka International School
+            </p>
+            <h1 class="text-base sm:text-2xl font-bold tracking-wide leading-tight">
+              Chapter 23: Past Continuous Tense
+            </h1>
+          </div>
+        </div>
+
+        <!-- Live Star Counter (Persisted in localStorage) -->
+        <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">⭐</span>
+            <span id="starCount" class="font-display font-bold text-xl">0</span>
+          </div>
+          <div class="text-xs font-extrabold text-teal-100 leading-tight">
+            <div>Stars Earned</div>
+            <div id="totalSolvedHeader" class="text-amber-200">0 / 31 Solved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2">
+        <button id="nav-video" onclick="switchMainTab('video')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-teal-800 shadow-md">
+          🎬 Watch Video Lesson
+        </button>
+        <button id="nav-practice" onclick="switchMainTab('practice')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          ✏️ Practice ALL Exercises (A, B, C &amp; Activity Corner)
+        </button>
+        <button id="nav-notebook" onclick="switchMainTab('notebook')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          📓 Topper's Notebook (Print)
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: WATCH VIDEO LESSON (7 ANIMATED SCENES)                       -->
+    <!-- =================================================================== -->
+    <section id="tab-video" class="no-print flex flex-col">
+      <!-- Progress Bar & Scene Dots -->
+      <div class="bg-teal-50/90 px-4 py-3 border-b border-teal-100">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-extrabold text-teal-800 mb-1.5">
+            <span id="sceneProgressLabel">Scene 1 of 7</span>
+            <span id="statusPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 hidden">🔊 Speaking calmly...</span>
+          </div>
+          <div class="w-full h-2 bg-teal-200/70 rounded-full overflow-hidden mb-2.5">
+            <div id="videoProgressBar" class="h-full bg-gradient-to-r from-teal-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 14%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1" id="sceneDotsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Animated Stage -->
+      <div class="relative bg-gradient-to-b from-amber-50/40 via-white to-teal-50/40 min-h-[450px] flex flex-col justify-between p-4 sm:p-6">
+        <div id="sceneStage" class="flex-1 flex flex-col items-center justify-center w-full"></div>
+
+        <!-- Professor Hoot Mascot + Teacher Speech Bubble -->
+        <div class="mt-4 pt-3 border-t border-teal-100 flex items-end gap-3 sm:gap-4">
+          <div id="mascotWrapper" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 anim-float">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md" aria-label="Professor Hoot Mascot">
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#0F766E"/>
+              <ellipse cx="50" cy="66" rx="22" ry="23" fill="#CCFBF1"/>
+              <polygon points="22,30 30,14 40,26" fill="#115E59"/>
+              <polygon points="78,30 70,14 60,26" fill="#115E59"/>
+              <circle cx="37" cy="44" r="11" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+              <circle cx="63" cy="44" r="11" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+              <circle cx="38" cy="44" r="5" fill="#1E293B"/>
+              <circle cx="62" cy="44" r="5" fill="#1E293B"/>
+              <circle cx="40" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="64" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="37" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="63" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="49" y1="44" x2="51" y2="44" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon class="owl-beak" points="45,52 55,52 50,61" fill="#F59E0B"/>
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B"/>
+              <line x1="70" y1="22" x2="76" y2="34" stroke="#FACC15" stroke-width="2.5"/>
+              <circle cx="76" cy="35" r="3" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div class="flex-1 bg-white border-2 border-teal-200 rounded-2xl rounded-bl-sm p-3.5 sm:p-4 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-600 mb-1">
+              Professor Hoot (Read Along):
+            </p>
+            <p id="narrationText" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls Bar -->
+      <footer class="bg-slate-900 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" onclick="prevScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            ← <span class="hidden sm:inline">Back</span>
+          </button>
+          <button id="btnPlayPause" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-500 hover:from-teal-500 hover:to-emerald-600 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-2">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="btnNext" onclick="nextScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            <span class="hidden sm:inline">Next</span> →
+          </button>
+          <button onclick="replayScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm" title="Replay Scene">
+            ↺
+          </button>
+        </div>
+
+        <!-- Speed Selector + Voice Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700 text-xs font-bold">
+            <button id="spd-065" onclick="setSpeechSpeed(0.65)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.65x Slow</button>
+            <button id="spd-078" onclick="setSpeechSpeed(0.78)" class="px-2.5 py-1 rounded-lg transition bg-teal-600 text-white">0.78x Kid</button>
+            <button id="spd-095" onclick="setSpeechSpeed(0.95)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.95x Normal</button>
+          </div>
+          <button id="btnVoice" onclick="toggleVoice()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 active:scale-95 transition font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">Voice ON</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PRACTICE ALL EXERCISES (A, B, C & ACTIVITY CORNER)           -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="no-print hidden flex-col p-4 sm:p-6 bg-slate-50/70 min-h-[520px]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800">
+            ✏️ Practice ALL Exercises (Pages 81–82)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Every single question from Jharna's cake story, Exercise B, Exercise C, and the Fire Brigade Activity Corner!
+          </p>
+        </div>
+        <div class="bg-emerald-100 border-2 border-emerald-300 text-emerald-800 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          Section Progress: <span id="sectionScoreText">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Exercise Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-5" id="practiceSubTabs"></div>
+
+      <!-- Active Exercise Container -->
+      <div id="practiceContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TOPPER'S NOTEBOOK (PRINT VIEW)                               -->
+    <!-- =================================================================== -->
+    <section id="tab-notebook" class="hidden flex-col p-4 sm:p-6 bg-amber-50/30">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800">
+            📓 Topper's Notebook — Chapter 23: Past Continuous Tense
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Ruled revision sheet with WAS/WERE rules, -ing spelling tricks, exam traps, and full answer key.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnFontToggle" onclick="toggleNotebookFont()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-display font-bold text-xs sm:text-sm transition">
+            ✍️ Font: Handwriting
+          </button>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-display font-bold text-sm shadow-md active:scale-95 transition flex items-center gap-2">
+            🖨️ Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Ruled Notebook Paper -->
+      <div id="notebookSheet" class="notebook-paper notebook-hand-mode rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-800">
+        <div class="border-b-2 border-teal-200 pb-3 flex flex-wrap justify-between items-end gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-teal-600 font-sans">English Grammar • Grade 4 • C.P. Goenka International School • Pages 81–82</p>
+            <h3 class="text-2xl sm:text-3xl font-bold text-teal-900">Chapter 23: Past Continuous Tense</h3>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full border border-amber-300 font-sans">
+            Topper's Revision Sheet
+          </span>
+        </div>
+
+        <!-- 1. Exact Textbook Rule Box -->
+        <div class="bg-teal-50/90 border-2 border-teal-200 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-teal-800 mb-1.5">⭐ Exact Textbook Rule</h4>
+          <p class="font-semibold">
+            When we use the past tense form of <em>to be</em> (<span class="highlight-yellow">was or were</span>) with the present tense of the verb and add <span class="highlight-teal">-ing</span> to the verb, we form the <strong>past continuous tense</strong> of the verb.
+          </p>
+          <p class="mt-2 font-bold text-teal-900">
+            Example: <em>I ate</em> (simple past) → <strong>was + eat + ing = was eating</strong> → <em>I was eating</em> (past continuous).
+          </p>
+          <p class="mt-1 text-sm font-bold text-amber-800">
+            🎬 Memory Trick: <strong>WAS / WERE + ING = Past Movie in Action!</strong>
+          </p>
+        </div>
+
+        <!-- 2. WAS vs. WERE Table -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans">
+          <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+            <h4 class="font-display font-bold text-indigo-800 text-base mb-1.5">👤 WAS Team (Singular + I)</h4>
+            <p class="text-sm font-bold text-slate-700">I, He, She, It, and any <strong>1 person or thing</strong></p>
+            <p class="text-xs font-bold text-indigo-700 mt-1.5">Examples: I was, Ronny was, Mrs Sharma was, A woman was, A man was, It was.</p>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+            <h4 class="font-display font-bold text-emerald-800 text-base mb-1.5">👥 WERE Team (Plural + You)</h4>
+            <p class="text-sm font-bold text-slate-700">You, We, They, and any <strong>2 or more people/things</strong></p>
+            <p class="text-xs font-bold text-emerald-700 mt-1.5">Examples: You were, We were, They were, People were, Some people were.</p>
+          </div>
+        </div>
+
+        <!-- 3. -ing Spelling Rules Cheat Sheet -->
+        <div class="bg-white border-2 border-amber-200 rounded-2xl p-4 font-sans">
+          <h4 class="font-display font-bold text-amber-800 text-base mb-2">✨ -ing Spelling Rules Cheat Sheet</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm font-bold">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <p class="text-teal-700 font-display mb-1">1. Normal (+ ing)</p>
+              <p>watch → watching<br/>read → reading<br/>open → opening<br/>study → studying</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+              <p class="text-amber-800 font-display mb-1">2. Drop silent 'e'</p>
+              <p>bake → baking<br/>write → writing<br/>make → making<br/>take → taking, have → having</p>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5">
+              <p class="text-rose-700 font-display mb-1">3. Double last letter</p>
+              <p>sit → sitting<br/>run → running<br/>hop → hopping<br/>swim → swimming</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Exam Traps Box -->
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-rose-700 mb-1.5">🚨 Topper's Exam Traps (Don't Lose Marks!)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-sm font-bold text-rose-900">
+            <li><strong>Trap 1 (Spelling):</strong> Never write <em>bakeing</em> or <em>siting</em>! Drop silent 'e' (<strong>baking</strong>) and double the consonant (<strong>sitting</strong>).</li>
+            <li><strong>Trap 2 (You):</strong> <strong>You</strong> ALWAYS takes <strong>were</strong> (even for 1 person!): <em>What <strong>were</strong> you doing?</em></li>
+            <li><strong>Trap 3 (Already Printed!):</strong> Look carefully at Q7: <em>"Jim <strong>was</strong> ______ television."</em> Since <strong>was</strong> is already printed, only write <strong>watching</strong>!</li>
+            <li><strong>Trap 4 (Questions):</strong> Put <strong>Was / Were</strong> BEFORE the subject: <em><strong>Were</strong> you <strong>listening</strong>?</em></li>
+          </ul>
+        </div>
+
+        <!-- 5. Complete Answer Key (Toggleable before printing) -->
+        <div class="border-t-2 border-teal-200 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="font-display font-bold text-lg text-teal-800">✅ Complete Answer Key (Exercises A, B, C &amp; Activity Corner)</h4>
+            <button id="btnToggleKey" onclick="toggleAnswerKey()" class="no-print px-3.5 py-1.5 rounded-xl bg-teal-100 hover:bg-teal-200 text-teal-800 font-sans font-bold text-xs transition">
+              👁 Hide Answer Key Before Printing
+            </button>
+          </div>
+          <div id="answerKeyBox" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm font-sans font-semibold">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+              <p class="font-display font-bold text-teal-700">Exercise A (Page 81 — Jharna's Story)</p>
+              <p>1. looking &nbsp; 2. reading &nbsp; 3. working &nbsp; 4. waiting &nbsp; 5. baking &nbsp; 6. sitting &nbsp; 7. watching &nbsp; 8. doing &nbsp; 9. opening &nbsp; 10. overflowing</p>
+              <p class="font-display font-bold text-teal-700 pt-2">Exercise C (Page 82 — Sample Sentences)</p>
+              <p>1. I was taking a photo. &nbsp; 2. The frog was hopping. &nbsp; 3. She was carrying a bag. &nbsp; 4. They were jumping on the trampoline. &nbsp; 5. We were swimming in the pool.</p>
+              <p class="font-display font-bold text-teal-700 pt-2">Activity Corner (Page 82 — Fire Brigade)</p>
+              <p>1. were walking &nbsp; 2. were running &nbsp; 3. were throwing &nbsp; 4. was crying &nbsp; 5. were looking &nbsp; 6. was making</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-teal-700 mb-1">Exercise B (Page 82)</p>
+              <p>1. was watching &nbsp;|&nbsp; 2. was writing &nbsp;|&nbsp; 3. were eating</p>
+              <p>4. were ... doing &nbsp;|&nbsp; 5. was listening</p>
+              <p>6. was studying ... was cooking</p>
+              <p>7. was reading ... watching</p>
+              <p>8. Were ... listening ... was talking</p>
+              <p>9. was not paying ... was writing</p>
+              <p>10. were eating ... discussing ... having</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE & SAFE LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'studybuddy_eng_ch23_v1';
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let speechRate = 0.78;
+    let autoAdvanceTimer = null;
+    let isHandwritingFont = true;
+    const earnedStars = new Set();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) arr.forEach(k => earnedStars.add(k));
+        }
+      } catch (e) {}
+      updateStarUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(earnedStars)));
+      } catch (e) {}
+    }
+
+    function awardStar(key) {
+      if (!earnedStars.has(key)) {
+        earnedStars.add(key);
+        saveProgress();
+        updateStarUI();
+        launchConfetti();
+      }
+    }
+
+    function updateStarUI() {
+      document.getElementById('starCount').textContent = earnedStars.size;
+      const exSolved = Array.from(earnedStars).filter(k => k.startsWith('ex-')).length;
+      document.getElementById('totalSolvedHeader').textContent = `${exSolved} / 31 Solved`;
+      updateSectionScore();
+    }
+
+    function switchMainTab(tab) {
+      stopSpeech();
+      setPlayingState(false);
+      ['video', 'practice', 'notebook'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          sec.classList.add('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-teal-800 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: 7 ANIMATED VIDEO SCENES
+    // =========================================================================
+    const scenes = [
+      // SCENE 1
+      {
+        short: "Jharna",
+        hasCheckpoint: false,
+        narration: "Welcome to Chapter 23: Past Continuous Tense! Meet Jharna—it was her mother's birthday and she wanted to bake a cake. She told her mom: 'I was looking at recipes... I was reading the recipe... and the cake was overflowing in the oven!' Notice how Past Continuous describes an action that was HAPPENING—like a movie playing—at a specific moment in the past!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-3 anim-pop">
+              🎂 Scene 1: Jharna's Birthday Cake Disaster!
+            </h2>
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 max-w-xl mx-auto mb-3 anim-pop delay-1">
+              <!-- Animated Kitchen & Rising Cake SVG -->
+              <svg viewBox="0 0 360 150" class="w-full max-w-md mx-auto h-auto">
+                <!-- Kitchen Counter -->
+                <rect x="10" y="115" width="340" height="24" rx="6" fill="#CBD5E1"/>
+                <!-- Oven -->
+                <rect x="35" y="42" width="110" height="75" rx="8" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="48" y="58" width="84" height="46" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                <!-- Rising Cake inside Oven -->
+                <g class="anim-cake">
+                  <rect x="65" y="84" width="50" height="18" rx="3" fill="#B45309"/>
+                  <path d="M63,84 Q75,62 90,68 Q105,60 117,84 Z" fill="#F472B6"/>
+                  <circle cx="80" cy="74" r="3" fill="#FFF"/>
+                  <circle cx="96" cy="72" r="3" fill="#FFF"/>
+                </g>
+                <!-- Mixer Bowl -->
+                <path d="M210,85 L270,85 L260,115 L220,115 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>
+                <ellipse cx="240" cy="85" rx="30" ry="7" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+                <!-- Speech Callout -->
+                <rect x="165" y="14" width="175" height="44" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+                <text x="252" y="33" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">"The cake was overflowing!"</text>
+                <text x="252" y="49" text-anchor="middle" font-size="10" font-weight="bold" fill="#64748B">(Action happening in the past)</text>
+              </svg>
+            </div>
+            <div class="bg-teal-700 text-white rounded-2xl px-4 py-2 inline-block text-xs sm:text-sm font-display font-bold anim-slide delay-2">
+              Past Continuous = An action that was <strong>in progress</strong> in the past!
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 2
+      {
+        short: "Formula",
+        hasCheckpoint: false,
+        narration: "How do we build the Past Continuous Tense? Use this magic formula: WAS or WERE, plus the present tense of the verb, plus I-N-G! Look at how Simple Past transforms: 'I ate' becomes 'was + eat + ing', which gives 'I was eating!'",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-3 anim-pop">
+              ✨ Scene 2: The Magic Formula
+            </h2>
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4 anim-pop delay-1">
+              <div class="bg-indigo-100 border-2 border-indigo-400 text-indigo-800 px-4 py-3 rounded-2xl font-display font-bold text-lg">was / were</div>
+              <span class="text-2xl font-extrabold text-slate-400">+</span>
+              <div class="bg-emerald-100 border-2 border-emerald-400 text-emerald-800 px-4 py-3 rounded-2xl font-display font-bold text-lg">verb</div>
+              <span class="text-2xl font-extrabold text-slate-400">+</span>
+              <div class="bg-amber-100 border-2 border-amber-400 text-amber-800 px-4 py-3 rounded-2xl font-display font-bold text-lg">-ing</div>
+            </div>
+            <div class="bg-white border-2 border-teal-200 rounded-2xl p-4 max-w-xl mx-auto space-y-2 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-500">Simple Past: <span class="text-slate-800 text-base">I ate</span></p>
+              <p class="text-xl font-bold text-teal-600">↓</p>
+              <p class="text-sm font-bold text-slate-600">was + eat + ing = <span class="bg-teal-100 text-teal-800 px-2.5 py-0.5 rounded-lg font-display text-base">was eating</span></p>
+              <p class="text-base sm:text-lg font-display font-bold text-indigo-700 pt-1">Past Continuous: "I was eating"</p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 3
+      {
+        short: "Was/Were",
+        hasCheckpoint: true,
+        narration: "When do we use WAS, and when do we use WERE? Easy! Team WAS is for I, He, She, It, and any ONE person—like Ronny, Mrs Sharma, A woman, or A man. Team WERE is for You, We, They, and TWO or more people—like We, People, or They! Try the 3 quick checkpoints below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-2 anim-pop">
+              🤝 Scene 3: Team WAS vs. Team WERE
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-xs sm:text-sm">
+              <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3 anim-pop delay-1">
+                <p class="font-display font-bold text-indigo-800 text-base">👤 Team WAS</p>
+                <p class="font-bold text-slate-700">I, He, She, It, 1 person/thing</p>
+                <p class="text-xs text-indigo-700 font-extrabold mt-1">Ronny, Mrs Sharma, A woman, A man</p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 anim-pop delay-2">
+                <p class="font-display font-bold text-emerald-800 text-base">👥 Team WERE</p>
+                <p class="font-bold text-slate-700">You, We, They, 2+ people</p>
+                <p class="text-xs text-emerald-700 font-extrabold mt-1">We, People, They, You</p>
+              </div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 space-y-2 text-xs sm:text-sm anim-slide delay-3">
+              <p class="font-display font-bold text-amber-900">🎯 Checkpoint: Pick WAS or WERE for all 3!</p>
+              <div class="flex flex-wrap items-center justify-between bg-white rounded-xl px-3 py-1.5 border border-amber-200 gap-2">
+                <span class="font-bold">1) Ronny ___ watching TV.</span>
+                <div class="flex gap-1.5">
+                  <button onclick="checkMultiScene(2, 0, true, this)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 font-bold border">was</button>
+                  <button onclick="checkMultiScene(2, 0, false, this)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 font-bold border">were</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between bg-white rounded-xl px-3 py-1.5 border border-amber-200 gap-2">
+                <span class="font-bold">2) People ___ running up and down.</span>
+                <div class="flex gap-1.5">
+                  <button onclick="checkMultiScene(2, 1, false, this)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 font-bold border">was</button>
+                  <button onclick="checkMultiScene(2, 1, true, this)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 font-bold border">were</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between bg-white rounded-xl px-3 py-1.5 border border-amber-200 gap-2">
+                <span class="font-bold">3) You ___ waiting for your cake.</span>
+                <div class="flex gap-1.5">
+                  <button onclick="checkMultiScene(2, 2, false, this)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 font-bold border">was</button>
+                  <button onclick="checkMultiScene(2, 2, true, this)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 font-bold border">were</button>
+                </div>
+              </div>
+              <p id="scene-fb-2" class="text-xs font-extrabold min-h-[16px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 4
+      {
+        short: "Spelling",
+        hasCheckpoint: true,
+        narration: "Time for your -ing Spelling Superpowers! Rule 1: Normal verbs just add -ing, like watch to watching, read to reading, open to opening. Rule 2: Drop the silent 'e' before adding -ing, like bake to baking, write to writing, make to making, take to taking, have to having. Rule 3: Short vowel plus one consonant? Double the last letter! Like sit to sitting, run to running, hop to hopping, swim to swimming! Test yourself below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-2 anim-pop">
+              🦸 Scene 4: Spelling Superpowers for -ing
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 text-xs font-bold anim-pop delay-1">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-2.5"><strong class="text-sky-800 font-display text-sm">1. Normal (+ing)</strong><br/>watch → watching<br/>read → reading<br/>open → opening</div>
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-2.5"><strong class="text-amber-800 font-display text-sm">2. Drop silent 'e'</strong><br/>bake → baking<br/>write → writing<br/>make → making, take → taking</div>
+              <div class="bg-rose-50 border-2 border-rose-200 rounded-xl p-2.5"><strong class="text-rose-800 font-display text-sm">3. Double last letter</strong><br/>sit → sitting<br/>run → running<br/>hop → hopping, swim → swimming</div>
+            </div>
+            <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Pick the CORRECT spellings for <strong>bake</strong> and <strong>sit</strong>!</p>
+              <div class="flex flex-wrap justify-center gap-2.5">
+                <button onclick="checkScene(3, false, this, 'Watch out! Drop the silent e in bake, and double the t in sit!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">bakeing &amp; siting</button>
+                <button onclick="checkScene(3, true, this, 'Super speller! baking (drop e) and sitting (double t)! ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">baking &amp; sitting</button>
+                <button onclick="checkScene(3, false, this, 'Almost! Remember to double the t in sit → sitting!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">baking &amp; siting</button>
+              </div>
+              <p id="scene-fb-3" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 5
+      {
+        short: "When/While",
+        hasCheckpoint: false,
+        narration: "Past Continuous loves teaming up with WHEN and WHILE! Pattern 1: A long ongoing action interrupted by a short past action—'Ronny was watching TV when I called him.' Pattern 2: Two ongoing actions happening at the exact same time—'I was studying while he was cooking dinner!'",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-3 anim-pop">
+              ⏱️ Scene 5: Two Actions Together (When &amp; While)
+            </h2>
+            <div class="space-y-3 max-w-2xl mx-auto text-left">
+              <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 anim-pop delay-1">
+                <p class="font-display font-bold text-indigo-800 text-sm mb-1">Pattern 1: Long Action Interrupted by Short Action (WHEN)</p>
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+                  <span class="bg-indigo-600 text-white px-3 py-1 rounded-full">Ronny was watching TV ━━━▶</span>
+                  <span class="bg-rose-500 text-white px-2.5 py-1 rounded-full">⚡ when I called!</span>
+                </div>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 anim-pop delay-2">
+                <p class="font-display font-bold text-emerald-800 text-sm mb-1">Pattern 2: Two Actions Happening at the Same Time (WHILE)</p>
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+                  <span class="bg-emerald-600 text-white px-3 py-1 rounded-full">I was studying ━━━▶</span>
+                  <span class="text-emerald-800 font-extrabold">while</span>
+                  <span class="bg-teal-600 text-white px-3 py-1 rounded-full">he was cooking dinner ━━━▶</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 6
+      {
+        short: "Q & Neg",
+        hasCheckpoint: true,
+        narration: "How do we make Questions and Negatives in Past Continuous? For a Question, swap WAS or WERE to the front: 'What were you doing?' or 'Were you listening?' For a Negative, slide NOT right after was or were: 'I was not paying attention.' Try the checkpoint below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-teal-800 mb-3 anim-pop">
+              ❓🚫 Scene 6: Questions &amp; Negatives
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-left text-xs sm:text-sm">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 anim-pop delay-1">
+                <p class="font-display font-bold text-sky-800 text-base">❓ Questions (Swap to front!)</p>
+                <p class="font-bold text-slate-700 mt-1">• What <strong>were</strong> you <strong>doing</strong>?</p>
+                <p class="font-bold text-slate-700">• <strong>Were</strong> you <strong>listening</strong>?</p>
+              </div>
+              <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3.5 anim-pop delay-2">
+                <p class="font-display font-bold text-rose-800 text-base">🚫 Negatives (Add NOT!)</p>
+                <p class="font-bold text-slate-700 mt-1">• I <strong>was not paying</strong> attention.</p>
+                <p class="font-bold text-slate-700">• It <strong>was just not working</strong>.</p>
+              </div>
+            </div>
+            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint: Complete the question: "What _____ you _____ when the bell rang?"</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(5, false, this, 'Remember: YOU always takes WERE!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">was ... doing</button>
+                <button onclick="checkScene(5, true, this, 'Awesome! What WERE you DOING? ⭐')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">were ... doing</button>
+                <button onclick="checkScene(5, false, this, 'Past Continuous needs verb + ing (doing)!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">were ... do</button>
+              </div>
+              <p id="scene-fb-5" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 7
+      {
+        short: "Recap!",
+        hasCheckpoint: false,
+        narration: "Woohoo! You finished all 7 scenes of Chapter 23: Past Continuous Tense! Remember our golden memory trick: WAS or WERE plus ING equals a Past Movie in Action! Now jump straight into Practice ALL Exercises to conquer Jharna's story, Exercise B, Exercise C, and the Fire Brigade rescue!",
+        render: () => `
+          <div class="w-full max-w-xl text-center py-4 anim-pop">
+            <div class="text-6xl mb-3">🏆🎬⭐</div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-teal-800 mb-2">
+              Past Continuous Pro!
+            </h2>
+            <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl px-4 py-2.5 inline-block font-display font-bold text-amber-900 mb-5">
+              🎬 WAS / WERE + ING = Past Movie in Action!
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="switchMainTab('practice')" class="px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold shadow-lg transition">
+                ✏️ Practice ALL Exercises →
+              </button>
+              <button onclick="switchMainTab('notebook')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-lg transition">
+                📓 Open Topper's Notebook
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIDEO PLAYER ENGINE
+    // =========================================================================
+    let multiSceneSolved = new Set();
+
+    function renderSceneDots() {
+      const container = document.getElementById('sceneDotsContainer');
+      container.innerHTML = scenes.map((s, idx) => {
+        const active = idx === currentSceneIndex;
+        const done = idx < currentSceneIndex;
+        return `
+          <button onclick="loadScene(${idx}, isPlaying)" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-display font-bold text-xs transition-all
+              ${active ? 'bg-teal-600 text-white scale-110 ring-4 ring-teal-200' :
+                done ? 'bg-emerald-500 text-white' : 'bg-white text-slate-500 border-2 border-slate-200'}">
+              ${done ? '✓' : idx + 1}
+            </div>
+            <span class="hidden sm:block text-[10px] font-extrabold mt-0.5 ${active ? 'text-teal-800' : 'text-slate-500'}">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadScene(idx, autoSpeak = false) {
+      clearTimeout(autoAdvanceTimer);
+      stopSpeech();
+      currentSceneIndex = idx;
+      multiSceneSolved = new Set();
+      const scene = scenes[idx];
+
+      document.getElementById('sceneProgressLabel').textContent = `Scene ${idx + 1} of ${scenes.length}`;
+      document.getElementById('videoProgressBar').style.width = `${Math.round(((idx + 1) / scenes.length) * 100)}%`;
+      document.getElementById('sceneStage').innerHTML = scene.render();
+      document.getElementById('narrationText').textContent = scene.narration;
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === scenes.length - 1;
+      renderSceneDots();
+
+      if (idx === scenes.length - 1) launchConfetti();
+      if (autoSpeak || isPlaying) narrateScene();
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('mascotWrapper').classList.remove('mascot-talking');
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      ['065', '078', '095'].forEach(k => {
+        document.getElementById(`spd-${k}`).className = 'px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white';
+      });
+      const key = rate === 0.65 ? '065' : rate === 0.78 ? '078' : '095';
+      document.getElementById(`spd-${key}`).className = 'px-2.5 py-1 rounded-lg transition bg-teal-600 text-white';
+      if (isPlaying) narrateScene();
+    }
+
+    function narrateScene() {
+      const scene = scenes[currentSceneIndex];
+      const mascot = document.getElementById('mascotWrapper');
+      const pill = document.getElementById('statusPill');
+
+      if (isPlaying) {
+        pill.classList.remove('hidden');
+        pill.textContent = scene.hasCheckpoint ? '⏸ Pauses for Checkpoint' : `🔊 Speaking (${speechRate}x)...`;
+      }
+
+      const onDone = () => {
+        mascot.classList.remove('mascot-talking');
+        if (!isPlaying) return;
+        if (scene.hasCheckpoint && !earnedStars.has(`scene-${currentSceneIndex}`)) {
+          pill.textContent = '👇 Tap your answer!';
+          return;
+        }
+        if (currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1300);
+        } else {
+          setPlayingState(false);
+        }
+      };
+
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(scene.narration);
+          u.rate = speechRate;
+          u.pitch = 1.03;
+          u.onstart = () => mascot.classList.add('mascot-talking');
+          u.onend = onDone;
+          u.onerror = onDone;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          autoAdvanceTimer = setTimeout(onDone, 6500);
+        }
+      } else {
+        autoAdvanceTimer = setTimeout(onDone, 6500);
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      document.getElementById('playIcon').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play';
+      const pill = document.getElementById('statusPill');
+      if (isPlaying) pill.classList.remove('hidden');
+      else { pill.classList.add('hidden'); clearTimeout(autoAdvanceTimer); stopSpeech(); }
+    }
+
+    function togglePlay() { if (isPlaying) setPlayingState(false); else { setPlayingState(true); narrateScene(); } }
+    function prevScene() { if (currentSceneIndex > 0) loadScene(currentSceneIndex - 1, isPlaying); }
+    function nextScene() { if (currentSceneIndex < scenes.length - 1) loadScene(currentSceneIndex + 1, isPlaying); }
+    function replayScene() { loadScene(currentSceneIndex, true); }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
+      if (!voiceEnabled) stopSpeech();
+    }
+
+    function checkScene(sceneIdx, ok, btn, msg) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (ok) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-emerald-700';
+        fb.textContent = msg;
+        awardStar(`scene-${sceneIdx}`);
+        if (isPlaying && currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1700);
+        }
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = msg;
+      }
+    }
+
+    function checkMultiScene(sceneIdx, itemIdx, ok, btn) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (ok) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        multiSceneSolved.add(itemIdx);
+        if (multiSceneSolved.size === 3) {
+          fb.className = 'text-xs font-extrabold text-emerald-700';
+          fb.textContent = '🎉 All 3 correct! You mastered WAS vs. WERE! ⭐';
+          awardStar(`scene-${sceneIdx}`);
+          if (isPlaying && currentSceneIndex < scenes.length - 1) {
+            autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1700);
+          }
+        } else {
+          fb.className = 'text-xs font-extrabold text-emerald-700';
+          fb.textContent = `Nice! ${multiSceneSolved.size} of 3 solved — keep going!`;
+        }
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'text-xs font-extrabold text-rose-600';
+        fb.textContent = 'Check Team WAS (1 person) vs. Team WERE (You / 2+ people)!';
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: PRACTICE ALL EXERCISES (100% OF PAGES 81–82)
+    // =========================================================================
+    const exABlanks = [
+      { id: 'ex-a1', ans: ['looking'], display: 'looking', hint: 'look + ing = looking' },
+      { id: 'ex-a2', ans: ['reading'], display: 'reading', hint: 'read + ing = reading' },
+      { id: 'ex-a3', ans: ['working'], display: 'working', hint: 'work + ing = working' },
+      { id: 'ex-a4', ans: ['waiting'], display: 'waiting', hint: 'wait + ing = waiting' },
+      { id: 'ex-a5', ans: ['baking'], display: 'baking', hint: 'Drop silent e: bake → baking' },
+      { id: 'ex-a6', ans: ['sitting'], display: 'sitting', hint: 'Double the t: sit → sitting' },
+      { id: 'ex-a7', ans: ['watching'], display: 'watching', hint: 'watch + ing = watching' },
+      { id: 'ex-a8', ans: ['doing'], display: 'doing', hint: 'do + ing = doing' },
+      { id: 'ex-a9', ans: ['opening'], display: 'opening', hint: 'open + ing = opening' },
+      { id: 'ex-a10', ans: ['overflowing'], display: 'overflowing', hint: 'overflow + ing = overflowing' }
+    ];
+
+    const exBItems = [
+      { id: 'ex-b1', parts: ['1. Ronny ', ' television when I called him. (watch)'], blanks: [{ ans: ['was watching'] }], display: 'was watching', hint: 'Ronny (1 person) → was + watch + ing.' },
+      { id: 'ex-b2', parts: ['2. When the bell rang, he ', ' a letter. (write)'], blanks: [{ ans: ['was writing'] }], display: 'was writing', hint: 'he → was; drop silent e in write → writing.' },
+      { id: 'ex-b3', parts: ['3. While we ', ' the pie in the garden, it started to rain. (eat)'], blanks: [{ ans: ['were eating'] }], display: 'were eating', hint: 'we → were + eat + ing.' },
+      { id: 'ex-b4', parts: ['4. What ', ' you ', ' when the protest started? (do)'], blanks: [{ ans: ['were'] }, { ans: ['doing'] }], display: 'were ... doing', hint: 'Question with "you" → What WERE you DOING?' },
+      { id: 'ex-b5', parts: ['5. I ', ' to the radio, so I did not hear the cloud burst. (listen)'], blanks: [{ ans: ['was listening'] }], display: 'was listening', hint: 'I → was + listen + ing.' },
+      { id: 'ex-b6', parts: ['6. I ', ' while he ', ' dinner. (study/cook)'], blanks: [{ ans: ['was studying'] }, { ans: ['was cooking'] }], display: 'was studying ... was cooking', hint: 'Both I and he take WAS + -ing.' },
+      { id: 'ex-b7', parts: ['7. While Rena ', ', Jim was ', ' television. (read/watch)'], blanks: [{ ans: ['was reading'] }, { ans: ['watching'] }], display: 'was reading ... watching', hint: 'Notice "was" is already printed before the 2nd blank!' },
+      { id: 'ex-b8', parts: ['8. ', ' you ', ' while he ', '? (listen/talk)'], blanks: [{ ans: ['were'] }, { ans: ['listening'] }, { ans: ['was talking'] }], display: 'Were ... listening ... was talking', hint: 'Question: Were you listening while he was talking?' },
+      { id: 'ex-b9', parts: ['9. I ', ' attention while I ', ' the letter, so I made several mistakes. (not pay/write)'], blanks: [{ ans: ['was not paying', "wasn't paying"] }, { ans: ['was writing'] }], display: 'was not paying ... was writing', hint: 'Negative: was not paying (or wasn\'t paying); drop e in write → was writing.' },
+      { id: 'ex-b10', parts: ['10. They ', ' dinner, ', ' their plans and ', ' a good time. (eat/discuss/have)'], blanks: [{ ans: ['were eating'] }, { ans: ['discussing', 'were discussing'] }, { ans: ['having', 'were having'] }], display: 'were eating ... discussing ... having', hint: 'They → were eating, discussing, and having (drop silent e in have!).' }
+    ];
+
+    const exCItems = [
+      { id: 'ex-c1', verb: '1. take', ing: 'taking', sample: 'I was taking pictures at the zoo yesterday.' },
+      { id: 'ex-c2', verb: '2. hop', ing: 'hopping', sample: 'The little rabbit was hopping across the garden.' },
+      { id: 'ex-c3', verb: '3. carry', ing: 'carrying', sample: 'She was carrying a heavy basket of mangoes.' },
+      { id: 'ex-c4', verb: '4. jump', ing: 'jumping', sample: 'The children were jumping on the trampoline.' },
+      { id: 'ex-c5', verb: '5. swim', ing: 'swimming', sample: 'We were swimming in the pool at 5 o\'clock.' }
+    ];
+
+    const actBlanks = [
+      { id: 'ex-act1', ans: ['were walking'], display: 'were walking', hint: 'we → were + walking' },
+      { id: 'ex-act2', ans: ['were running'], display: 'were running', hint: 'People (plural) → were + running (double n!)' },
+      { id: 'ex-act3', ans: ['were throwing'], display: 'were throwing', hint: 'Some people (plural) → were + throwing' },
+      { id: 'ex-act4', ans: ['was crying'], display: 'was crying', hint: 'A woman (1 person) → was + crying' },
+      { id: 'ex-act5', ans: ['were looking'], display: 'were looking', hint: 'Some people (plural) → were + looking' },
+      { id: 'ex-act6', ans: ['was making'], display: 'was making', hint: 'A man (1 person) → was + making (drop silent e!)' }
+    ];
+
+    const practiceTabs = [
+      { id: 'A', label: 'Exercise A: Jharna (10)' },
+      { id: 'B', label: 'Exercise B: Fill Blanks (10)' },
+      { id: 'C', label: 'Exercise C: Own Sentences (5)' },
+      { id: 'Act', label: 'Activity Corner: Fire Story (6)' }
+    ];
+
+    let activePracticeTab = 'A';
+
+    function norm(str) {
+      return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practiceSubTabs').innerHTML = practiceTabs.map(t => `
+        <button onclick="selectPracticeTab('${t.id}')" class="px-4 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition border-2
+          ${t.id === activePracticeTab ? 'bg-teal-700 text-white border-teal-700 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-teal-300'}">
+          ${t.label}
+        </button>
+      `).join('');
+    }
+
+    function selectPracticeTab(id) {
+      activePracticeTab = id;
+      renderPracticeTabs();
+      renderPracticeContent();
+      updateSectionScore();
+    }
+
+    function updateSectionScore() {
+      let ids = [];
+      if (activePracticeTab === 'A') ids = exABlanks.map(b => b.id);
+      else if (activePracticeTab === 'B') ids = exBItems.map(b => b.id);
+      else if (activePracticeTab === 'C') ids = exCItems.map(b => b.id);
+      else ids = actBlanks.map(b => b.id);
+
+      const solved = ids.filter(id => earnedStars.has(id)).length;
+      document.getElementById('sectionScoreText').textContent = `${solved} / ${ids.length}`;
+    }
+
+    function renderPracticeContent() {
+      const container = document.getElementById('practiceContainer');
+
+      if (activePracticeTab === 'A') {
+        container.innerHTML = `
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl px-4 py-2.5 font-display font-bold text-teal-900">
+            Exercise A (Page 81) — Help Jharna explain to her mother why it wasn't her fault!
+          </div>
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 shadow-sm leading-loose text-sm sm:text-base font-semibold text-slate-800">
+            <p class="mb-3">
+              <strong class="text-teal-700">Jharna:</strong> Well, Mom, I was
+              <input id="in-ex-a1" class="story-input" placeholder="(look)" /> (look) at recipes for a lovely cake. I was
+              <input id="in-ex-a2" class="story-input" placeholder="(read)" /> (read) the recipe when suddenly the power went off and the computer switched off. I tried everything, but it was just not
+              <input id="in-ex-a3" class="story-input" placeholder="(work)" /> (work). You were
+              <input id="in-ex-a4" class="story-input" placeholder="(wait)" /> (wait) for your cake, so I took all the ingredients that I had collected. Last time, when Mrs Sharma was
+              <input id="in-ex-a5" class="story-input" placeholder="(bake)" /> (bake) the cake, I was
+              <input id="in-ex-a6" class="story-input" placeholder="(sit)" /> (sit) just next to her. I was
+              <input id="in-ex-a7" class="story-input" placeholder="(watch)" /> (watch) what she was
+              <input id="in-ex-a8" class="story-input" placeholder="(do)" /> (do). So, I thought I would remember what to do. I mixed everything. Then, I couldn't remember if I had put in the baking soda. When I was
+              <input id="in-ex-a9" class="story-input" placeholder="(open)" /> (open) the lid, half the soda in the bottle fell into the mix. I thought the cake would be extra fluffy, so I put it into the oven. The cake began to rise and rise inside. It was
+              <input id="in-ex-a10" class="story-input" placeholder="(overflow)" /> (overflow), but I could do nothing because the oven was still on. By the time it got over, this is what came out! Sorry!
+            </p>
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-xl p-3.5 mt-4 text-sm font-bold text-amber-950">
+              ❤️ <strong>Mom:</strong> "No problem, Jharna. You tried your best. That's sweeter than any cake I have ever had! Thank you, darling!"
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+              <button onclick="checkStoryBlanks('A')" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-sm shadow">Check All 10 Blanks</button>
+              <button onclick="toggleEl('hint-story-A')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">💡 Step-by-Step Hints</button>
+              <button onclick="toggleEl('ans-story-A')" class="px-3.5 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-xs">👁 Show All Answers</button>
+            </div>
+            <p id="fb-story-A" class="mt-2.5 text-sm font-extrabold min-h-[20px]"></p>
+            <div id="hint-story-A" class="hidden mt-2 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              💡 Since <strong>was / were</strong> is already printed before every blank, just type the <strong>-ing</strong> verb! Watch out for #5 (drop silent e: <em>baking</em>) and #6 (double t: <em>sitting</em>).
+            </div>
+            <div id="ans-story-A" class="hidden mt-2 text-xs font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+              ✅ 1. looking | 2. reading | 3. working | 4. waiting | 5. baking | 6. sitting | 7. watching | 8. doing | 9. opening | 10. overflowing
+            </div>
+          </div>
+        `;
+      } else if (activePracticeTab === 'B') {
+        container.innerHTML = `
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl px-4 py-2.5 font-display font-bold text-teal-900">
+            Exercise B (Page 82) — Fill in the blanks with the past continuous form of the verbs in brackets:
+          </div>
+          ${exBItems.map(item => {
+            const solved = earnedStars.has(item.id);
+            let sentenceHtml = '';
+            item.parts.forEach((p, idx) => {
+              sentenceHtml += p;
+              if (idx < item.blanks.length) {
+                sentenceHtml += `<input id="in-${item.id}-${idx}" class="story-input" placeholder="blank ${idx + 1}" />`;
+              }
+            });
+            return `
+              <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">${sentenceHtml}</p>
+                  ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐ Solved</span>' : ''}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <button onclick="checkExB('${item.id}')" class="px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xs sm:text-sm">Check</button>
+                  <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1.5 rounded-lg">💡 Hint</button>
+                  <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-indigo-800 bg-indigo-100 hover:bg-indigo-200 px-2.5 py-1.5 rounded-lg">👁 Show Answer</button>
+                </div>
+                <p id="fb-${item.id}" class="mt-1.5 text-xs font-extrabold min-h-[16px]"></p>
+                <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg p-2">✅ Answer: ${item.display}</p>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else if (activePracticeTab === 'C') {
+        container.innerHTML = `
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl px-4 py-2.5 font-display font-bold text-teal-900">
+            Exercise C (Page 82) — Make five sentences of your own using these verbs in the past continuous tense:
+          </div>
+          ${exCItems.map(item => {
+            const solved = earnedStars.has(item.id);
+            return `
+              <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                  <p class="font-display font-bold text-indigo-800 text-base">${item.verb} <span class="text-xs font-sans text-slate-500">(needs was/were + ${item.ing})</span></p>
+                  ${solved ? '<span class="text-xs font-extrabold text-emerald-600">⭐ Great Sentence!</span>' : ''}
+                </div>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <input id="in-${item.id}" type="text" placeholder="Write your own Past Continuous sentence..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-teal-500 focus:outline-none font-bold text-sm" />
+                  <button onclick="checkExC('${item.id}')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xs sm:text-sm">Check My Sentence</button>
+                </div>
+                <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1.5"></p>
+                <button onclick="toggleEl('sample-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">💡 See Sample Answer</button>
+                <p id="sample-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">✨ Sample: "${item.sample}"</p>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl px-4 py-2.5 font-display font-bold text-rose-900">
+            🚒 Activity Corner (Page 82) — Fill in the blanks with the past continuous form of the verbs in brackets:
+          </div>
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 shadow-sm leading-loose text-sm sm:text-base font-semibold text-slate-800">
+            <p>
+              Last Sunday, at 10 o'clock at night, we
+              <input id="in-ex-act1" class="story-input" placeholder="(walk)" /> (walk) back home. Suddenly, I saw smoke coming out of one of the houses at a distance. I noticed the house was on fire. People
+              <input id="in-ex-act2" class="story-input" placeholder="(run)" /> (run) up and down to bring the people in that house out to safety. Some people
+              <input id="in-ex-act3" class="story-input" placeholder="(throw)" /> (throw) water and sand to put out the fire. A woman
+              <input id="in-ex-act4" class="story-input" placeholder="(cry)" /> (cry) for help. Some people
+              <input id="in-ex-act5" class="story-input" placeholder="(look)" /> (look) shocked. A man
+              <input id="in-ex-act6" class="story-input" placeholder="(make)" /> (make) a call, perhaps to the fire station. Soon, the fire brigade came and put out the fire.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+              <button onclick="checkStoryBlanks('Act')" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-sm shadow">Check All 6 Blanks</button>
+              <button onclick="toggleEl('hint-story-Act')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">💡 Step-by-Step Hints</button>
+              <button onclick="toggleEl('ans-story-Act')" class="px-3.5 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-xs">👁 Show All Answers</button>
+            </div>
+            <p id="fb-story-Act" class="mt-2.5 text-sm font-extrabold min-h-[20px]"></p>
+            <div id="hint-story-Act" class="hidden mt-2 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              💡 Include <strong>was</strong> or <strong>were</strong> in every blank! Remember: <em>we / people</em> take <strong>were</strong>; <em>a woman / a man</em> take <strong>was</strong>. Double the n in <em>running</em>, drop the e in <em>making</em>!
+            </div>
+            <div id="ans-story-Act" class="hidden mt-2 text-xs font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+              ✅ 1. were walking | 2. were running | 3. were throwing | 4. was crying | 5. were looking | 6. was making
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function toggleEl(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    function checkStoryBlanks(which) {
+      const list = which === 'A' ? exABlanks : actBlanks;
+      let rightCount = 0;
+      list.forEach(item => {
+        const input = document.getElementById(`in-${item.id}`);
+        const val = norm(input.value);
+        if (item.ans.includes(val)) {
+          input.classList.remove('wrong');
+          input.classList.add('correct');
+          rightCount++;
+          awardStar(item.id);
+        } else {
+          input.classList.remove('correct');
+          input.classList.add('wrong');
+        }
+      });
+      const fb = document.getElementById(`fb-story-${which}`);
+      if (rightCount === list.length) {
+        fb.className = 'mt-2.5 text-sm font-extrabold text-emerald-600';
+        fb.textContent = `🎉 Amazing! All ${list.length} blanks are 100% correct! ⭐`;
+      } else {
+        fb.className = 'mt-2.5 text-sm font-extrabold text-amber-700';
+        fb.textContent = `You got ${rightCount} of ${list.length} right! Fix the red boxes or check 💡 Hints.`;
+      }
+    }
+
+    function checkExB(id) {
+      const item = exBItems.find(x => x.id === id);
+      let allOk = true;
+      item.blanks.forEach((b, idx) => {
+        const input = document.getElementById(`in-${id}-${idx}`);
+        if (b.ans.includes(norm(input.value))) {
+          input.classList.remove('wrong');
+          input.classList.add('correct');
+        } else {
+          input.classList.remove('correct');
+          input.classList.add('wrong');
+          allOk = false;
+        }
+      });
+      const fb = document.getElementById(`fb-${id}`);
+      if (allOk) {
+        fb.className = 'mt-1.5 text-xs font-extrabold text-emerald-600';
+        fb.textContent = '🎉 Spot on! Star earned! ⭐';
+        awardStar(id);
+      } else {
+        fb.className = 'mt-1.5 text-xs font-extrabold text-rose-600';
+        fb.textContent = 'Check the red box(es) or tap 💡 Hint!';
+      }
+    }
+
+    function checkExC(id) {
+      const item = exCItems.find(x => x.id === id);
+      const val = norm(document.getElementById(`in-${id}`).value);
+      const fb = document.getElementById(`fb-${id}`);
+      const hasBe = /\b(was|were|wasn't|weren't)\b/.test(val);
+      const hasIng = new RegExp(`\\b${item.ing}\\b`).test(val);
+
+      if (hasBe && hasIng && val.split(' ').length >= 3) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1.5';
+        fb.textContent = `🎉 Wonderful Past Continuous sentence using "${item.ing}"! ⭐`;
+        awardStar(id);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1.5';
+        fb.textContent = `Make sure your sentence uses "was" or "were" AND "${item.ing}"!`;
+      }
+    }
+
+    // =========================================================================
+    // TAB 3: NOTEBOOK TOGGLES
+    // =========================================================================
+    function toggleNotebookFont() {
+      isHandwritingFont = !isHandwritingFont;
+      const sheet = document.getElementById('notebookSheet');
+      const btn = document.getElementById('btnFontToggle');
+      if (isHandwritingFont) {
+        sheet.classList.add('notebook-hand-mode');
+        sheet.classList.remove('notebook-clean-mode');
+        btn.textContent = '✍️ Font: Handwriting';
+      } else {
+        sheet.classList.remove('notebook-hand-mode');
+        sheet.classList.add('notebook-clean-mode');
+        btn.textContent = '🔤 Font: Clean Print';
+      }
+    }
+
+    function toggleAnswerKey() {
+      const box = document.getElementById('answerKeyBox');
+      const btn = document.getElementById('btnToggleKey');
+      box.classList.toggle('hidden');
+      btn.textContent = box.classList.contains('hidden') ? '👁 Show Answer Key' : '👁 Hide Answer Key Before Printing';
+    }
+
+    // =========================================================================
+    // CONFETTI ANIMATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const colors = ['#0D9488', '#4F46E5', '#10B981', '#F59E0B', '#EC4899'];
+      for (let i = 0; i < 55; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 50,
+          w: 7 + Math.random() * 4,
+          h: 8 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 3.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 9
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else confettiAnimId = null;
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('resize', resizeConfetti);
+    window.onload = function () {
+      resizeConfetti();
+      loadProgress();
+      loadScene(0, false);
+      renderPracticeTabs();
+      renderPracticeContent();
+      updateSectionScore();
+    };
+  </script>
+</body>
+</html>

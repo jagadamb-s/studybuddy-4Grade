@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBuddy — Chapter 25: Future Continuous Tense | Grade 4 English Grammar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-Friendly Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-hand: 'Patrick Hand', cursive;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #e0f2fe 0%, #eef2ff 50%, #fefce8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-hand {
+      font-family: var(--font-hand);
+    }
+
+    /* Smooth Scene & Element Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      70% { transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes mascotTalk {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.45); }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      animation: popIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-slide {
+      opacity: 0;
+      animation: slideUp 0.42s ease-out forwards;
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-pulse {
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+
+    .anim-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    .mascot-talking .owl-beak {
+      transform-origin: center;
+      animation: mascotTalk 0.28s infinite;
+    }
+
+    /* Inline Story Inputs */
+    .story-input {
+      display: inline-block;
+      width: 136px;
+      padding: 3px 8px;
+      margin: 2px 3px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background-color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #1e293b;
+      transition: all 0.2s ease;
+    }
+    .story-input:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .story-input.correct {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+      color: #065f46;
+    }
+    .story-input.wrong {
+      border-color: #f43f5e;
+      background-color: #fff1f2;
+      color: #9f1239;
+    }
+
+    /* Ruled Notebook Paper */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+      background-size: 100% 32px;
+      border-left: 5px solid #e11d48;
+    }
+
+    .notebook-hand-mode {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      line-height: 1.55;
+    }
+
+    .notebook-clean-mode {
+      font-family: var(--font-body);
+    }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .highlight-green {
+      background: linear-gradient(120deg, #bbf7d0 0%, #bbf7d0 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Clean Print Styles for Topper's Notebook */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      #tab-notebook {
+        display: flex !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .notebook-paper {
+        background-image: none !important;
+        box-shadow: none !important;
+        border-left: 3px solid #e11d48 !important;
+        padding: 10px 14px !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="mainCard" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-sky-200 overflow-hidden flex flex-col">
+
+    <!-- ==================== STICKY HEADER & 3-TAB NAVIGATION ==================== -->
+    <header class="no-print sticky top-0 z-30 bg-gradient-to-r from-indigo-700 via-sky-600 to-emerald-600 text-white px-4 py-4 sm:px-6 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Back to Hub Link -->
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-display font-bold transition shrink-0">
+            ← Back to Hub
+          </a>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-extrabold text-amber-300">
+              Grade 4 • English Grammar • C.P. Goenka International School
+            </p>
+            <h1 class="text-base sm:text-2xl font-bold tracking-wide leading-tight">
+              Chapter 25: Future Continuous Tense
+            </h1>
+          </div>
+        </div>
+
+        <!-- Live Study Stars Counter (Persisted in localStorage) -->
+        <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">⭐</span>
+            <span id="starCount" class="font-display font-bold text-xl">0</span>
+          </div>
+          <div class="text-xs font-extrabold text-sky-100 leading-tight">
+            <div>Study Stars</div>
+            <div id="totalSolvedHeader" class="text-amber-200">0 / 31 Solved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2">
+        <button id="nav-video" onclick="switchMainTab('video')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md">
+          🎬 Watch Video Lesson
+        </button>
+        <button id="nav-practice" onclick="switchMainTab('practice')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          ✏️ Practice Exercises
+        </button>
+        <button id="nav-notebook" onclick="switchMainTab('notebook')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          📓 Topper's Notebook (Print)
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: WATCH VIDEO LESSON (7 ANIMATED, KID-PACED SCENES)            -->
+    <!-- =================================================================== -->
+    <section id="tab-video" class="no-print flex flex-col">
+      <!-- Clickable 7-Step Progress Bar -->
+      <div class="bg-sky-50/90 px-4 py-3 border-b border-sky-100">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-extrabold text-indigo-800 mb-1.5">
+            <span id="sceneProgressLabel">Scene 1 of 7</span>
+            <span id="statusPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 hidden">🔊 Speaking calmly...</span>
+          </div>
+          <div class="w-full h-2 bg-sky-200/80 rounded-full overflow-hidden mb-2.5">
+            <div id="videoProgressBar" class="h-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 14%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1" id="sceneDotsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Animated Stage -->
+      <div class="relative bg-gradient-to-b from-sky-50/40 via-white to-amber-50/40 min-h-[450px] flex flex-col justify-between p-4 sm:p-6">
+        <div id="sceneStage" class="flex-1 flex flex-col items-center justify-center w-full"></div>
+
+        <!-- Professor Hoot Mascot + Teacher Speech Bubble -->
+        <div class="mt-4 pt-3 border-t border-sky-100 flex items-end gap-3 sm:gap-4">
+          <div id="mascotWrapper" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 anim-float">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md" aria-label="Professor Hoot Mascot">
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#4F46E5"/>
+              <ellipse cx="50" cy="66" rx="22" ry="23" fill="#E0E7FF"/>
+              <polygon points="22,30 30,14 40,26" fill="#3730A3"/>
+              <polygon points="78,30 70,14 60,26" fill="#3730A3"/>
+              <circle cx="37" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="63" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="38" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="62" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="40" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="64" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="37" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="63" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="49" y1="44" x2="51" y2="44" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon class="owl-beak" points="45,52 55,52 50,61" fill="#F59E0B"/>
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B"/>
+              <line x1="70" y1="22" x2="76" y2="34" stroke="#FACC15" stroke-width="2.5"/>
+              <circle cx="76" cy="35" r="3" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div class="flex-1 bg-white border-2 border-indigo-200 rounded-2xl rounded-bl-sm p-3.5 sm:p-4 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-500 mb-1">
+              Professor Hoot (Read Along):
+            </p>
+            <p id="narrationText" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls Bar -->
+      <footer class="bg-slate-900 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" onclick="prevScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            ← <span class="hidden sm:inline">Prev</span>
+          </button>
+          <button id="btnPlayPause" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-500 hover:from-sky-500 hover:to-emerald-600 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-2">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="btnNext" onclick="nextScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            <span class="hidden sm:inline">Next</span> →
+          </button>
+          <button onclick="replayScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm" title="Replay Scene">
+            ↺
+          </button>
+        </div>
+
+        <!-- Speed Selector + Voice Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700 text-xs font-bold">
+            <button id="spd-065" onclick="setSpeechSpeed(0.65)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.65x Slow</button>
+            <button id="spd-078" onclick="setSpeechSpeed(0.78)" class="px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white">0.78x Kid</button>
+            <button id="spd-095" onclick="setSpeechSpeed(0.95)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">0.95x Normal</button>
+          </div>
+          <button id="btnVoice" onclick="toggleVoice()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">Voice ON</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PRACTICE ALL EXERCISES (PAGE 87 + EXTRA MASTERY DRILLS)      -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="no-print hidden flex-col p-4 sm:p-6 bg-slate-50/70 min-h-[520px]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800">
+            ✏️ Practice ALL Exercises (Page 87 + Mastery Drills)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Complete Reena's Dada-Dadi story, Exercise B, the -ing Spelling Lab, Converter, and your Dream Saturday!
+          </p>
+        </div>
+        <div class="bg-emerald-100 border-2 border-emerald-300 text-emerald-800 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          Section Progress: <span id="sectionScoreText">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Practice Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-5" id="practiceSubTabs"></div>
+
+      <!-- Active Practice Container -->
+      <div id="practiceContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TOPPER'S NOTEBOOK (PRINTABLE REVISION SHEET)                 -->
+    <!-- =================================================================== -->
+    <section id="tab-notebook" class="hidden flex-col p-4 sm:p-6 bg-amber-50/30">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800">
+            📓 Topper's Notebook — Chapter 25: Future Continuous Tense
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Neat ruled revision sheet with the Golden Formula, Comparison Table, Spelling Rules, and Answer Key.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnFontToggle" onclick="toggleNotebookFont()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-display font-bold text-xs sm:text-sm transition">
+            ✍️ Handwriting Font
+          </button>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow-md active:scale-95 transition flex items-center gap-2">
+            🖨️ Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Ruled Notebook Paper -->
+      <div id="notebookSheet" class="notebook-paper notebook-hand-mode rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-800">
+        <div class="border-b-2 border-indigo-200 pb-3 flex flex-wrap justify-between items-end gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-500 font-sans">Grade 4 English Grammar • C.P. Goenka International School • Page 87</p>
+            <h3 class="text-2xl sm:text-3xl font-bold text-indigo-900">Chapter 25: Future Continuous Tense</h3>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full border border-amber-300 font-sans">
+            Topper's Revision Sheet
+          </span>
+        </div>
+
+        <!-- 1. Big Idea, Golden Formula & Memory Trick Sticky Note -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-indigo-50/90 border-2 border-indigo-200 rounded-2xl p-4">
+            <h4 class="font-display font-bold text-base text-indigo-800 mb-1.5">⭐ The Big Idea &amp; Golden Formula</h4>
+            <p class="font-semibold">
+              Future Continuous Tense shows an action that <span class="highlight-yellow">will be happening in progress</span> at a specific time in the future.
+            </p>
+            <p class="mt-2 font-bold text-indigo-900">
+              Formula: <span class="highlight-green">Subject + will be + base verb + -ing</span>
+            </p>
+            <p class="text-sm font-bold text-slate-700 mt-1">Example: <em>I will be eating yummy food at this time next week!</em></p>
+          </div>
+
+          <div class="bg-yellow-100 border-2 border-yellow-300 rounded-2xl p-4 shadow-sm">
+            <h4 class="font-display font-bold text-base text-amber-900 mb-1.5">📌 Memory Trick Sticky Note</h4>
+            <p class="font-bold text-amber-950">
+              🚂 <strong>"Future Continuous = WILL + BE + ING — Always 3 pieces in the train!"</strong>
+            </p>
+            <p class="text-sm font-bold text-amber-900 mt-1.5">
+              And best of all: <strong>WILL BE</strong> works with EVERY subject (I, You, He, She, It, We, They)!
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Comparison Table: Simple Future vs. Future Continuous -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-800 mb-2">📊 Simple Future vs. Future Continuous</h4>
+          <div class="overflow-x-auto font-sans">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-indigo-700 text-white font-display">
+                  <th class="p-2.5 border border-indigo-600">Tense</th>
+                  <th class="p-2.5 border border-indigo-600">Formula</th>
+                  <th class="p-2.5 border border-indigo-600">Example</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b">
+                  <td class="p-2.5 font-bold text-sky-700">Simple Future (Ch 24)</td>
+                  <td class="p-2.5">will + base verb</td>
+                  <td class="p-2.5">I <strong>will eat</strong> dinner.</td>
+                </tr>
+                <tr class="bg-emerald-50/50">
+                  <td class="p-2.5 font-bold text-emerald-700">Future Continuous (Ch 25)</td>
+                  <td class="p-2.5"><strong>will be</strong> + base verb + <strong>-ing</strong></td>
+                  <td class="p-2.5">I <strong>will be eating</strong> yummy food at this time next week!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. The -ing Spelling Rules Table -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-800 mb-2">✨ The -ing Spelling Rules Table (All Chapter 25 Verbs)</h4>
+          <div class="overflow-x-auto font-sans">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-emerald-700 text-white font-display">
+                  <th class="p-2.5 border border-emerald-600">Rule</th>
+                  <th class="p-2.5 border border-emerald-600">Chapter 25 Examples</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b"><td class="p-2.5 font-bold text-amber-800">1. Drop Silent 'e' + ing</td><td class="p-2.5">make → <strong>making</strong>, take → <strong>taking</strong>, cycle → <strong>cycling</strong>, give → <strong>giving</strong>, have → <strong>having</strong>, write → <strong>writing</strong>, bake → <strong>baking</strong>, come → <strong>coming</strong></td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2.5 font-bold text-rose-700">2. Double Last Letter (CVC)</td><td class="p-2.5">sit → <strong>sitting</strong>, run → <strong>running</strong>, swim → <strong>swimming</strong></td></tr>
+                <tr><td class="p-2.5 font-bold text-sky-700">3. Just Add -ing</td><td class="p-2.5">go → <strong>going</strong>, meet → <strong>meeting</strong>, greet → <strong>greeting</strong>, sleep → <strong>sleeping</strong>, read → <strong>reading</strong>, learn → <strong>learning</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. 3 Exam Traps -->
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-rose-700 mb-1.5">🚨 3 Biggest Exam Traps (Don't Lose Marks!)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-sm font-bold text-rose-900">
+            <li><strong>Trap 1 (Forgetting "be"):</strong> NEVER write <em>"I will eating"</em> ❌ — Always include all 3 train pieces: <strong>I will be eating</strong> ✅.</li>
+            <li><strong>Trap 2 (Using past tense):</strong> NEVER write <em>"I will be ate"</em> ❌ — Always use base verb + ing: <strong>I will be eating</strong> ✅.</li>
+            <li><strong>Trap 3 (Spelling):</strong> NEVER write <em>"makeing"</em> or <em>"siting"</em> ❌ — Write <strong>making</strong> and <strong>sitting</strong> ✅.</li>
+          </ul>
+        </div>
+
+        <!-- 5. Complete Answer Key (Toggleable before printing) -->
+        <div class="border-t-2 border-indigo-200 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="font-display font-bold text-lg text-indigo-800">✅ Complete Answer Key (Page 87 + Bonus)</h4>
+            <button id="btnToggleKey" onclick="toggleAnswerKey()" class="no-print px-3.5 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-sans font-bold text-xs transition">
+              👁 Hide Answer Key Before Printing
+            </button>
+          </div>
+          <div id="answerKeyBox" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm font-sans font-semibold">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-indigo-700 mb-1">Exercise A (Page 87 — Reena's Visit)</p>
+              <p>Example: will be going</p>
+              <p>1. be making &nbsp;|&nbsp; 2. be taking &nbsp;|&nbsp; 3. be sitting</p>
+              <p>4. be going &nbsp;|&nbsp; 5. be cycling &nbsp;|&nbsp; 6. be meeting</p>
+              <p>7. be greeting &nbsp;|&nbsp; 8. be giving &nbsp;|&nbsp; 9. be having</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
+              <p class="font-display font-bold text-indigo-700 mb-1">Exercise B (Page 87 Q1–Q3 + Bonus Q4–Q8)</p>
+              <p>1. will be sleeping &nbsp;|&nbsp; 2. will be reading &nbsp;|&nbsp; 3. will be learning</p>
+              <p>4. will be visiting &nbsp;|&nbsp; 5. will be studying &nbsp;|&nbsp; 6. will be playing</p>
+              <p>7. will be coming &nbsp;|&nbsp; 8. will be baking</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE & SAFE LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'studybuddy_eng_ch25_v1';
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let speechRate = 0.78;
+    let autoAdvanceTimer = null;
+    let isHandwritingFont = true;
+    const earnedStars = new Set();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) arr.forEach(k => earnedStars.add(k));
+        }
+      } catch (e) {}
+      updateStarUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(earnedStars)));
+      } catch (e) {}
+    }
+
+    function awardStar(key) {
+      if (!earnedStars.has(key)) {
+        earnedStars.add(key);
+        saveProgress();
+        updateStarUI();
+        launchConfetti();
+      }
+    }
+
+    function updateStarUI() {
+      let totalStars = 0;
+      earnedStars.forEach(k => { totalStars += k.startsWith('scene-') ? 5 : 1; });
+      document.getElementById('starCount').textContent = totalStars;
+      const exSolved = Array.from(earnedStars).filter(k => k.startsWith('ex-')).length;
+      document.getElementById('totalSolvedHeader').textContent = `${exSolved} / 31 Solved`;
+      updateSectionScore();
+    }
+
+    function switchMainTab(tab) {
+      stopSpeech();
+      setPlayingState(false);
+      ['video', 'practice', 'notebook'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          sec.classList.add('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: 7 ANIMATED VIDEO SCENES
+    // =========================================================================
+    let multiSceneSolved = new Set();
+
+    const scenes = [
+      // SCENE 1
+      {
+        short: "Reena",
+        hasCheckpoint: false,
+        narration: "Welcome to Chapter 25: Future Continuous Tense! It was the last day of exams for Class 4, and Reena was super happy because she was going to her grandparents' house tomorrow! She started dreaming: 'I will be eating yummy food at this time next week!' Future Continuous Tense describes an action that will be happening in progress at a specific time in the future!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              💭 Scene 1: Meet Reena's Big Dream!
+            </h2>
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 max-w-xl mx-auto mb-3 anim-pop delay-1">
+              <svg viewBox="0 0 380 145" class="w-full h-auto">
+                <!-- Reena Avatar -->
+                <circle cx="72" cy="86" r="30" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+                <path d="M44,82 Q44,48 72,48 Q100,48 100,82" fill="#1E293B"/>
+                <circle cx="62" cy="84" r="3.5" fill="#1E293B"/>
+                <circle cx="82" cy="84" r="3.5" fill="#1E293B"/>
+                <path d="M62,96 Q72,106 82,96" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="72" y="132" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Reena (Class 4)</text>
+                <!-- Thought Bubble Trail -->
+                <circle cx="116" cy="70" r="5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+                <circle cx="132" cy="58" r="8" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+                <!-- Main Thought Cloud -->
+                <g class="anim-pulse" style="transform-origin: 255px 55px;">
+                  <rect x="148" y="14" width="218" height="78" rx="28" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+                  <text x="257" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338CA">"I will be eating yummy</text>
+                  <text x="257" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338CA">food at this time next week!"</text>
+                  <text x="257" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#059669">🍛 At Dada &amp; Dadi's House!</text>
+                </g>
+              </svg>
+            </div>
+            <div class="bg-indigo-600 text-white rounded-2xl px-4 py-2 inline-block text-xs sm:text-sm font-display font-bold anim-slide delay-2">
+              Future Continuous = An action that <strong>will be happening in progress</strong> at a future time!
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 2
+      {
+        short: "Formula",
+        hasCheckpoint: false,
+        narration: "Here is the Golden Formula! We form the Future Continuous Tense by using WILL BE with the present tense of the verb and adding I-N-G! Always remember our 3-piece train: WILL, plus BE, plus Verb-ING! Compare: 'I will eat' is Simple Future, while 'I will be eating' is Future Continuous!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              🚂 Scene 2: The Golden Formula (3-Piece Train!)
+            </h2>
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4 anim-pop delay-1">
+              <div class="bg-slate-100 border-2 border-slate-300 text-slate-700 px-3.5 py-2.5 rounded-2xl font-display font-bold">Subject</div>
+              <span class="text-xl font-extrabold text-slate-400">+</span>
+              <div class="bg-indigo-600 text-white px-4 py-2.5 rounded-2xl font-display font-bold text-lg shadow">will be</div>
+              <span class="text-xl font-extrabold text-slate-400">+</span>
+              <div class="bg-emerald-100 border-2 border-emerald-400 text-emerald-800 px-4 py-2.5 rounded-2xl font-display font-bold text-lg">base verb</div>
+              <span class="text-xl font-extrabold text-slate-400">+</span>
+              <div class="bg-amber-100 border-2 border-amber-400 text-amber-800 px-4 py-2.5 rounded-2xl font-display font-bold text-lg">-ing</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-sm font-bold anim-slide delay-2">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+                <p class="text-xs uppercase text-sky-600 font-extrabold">Simple Future</p>
+                <p class="text-base text-slate-800 mt-1">I <span class="text-sky-700">will eat</span></p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+                <p class="text-xs uppercase text-emerald-600 font-extrabold">Future Continuous</p>
+                <p class="text-base text-slate-800 mt-1">I <span class="text-emerald-700">will be eating</span></p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 3
+      {
+        short: "One Helper",
+        hasCheckpoint: false,
+        narration: "Here is the best news in Chapter 25! Unlike Past Continuous where you had to choose between WAS and WERE, Future Continuous has ONE magic bridge for EVERYONE! I, You, He, She, It, We, and They ALL use WILL BE! How easy is that?",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              🌉 Scene 3: One Helper Fits ALL!
+            </h2>
+            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-4 max-w-2xl mx-auto anim-pop delay-1">
+              <svg viewBox="0 0 460 155" class="w-full h-auto">
+                <!-- Left Subjects -->
+                ${['I', 'You', 'He / She / It', 'We / They'].map((s, i) => `
+                  <rect x="12" y="${12 + i * 36}" width="115" height="28" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2"/>
+                  <text x="69" y="${30 + i * 36}" text-anchor="middle" font-size="12" font-weight="bold" fill="#312E81">${s}</text>
+                  <line x1="127" y1="${26 + i * 36}" x2="185" y2="78" stroke="#818CF8" stroke-width="2.5" stroke-dasharray="4,2"/>
+                `).join('')}
+                <!-- Center Bridge -->
+                <rect x="185" y="48" width="110" height="60" rx="18" fill="#4F46E5"/>
+                <text x="240" y="75" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">WILL BE</text>
+                <text x="240" y="95" text-anchor="middle" font-size="10" font-weight="bold" fill="#FDE047">Works for ALL!</text>
+                <!-- Right Arrow to Verb+ing -->
+                <line x1="295" y1="78" x2="335" y2="78" stroke="#10B981" stroke-width="4"/>
+                <polygon points="342,78 330,71 330,85" fill="#10B981"/>
+                <rect x="344" y="54" width="104" height="48" rx="14" fill="#D1FAE5" stroke="#059669" stroke-width="2.5"/>
+                <text x="396" y="83" text-anchor="middle" font-size="14" font-weight="bold" fill="#065F46">verb + -ing</text>
+              </svg>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 4
+      {
+        short: "Spelling",
+        hasCheckpoint: false,
+        narration: "Let's check the -ing spelling tricks for all the verbs on Page 87! First, Drop the Silent 'e': make becomes making, take becomes taking, cycle becomes cycling, give becomes giving, and have becomes having. Second, Double the Last Letter: sit becomes sitting! Third, Just Add -ing: go to going, meet to meeting, greet to greeting, sleep to sleeping, read to reading, and learn to learning!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              ✨ Scene 4: The -ing Spelling Tricks (Page 87 Verbs)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs sm:text-sm font-bold">
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 anim-pop delay-1">
+                <p class="font-display font-bold text-amber-800 text-base mb-1.5">1. Drop Silent 'e'</p>
+                <p>make → <span class="text-emerald-700">making</span><br/>take → <span class="text-emerald-700">taking</span><br/>cycle → <span class="text-emerald-700">cycling</span><br/>give → <span class="text-emerald-700">giving</span><br/>have → <span class="text-emerald-700">having</span></p>
+              </div>
+              <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 anim-pop delay-2">
+                <p class="font-display font-bold text-rose-800 text-base mb-1.5">2. Double Last Letter</p>
+                <p>sit → <span class="text-emerald-700">sitting</span></p>
+                <p class="text-xs text-slate-600 mt-2">(Short vowel + 1 consonant: also run → running, swim → swimming!)</p>
+              </div>
+              <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 anim-pop delay-3">
+                <p class="font-display font-bold text-sky-800 text-base mb-1.5">3. Just Add -ing</p>
+                <p>go → <span class="text-emerald-700">going</span><br/>meet → <span class="text-emerald-700">meeting</span><br/>greet → <span class="text-emerald-700">greeting</span><br/>sleep → <span class="text-emerald-700">sleeping</span><br/>read → <span class="text-emerald-700">reading</span>, learn → <span class="text-emerald-700">learning</span></p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 5
+      {
+        short: "Check 1",
+        hasCheckpoint: true,
+        narration: "Time for Checkpoint 1! I'm pausing the video so you can try 2 quick questions from Reena's story. Watch the spelling of 'make' and 'sit', and remember to include 'be'!",
+        render: () => `
+          <div class="w-full max-w-2xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              🎯 Scene 5: Interactive Checkpoint 1
+            </h2>
+            <div class="space-y-3 text-left anim-slide delay-1">
+              <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3.5">
+                <p class="font-bold text-sm sm:text-base mb-2">1) Dadi will _________ <em>(make)</em> my favourite dishes.</p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="checkMultiScene(4, 0, true, this, 2)" class="px-4 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-bold text-sm">be making</button>
+                  <button onclick="checkMultiScene(4, 0, false, this, 2)" class="px-4 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-bold text-sm">be makeing</button>
+                  <button onclick="checkMultiScene(4, 0, false, this, 2)" class="px-4 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-bold text-sm">making</button>
+                </div>
+              </div>
+              <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3.5">
+                <p class="font-bold text-sm sm:text-base mb-2">2) I will _________ <em>(sit)</em> on the swing.</p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="checkMultiScene(4, 1, false, this, 2)" class="px-4 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-bold text-sm">be siting</button>
+                  <button onclick="checkMultiScene(4, 1, true, this, 2)" class="px-4 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-bold text-sm">be sitting</button>
+                  <button onclick="checkMultiScene(4, 1, false, this, 2)" class="px-4 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-bold text-sm">sitting</button>
+                </div>
+              </div>
+            </div>
+            <p id="scene-fb-4" class="mt-3 text-sm font-extrabold min-h-[20px]"></p>
+          </div>
+        `
+      },
+
+      // SCENE 6
+      {
+        short: "Clues",
+        hasCheckpoint: false,
+        narration: "Put on your detective hat! Whenever you spot signal phrases like 'By this time tomorrow', 'at this time next week', 'the whole day tomorrow', or 'when my mother comes home', they tell you an action will be going on at that future moment—so use Future Continuous Tense!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              🔍 Scene 6: Time-Clue Detective
+            </h2>
+            <div class="bg-white border-2 border-sky-200 rounded-2xl p-5 max-w-2xl mx-auto anim-pop delay-1">
+              <div class="text-4xl mb-3 anim-float">🔍</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-display font-bold">
+                <div class="bg-indigo-50 text-indigo-800 border border-indigo-200 px-3.5 py-2.5 rounded-xl">"By this time tomorrow..."</div>
+                <div class="bg-sky-50 text-sky-800 border border-sky-200 px-3.5 py-2.5 rounded-xl">"...at this time next week!"</div>
+                <div class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-3.5 py-2.5 rounded-xl">"...the whole day tomorrow."</div>
+                <div class="bg-amber-50 text-amber-800 border border-amber-200 px-3.5 py-2.5 rounded-xl">"...when my mother comes home."</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 7
+      {
+        short: "Traps!",
+        hasCheckpoint: true,
+        narration: "Final Scene! Watch out for 3 exam traps: Never forget 'be' like 'will eating', never use past tense like 'will be ate', and never forget spelling rules like 'makeing' or 'siting'! Beat the final 2-question checkpoint below to unlock Practice Mode!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-rose-700 mb-2 anim-pop">
+              🚨 Scene 7: 3 Exam Traps + Final Checkpoint 2
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 text-xs font-bold text-rose-900 anim-pop delay-1">
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">❌ <s>will eating</s><br/>✅ <strong>will be eating</strong></div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">❌ <s>will be ate</s><br/>✅ <strong>will be eating</strong></div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">❌ <s>makeing / siting</s><br/>✅ <strong>making / sitting</strong></div>
+            </div>
+            <div class="space-y-2.5 text-left anim-slide delay-2">
+              <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3">
+                <p class="font-bold text-xs sm:text-sm mb-1.5">1) Spot the CORRECT Future Continuous sentence:</p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="checkMultiScene(6, 0, false, this, 2)" class="px-3 py-1 rounded-xl bg-slate-50 border-2 border-slate-300 font-bold text-xs sm:text-sm">The child will sleeping tomorrow.</button>
+                  <button onclick="checkMultiScene(6, 0, true, this, 2)" class="px-3 py-1 rounded-xl bg-slate-50 border-2 border-slate-300 font-bold text-xs sm:text-sm">The child will be sleeping tomorrow.</button>
+                </div>
+              </div>
+              <div class="bg-white border-2 border-indigo-200 rounded-2xl p-3">
+                <p class="font-bold text-xs sm:text-sm mb-1.5">2) Spot the CORRECT Future Continuous sentence:</p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="checkMultiScene(6, 1, true, this, 2)" class="px-3 py-1 rounded-xl bg-slate-50 border-2 border-slate-300 font-bold text-xs sm:text-sm">I will be cycling with Dada.</button>
+                  <button onclick="checkMultiScene(6, 1, false, this, 2)" class="px-3 py-1 rounded-xl bg-slate-50 border-2 border-slate-300 font-bold text-xs sm:text-sm">I will be cycleing with Dada.</button>
+                </div>
+              </div>
+            </div>
+            <p id="scene-fb-6" class="mt-2 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            <button onclick="switchMainTab('practice')" class="mt-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow transition">
+              ✏️ Go to Practice Exercises →
+            </button>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIDEO PLAYER ENGINE
+    // =========================================================================
+    function renderSceneDots() {
+      const container = document.getElementById('sceneDotsContainer');
+      container.innerHTML = scenes.map((s, idx) => {
+        const active = idx === currentSceneIndex;
+        const done = idx < currentSceneIndex;
+        return `
+          <button onclick="loadScene(${idx}, isPlaying)" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-display font-bold text-xs transition-all
+              ${active ? 'bg-indigo-600 text-white scale-110 ring-4 ring-indigo-200' :
+                done ? 'bg-emerald-500 text-white' : 'bg-white text-slate-500 border-2 border-slate-200'}">
+              ${done ? '✓' : idx + 1}
+            </div>
+            <span class="hidden sm:block text-[10px] font-extrabold mt-0.5 ${active ? 'text-indigo-800' : 'text-slate-500'}">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadScene(idx, autoSpeak = false) {
+      clearTimeout(autoAdvanceTimer);
+      stopSpeech();
+      currentSceneIndex = idx;
+      multiSceneSolved = new Set();
+      const scene = scenes[idx];
+
+      document.getElementById('sceneProgressLabel').textContent = `Scene ${idx + 1} of ${scenes.length}`;
+      document.getElementById('videoProgressBar').style.width = `${Math.round(((idx + 1) / scenes.length) * 100)}%`;
+      document.getElementById('sceneStage').innerHTML = scene.render();
+      document.getElementById('narrationText').textContent = scene.narration;
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === scenes.length - 1;
+      renderSceneDots();
+
+      if (autoSpeak || isPlaying) narrateScene();
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('mascotWrapper').classList.remove('mascot-talking');
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      ['065', '078', '095'].forEach(k => {
+        document.getElementById(`spd-${k}`).className = 'px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white';
+      });
+      const key = rate === 0.65 ? '065' : rate === 0.78 ? '078' : '095';
+      document.getElementById(`spd-${key}`).className = 'px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white';
+      if (isPlaying) narrateScene();
+    }
+
+    function narrateScene() {
+      const scene = scenes[currentSceneIndex];
+      const mascot = document.getElementById('mascotWrapper');
+      const pill = document.getElementById('statusPill');
+
+      if (isPlaying) {
+        pill.classList.remove('hidden');
+        pill.textContent = scene.hasCheckpoint ? '⏸ Pauses for Checkpoint' : `🔊 Speaking (${speechRate}x)...`;
+      }
+
+      const onDone = () => {
+        mascot.classList.remove('mascot-talking');
+        if (!isPlaying) return;
+        if (scene.hasCheckpoint && !earnedStars.has(`scene-${currentSceneIndex}`)) {
+          pill.textContent = '👇 Tap your answers!';
+          return;
+        }
+        if (currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1300);
+        } else {
+          setPlayingState(false);
+        }
+      };
+
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(scene.narration);
+          u.rate = speechRate;
+          u.pitch = 1.03;
+          u.onstart = () => mascot.classList.add('mascot-talking');
+          u.onend = onDone;
+          u.onerror = onDone;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          autoAdvanceTimer = setTimeout(onDone, 6500);
+        }
+      } else {
+        autoAdvanceTimer = setTimeout(onDone, 6500);
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      document.getElementById('playIcon').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play';
+      const pill = document.getElementById('statusPill');
+      if (isPlaying) pill.classList.remove('hidden');
+      else { pill.classList.add('hidden'); clearTimeout(autoAdvanceTimer); stopSpeech(); }
+    }
+
+    function togglePlay() { if (isPlaying) setPlayingState(false); else { setPlayingState(true); narrateScene(); } }
+    function prevScene() { if (currentSceneIndex > 0) loadScene(currentSceneIndex - 1, isPlaying); }
+    function nextScene() { if (currentSceneIndex < scenes.length - 1) loadScene(currentSceneIndex + 1, isPlaying); }
+    function replayScene() { loadScene(currentSceneIndex, true); }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
+      if (!voiceEnabled) stopSpeech();
+    }
+
+    function checkMultiScene(sceneIdx, itemIdx, ok, btn, totalNeeded) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (ok) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        multiSceneSolved.add(itemIdx);
+        if (multiSceneSolved.size === totalNeeded) {
+          fb.className = 'mt-2 text-xs sm:text-sm font-extrabold text-emerald-700';
+          fb.textContent = '🎉 Both correct! You earned +5 Study Stars! ⭐';
+          awardStar(`scene-${sceneIdx}`);
+          if (isPlaying && currentSceneIndex < scenes.length - 1) {
+            autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1700);
+          }
+        } else {
+          fb.className = 'mt-2 text-xs sm:text-sm font-extrabold text-emerald-700';
+          fb.textContent = 'Great! Now solve the other one!';
+        }
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'mt-2 text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = 'Watch out! Remember WILL + BE + correct -ing spelling!';
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: PRACTICE ALL EXERCISES (5 SECTIONS)
+    // =========================================================================
+    const exABlanks = [
+      { id: 'ex-a1', ans: ['be making', 'will be making'] },
+      { id: 'ex-a2', ans: ['be taking', 'will be taking'] },
+      { id: 'ex-a3', ans: ['be sitting', 'will be sitting'] },
+      { id: 'ex-a4', ans: ['be going', 'will be going'] },
+      { id: 'ex-a5', ans: ['be cycling', 'will be cycling'] },
+      { id: 'ex-a6', ans: ['be meeting', 'will be meeting'] },
+      { id: 'ex-a7', ans: ['be greeting', 'will be greeting'] },
+      { id: 'ex-a8', ans: ['be giving', 'will be giving'] },
+      { id: 'ex-a9', ans: ['be having', 'will be having'] }
+    ];
+
+    const exBItems = [
+      { id: 'ex-b1', bonus: false, prompt: '1. The child __________ (sleep) the whole day tomorrow.', ans: 'will be sleeping', hint: 'will be + sleep + ing' },
+      { id: 'ex-b2', bonus: false, prompt: '2. I __________ (read) when my mother comes home.', ans: 'will be reading', hint: 'will be + read + ing' },
+      { id: 'ex-b3', bonus: false, prompt: '3. The boys __________ (learn) their roles for the play today.', ans: 'will be learning', hint: 'will be + learn + ing' },
+      { id: 'ex-b4', bonus: true, prompt: '4. We __________ (visit) the museum tomorrow.', ans: 'will be visiting', hint: 'will be + visit + ing' },
+      { id: 'ex-b5', bonus: true, prompt: '5. She __________ (study) because of her exams.', ans: 'will be studying', hint: 'will be + study + ing' },
+      { id: 'ex-b6', bonus: true, prompt: '6. They __________ (play) cricket all through summer.', ans: 'will be playing', hint: 'will be + play + ing' },
+      { id: 'ex-b7', bonus: true, prompt: '7. My uncle __________ (come) for lunch this weekend.', ans: 'will be coming', hint: 'Drop silent e: come → coming → will be coming' },
+      { id: 'ex-b8', bonus: true, prompt: '8. Riya __________ (bake) a cake for her brother tomorrow.', ans: 'will be baking', hint: 'Drop silent e: bake → baking → will be baking' }
+    ];
+
+    const spellingLabItems = [
+      { id: 'ex-s1', verb: 'make', ans: 'making', rule: 'Drop silent "e" before adding -ing.' },
+      { id: 'ex-s2', verb: 'take', ans: 'taking', rule: 'Drop silent "e" before adding -ing.' },
+      { id: 'ex-s3', verb: 'sit', ans: 'sitting', rule: 'Double the last consonant "t" (CVC rule).' },
+      { id: 'ex-s4', verb: 'cycle', ans: 'cycling', rule: 'Drop silent "e" before adding -ing.' },
+      { id: 'ex-s5', verb: 'give', ans: 'giving', rule: 'Drop silent "e" before adding -ing.' },
+      { id: 'ex-s6', verb: 'have', ans: 'having', rule: 'Drop silent "e" before adding -ing.' },
+      { id: 'ex-s7', verb: 'run', ans: 'running', rule: 'Double the last consonant "n" (CVC rule).' },
+      { id: 'ex-s8', verb: 'write', ans: 'writing', rule: 'Drop silent "e" before adding -ing.' }
+    ];
+
+    const converterItems = [
+      { id: 'ex-c1', given: '1. I will eat', ans: 'I will be eating', hint: 'Add "be" and change eat → eating.' },
+      { id: 'ex-c2', given: '2. She will sing', ans: 'She will be singing', hint: 'Add "be" and change sing → singing.' },
+      { id: 'ex-c3', given: '3. They will swim', ans: 'They will be swimming', hint: 'Add "be" and double the m: swim → swimming.' },
+      { id: 'ex-c4', given: '4. He will write', ans: 'He will be writing', hint: 'Add "be" and drop silent e: write → writing.' },
+      { id: 'ex-c5', given: '5. We will dance', ans: 'We will be dancing', hint: 'Add "be" and drop silent e: dance → dancing.' }
+    ];
+
+    const practiceTabs = [
+      { id: 'A', label: '1. Ex A: Reena (9)' },
+      { id: 'B', label: '2. Ex B + Bonus (8)' },
+      { id: 'Spell', label: '3. -ing Lab (8)' },
+      { id: 'Conv', label: '4. Converter (5)' },
+      { id: 'Act', label: '5. Dream Saturday' }
+    ];
+
+    let activePracticeTab = 'A';
+
+    function norm(str) {
+      return str.trim().toLowerCase().replace(/\.+$/, '').replace(/\s+/g, ' ');
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practiceSubTabs').innerHTML = practiceTabs.map(t => `
+        <button onclick="selectPracticeTab('${t.id}')" class="px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition border-2
+          ${t.id === activePracticeTab ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">
+          ${t.label}
+        </button>
+      `).join('');
+    }
+
+    function selectPracticeTab(id) {
+      activePracticeTab = id;
+      renderPracticeTabs();
+      renderPracticeContent();
+      updateSectionScore();
+    }
+
+    function updateSectionScore() {
+      let ids = [];
+      if (activePracticeTab === 'A') ids = exABlanks.map(x => x.id);
+      else if (activePracticeTab === 'B') ids = exBItems.map(x => x.id);
+      else if (activePracticeTab === 'Spell') ids = spellingLabItems.map(x => x.id);
+      else if (activePracticeTab === 'Conv') ids = converterItems.map(x => x.id);
+      else ids = ['ex-act1'];
+
+      const solved = ids.filter(id => earnedStars.has(id)).length;
+      document.getElementById('sectionScoreText').textContent = `${solved} / ${ids.length}`;
+    }
+
+    function renderPracticeContent() {
+      const container = document.getElementById('practiceContainer');
+
+      if (activePracticeTab === 'A') {
+        container.innerHTML = `
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-2.5 font-display font-bold text-indigo-900">
+            Exercise A (Page 87) — Reena's Visit to Dada-Dadi's House (Fill in the Future Continuous form):
+          </div>
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 shadow-sm leading-loose text-sm sm:text-base font-semibold text-slate-800">
+            <p>
+              By this time tomorrow, I <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-lg font-extrabold border border-emerald-300">will be going</span> (go) to Dada Dadi's house. Dadi will
+              <input id="in-ex-a1" class="story-input" placeholder="(make)" /> (make) my favourite dishes. Dada will
+              <input id="in-ex-a2" class="story-input" placeholder="(take)" /> (take) out all the lovely, old story books for me. I will
+              <input id="in-ex-a3" class="story-input" placeholder="(sit)" /> (sit) on the swing and reading the books. In the evening, Dada will
+              <input id="in-ex-a4" class="story-input" placeholder="(go)" /> (go) for his walk. I will
+              <input id="in-ex-a5" class="story-input" placeholder="(cycle)" /> (cycle) with him. At the park, he will
+              <input id="in-ex-a6" class="story-input" placeholder="(meet)" /> (meet) his friends. I will
+              <input id="in-ex-a7" class="story-input" placeholder="(greet)" /> (greet) them with a 'namaste'. Then they will
+              <input id="in-ex-a8" class="story-input" placeholder="(give)" /> (give) me chocolates. I will
+              <input id="in-ex-a9" class="story-input" placeholder="(have)" /> (have) such a wonderful time with all of them!
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+              <button onclick="checkExA()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow">Check All 9 Blanks</button>
+              <button onclick="toggleEl('hint-exA')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">💡 Step-by-Step Hint</button>
+              <button onclick="toggleEl('ans-exA')" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs">👁 Show All Answers</button>
+            </div>
+            <p id="fb-exA" class="mt-2.5 text-sm font-extrabold min-h-[20px]"></p>
+            <div id="hint-exA" class="hidden mt-2 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              💡 Since <strong>will</strong> is already printed before each blank, type <strong>be + verb-ing</strong> (e.g., <em>be making</em>). Watch silent 'e' verbs (making, taking, cycling, giving, having) and double 't' in <em>sitting</em>!
+            </div>
+            <div id="ans-exA" class="hidden mt-2 text-xs font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-xl p-3">
+              ✅ 1. be making | 2. be taking | 3. be sitting | 4. be going | 5. be cycling | 6. be meeting | 7. be greeting | 8. be giving | 9. be having
+            </div>
+          </div>
+        `;
+      } else if (activePracticeTab === 'B') {
+        container.innerHTML = `
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-2.5 font-display font-bold text-indigo-900">
+            Exercise B (Page 87 Q1–Q3 + Bonus Exam Practice Q4–Q8):
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${exBItems.map(item => {
+              const solved = earnedStars.has(item.id);
+              return `
+                <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                      <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${item.bonus ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700'}">
+                        ${item.bonus ? 'Bonus Exam Practice' : 'Page 87 Textbook'}
+                      </span>
+                      ${solved ? '<span class="text-xs font-extrabold text-emerald-600">⭐ Solved</span>' : ''}
+                    </div>
+                    <p class="font-bold text-slate-800 text-sm mb-2">${item.prompt}</p>
+                    <div class="flex gap-2 mb-2">
+                      <input id="in-${item.id}" type="text" placeholder="will be ..." class="flex-1 px-3 py-1.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+                      <button onclick="checkSimpleItem('${item.id}', '${item.ans}', 'B')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs">Check</button>
+                    </div>
+                  </div>
+                  <div>
+                    <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1"></p>
+                    <div class="flex gap-2">
+                      <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                      <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-sky-800 bg-sky-100 px-2.5 py-1 rounded-lg">👁 Answer</button>
+                    </div>
+                    <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                    <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-lg p-2">✅ ${item.ans}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (activePracticeTab === 'Spell') {
+        container.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 font-display font-bold text-amber-900">
+            ✨ Section 3: Interactive -ing Spelling Lab (Type the -ing form for each verb!)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            ${spellingLabItems.map(item => {
+              const solved = earnedStars.has(item.id);
+              return `
+                <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm text-center">
+                  <p class="font-display font-bold text-xl text-indigo-800 mb-2">${item.verb}</p>
+                  <input id="in-${item.id}" type="text" placeholder="...ing" class="w-full px-3 py-1.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm text-center mb-2" />
+                  <button onclick="checkSpelling('${item.id}')" class="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs mb-1.5">Check</button>
+                  <p id="fb-${item.id}" class="text-[11px] font-extrabold min-h-[28px]"></p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (activePracticeTab === 'Conv') {
+        container.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2.5 font-display font-bold text-emerald-900">
+            🔄 Section 4: Simple Future → Future Continuous Converter (5 Questions)
+          </div>
+          ${converterItems.map(item => {
+            const solved = earnedStars.has(item.id);
+            return `
+              <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                  <p class="font-bold text-slate-800 text-sm sm:text-base">${item.given} <span class="text-indigo-500 font-extrabold">→</span></p>
+                  ${solved ? '<span class="text-xs font-extrabold text-emerald-600">⭐ Solved</span>' : ''}
+                </div>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <input id="in-${item.id}" type="text" placeholder="Type Future Continuous sentence..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+                  <button onclick="checkSimpleItem('${item.id}', '${item.ans}', 'Conv')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm">Check</button>
+                </div>
+                <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1"></p>
+                <div class="flex gap-2">
+                  <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                  <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-sky-800 bg-sky-100 px-2.5 py-1 rounded-lg">👁 Answer</button>
+                </div>
+                <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-lg p-2">✅ ${item.ans}</p>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else {
+        const ideaChips = ['playing', 'painting', 'eating', 'visiting', 'reading', 'cycling', 'baking', 'watching'];
+        container.innerHTML = `
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+            <h3 class="font-display font-bold text-lg text-amber-900">🌈 Activity Corner: My Dream Saturday Paragraph Builder</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">
+              Write 4–5 sentences (one per line) about what you <strong>will be doing</strong> this Saturday! Tap any verb chip to insert an idea:
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              ${ideaChips.map(v => `<button onclick="insertDreamVerb('${v}')" class="px-3 py-1 rounded-full bg-white hover:bg-indigo-50 border border-amber-300 text-indigo-700 font-bold text-xs shadow-sm">+ will be ${v}</button>`).join('')}
+            </div>
+          </div>
+          <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm">
+            <textarea id="dreamSaturdayText" rows="6" placeholder="Example:&#10;At 9 am, I will be eating yummy pancakes.&#10;At 11 am, I will be painting a picture.&#10;In the afternoon, I will be visiting my cousins.&#10;In the evening, I will be playing in the park." class="w-full p-3.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm leading-relaxed"></textarea>
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+              <button onclick="checkDreamParagraph()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow">✅ Check My Sentences</button>
+            </div>
+            <div id="dreamFeedback" class="mt-3 text-sm font-bold"></div>
+          </div>
+        `;
+      }
+    }
+
+    function toggleEl(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    function checkExA() {
+      let ok = 0;
+      exABlanks.forEach(b => {
+        const input = document.getElementById(`in-${b.id}`);
+        if (b.ans.includes(norm(input.value))) {
+          input.classList.remove('wrong'); input.classList.add('correct');
+          ok++; awardStar(b.id);
+        } else {
+          input.classList.remove('correct'); input.classList.add('wrong');
+        }
+      });
+      const fb = document.getElementById('fb-exA');
+      if (ok === exABlanks.length) {
+        fb.className = 'mt-2.5 text-sm font-extrabold text-emerald-600';
+        fb.textContent = '🎉 Awesome! All 9 blanks in Reena\'s story are 100% correct! ⭐';
+      } else {
+        fb.className = 'mt-2.5 text-sm font-extrabold text-amber-700';
+        fb.textContent = `You got ${ok} of 9 right! Check the red boxes or tap 💡 Step-by-Step Hint.`;
+      }
+    }
+
+    function checkSimpleItem(id, correctAns) {
+      const val = norm(document.getElementById(`in-${id}`).value);
+      const fb = document.getElementById(`fb-${id}`);
+      if (val === norm(correctAns)) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1';
+        fb.textContent = '🎉 Spot on! Star earned! ⭐';
+        awardStar(id);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1';
+        fb.textContent = 'Remember: will be + verb-ing! Tap 💡 Hint.';
+      }
+    }
+
+    function checkSpelling(id) {
+      const item = spellingLabItems.find(x => x.id === id);
+      const val = norm(document.getElementById(`in-${id}`).value);
+      const fb = document.getElementById(`fb-${id}`);
+      if (val === item.ans) {
+        fb.className = 'text-[11px] font-extrabold text-emerald-600';
+        fb.textContent = `✅ ${item.rule}`;
+        awardStar(id);
+      } else {
+        fb.className = 'text-[11px] font-extrabold text-rose-600';
+        fb.textContent = `💡 Hint: ${item.rule}`;
+      }
+    }
+
+    function insertDreamVerb(verb) {
+      const ta = document.getElementById('dreamSaturdayText');
+      const prefix = ta.value.trim().length > 0 ? '\n' : '';
+      ta.value += `${prefix}I will be ${verb} ...`;
+      ta.focus();
+    }
+
+    function checkDreamParagraph() {
+      const raw = document.getElementById('dreamSaturdayText').value.trim();
+      const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const fb = document.getElementById('dreamFeedback');
+      if (lines.length === 0) {
+        fb.className = 'mt-3 text-sm font-bold text-rose-600';
+        fb.textContent = 'Write at least 4 sentences (one per line) using "will be + -ing"!';
+        return;
+      }
+      let validCount = 0;
+      const results = lines.map((line, idx) => {
+        const ok = /\bwill\s+be\s+[a-z]+ing\b/i.test(line);
+        if (ok) validCount++;
+        return `<div class="${ok ? 'text-emerald-700' : 'text-rose-600'}">${ok ? '✅' : '❌'} Line ${idx + 1}: ${ok ? 'Great Future Continuous!' : 'Make sure to include "will be + verb-ing"!'}</div>`;
+      }).join('');
+
+      fb.innerHTML = results + `<p class="mt-2 ${validCount >= 4 ? 'text-emerald-700' : 'text-amber-700'} font-extrabold">${validCount >= 4 ? '🎉 Fantastic Dream Saturday paragraph! Star earned! ⭐' : `You have ${validCount} valid Future Continuous sentence(s). Try writing at least 4!`}</p>`;
+      if (validCount >= 4) awardStar('ex-act1');
+    }
+
+    // =========================================================================
+    // TAB 3: NOTEBOOK TOGGLES
+    // =========================================================================
+    function toggleNotebookFont() {
+      isHandwritingFont = !isHandwritingFont;
+      const sheet = document.getElementById('notebookSheet');
+      const btn = document.getElementById('btnFontToggle');
+      if (isHandwritingFont) {
+        sheet.classList.add('notebook-hand-mode');
+        sheet.classList.remove('notebook-clean-mode');
+        btn.textContent = '✍️ Handwriting Font';
+      } else {
+        sheet.classList.remove('notebook-hand-mode');
+        sheet.classList.add('notebook-clean-mode');
+        btn.textContent = '🔤 Clean Print Font';
+      }
+    }
+
+    function toggleAnswerKey() {
+      const box = document.getElementById('answerKeyBox');
+      const btn = document.getElementById('btnToggleKey');
+      box.classList.toggle('hidden');
+      btn.textContent = box.classList.contains('hidden') ? '👁 Show Answer Key' : '👁 Hide Answer Key Before Printing';
+    }
+
+    // =========================================================================
+    // CONFETTI ANIMATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const colors = ['#4F46E5', '#0EA5E9', '#10B981', '#F59E0B', '#EC4899'];
+      for (let i = 0; i < 55; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 50,
+          w: 7 + Math.random() * 4,
+          h: 8 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 3.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 9
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else confettiAnimId = null;
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('resize', resizeConfetti);
+    window.onload = function () {
+      resizeConfetti();
+      loadProgress();
+      loadScene(0, false);
+      renderPracticeTabs();
+      renderPracticeContent();
+      updateSectionScore();
+    };
+  </script>
+</body>
+</html>
