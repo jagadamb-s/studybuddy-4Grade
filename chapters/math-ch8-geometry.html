@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 8: Geometry — Grade 4 Maths | StudyBuddy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-Friendly Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', system-ui, sans-serif;
+      --font-body: 'Nunito', system-ui, sans-serif;
+      --font-hand: 'Patrick Hand', cursive, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 50%, #fefce8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-hand {
+      font-family: var(--font-hand);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(10px); }
+      70% { transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes mascotTalk {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.45); }
+    }
+
+    .anim-pop {
+      opacity: 0;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-slide {
+      opacity: 0;
+      animation: slideUp 0.4s ease-out forwards;
+    }
+
+    .anim-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .anim-shake {
+      animation: shake 0.36s ease-in-out;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    .mascot-talking .owl-beak {
+      transform-origin: center;
+      animation: mascotTalk 0.28s infinite;
+    }
+
+    /* Ruled Notebook Paper */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+      background-size: 100% 32px;
+      border-left: 5px solid #e11d48;
+    }
+
+    .highlight-yellow {
+      background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .highlight-teal {
+      background: linear-gradient(120deg, #99f6e4 0%, #99f6e4 100%);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Clean A4 Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      #tab-notebook {
+        display: flex !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .notebook-paper {
+        background-image: none !important;
+        box-shadow: none !important;
+        border-left: 3px solid #e11d48 !important;
+        padding: 10px 14px !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main App Shell -->
+  <div id="mainCard" class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-indigo-200 overflow-hidden flex flex-col">
+
+    <!-- ==================== HEADER & 3-TAB NAVIGATION ==================== -->
+    <header class="no-print bg-gradient-to-r from-indigo-700 via-teal-700 to-emerald-600 text-white px-4 py-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-display font-bold transition shrink-0">
+            ← Back to Hub
+          </a>
+          <div>
+            <span class="inline-block text-[11px] uppercase tracking-wider font-extrabold bg-amber-400/25 text-amber-200 px-2.5 py-0.5 rounded-full border border-amber-300/30 mb-0.5">
+              Grade 4 • Maths • Ch 8
+            </span>
+            <h1 class="text-base sm:text-2xl font-bold tracking-wide leading-tight">
+              Chapter 8: Geometry
+            </h1>
+          </div>
+        </div>
+
+        <!-- Live Star Counter -->
+        <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">⭐</span>
+            <span id="starCount" class="font-display font-bold text-xl">0</span>
+          </div>
+          <div class="text-xs font-extrabold text-teal-100 leading-tight">
+            <div>Stars Earned</div>
+            <div id="totalSolvedHeader" class="text-amber-200">0 Solved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Big Kid-Friendly Tabs -->
+      <nav class="mt-4 flex flex-wrap gap-2">
+        <button id="nav-video" onclick="switchMainTab('video')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md">
+          🎬 Watch Video Lesson
+        </button>
+        <button id="nav-practice" onclick="switchMainTab('practice')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          ✏️ Practice ALL Exercises
+        </button>
+        <button id="nav-notebook" onclick="switchMainTab('notebook')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30">
+          📓 Topper's Notebook (Print)
+        </button>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: WATCH VIDEO LESSON (9 ANIMATED SCENES + CALM VOICEOVER)      -->
+    <!-- =================================================================== -->
+    <section id="tab-video" class="no-print flex flex-col">
+      <!-- Scene Progress Bar & Dots -->
+      <div class="bg-indigo-50/90 px-4 py-3 border-b border-indigo-100">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center justify-between text-xs font-extrabold text-indigo-800 mb-1.5">
+            <span id="sceneProgressLabel">Scene 1 of 9</span>
+            <span id="statusPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 hidden">🔊 Speaking calmly...</span>
+          </div>
+          <div class="w-full h-2 bg-indigo-200/70 rounded-full overflow-hidden mb-2.5">
+            <div id="videoProgressBar" class="h-full bg-gradient-to-r from-indigo-500 via-teal-500 to-amber-500 rounded-full transition-all duration-500" style="width: 11%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1" id="sceneDotsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Animated Stage -->
+      <div class="relative bg-gradient-to-b from-amber-50/40 via-white to-teal-50/40 min-h-[450px] flex flex-col justify-between p-4 sm:p-6">
+        <div id="sceneStage" class="flex-1 flex flex-col items-center justify-center w-full"></div>
+
+        <!-- Professor Hoot Mascot + Speech Bubble -->
+        <div class="mt-4 pt-3 border-t border-indigo-100 flex items-end gap-3 sm:gap-4">
+          <div id="mascotWrapper" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 anim-float">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md" aria-label="Professor Hoot Mascot">
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#4F46E5"/>
+              <ellipse cx="50" cy="66" rx="22" ry="23" fill="#E0E7FF"/>
+              <polygon points="22,30 30,14 40,26" fill="#3730A3"/>
+              <polygon points="78,30 70,14 60,26" fill="#3730A3"/>
+              <circle cx="37" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="63" cy="44" r="11" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+              <circle cx="38" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="62" cy="44" r="5" fill="#1E1B4B"/>
+              <circle cx="40" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="64" cy="42" r="2" fill="#FFFFFF"/>
+              <circle cx="37" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="63" cy="44" r="12" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+              <line x1="49" y1="44" x2="51" y2="44" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon class="owl-beak" points="45,52 55,52 50,61" fill="#F59E0B"/>
+              <polygon points="26,22 50,12 74,22 50,30" fill="#1E293B"/>
+              <line x1="70" y1="22" x2="76" y2="34" stroke="#FACC15" stroke-width="2.5"/>
+              <circle cx="76" cy="35" r="3" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div class="flex-1 bg-white border-2 border-indigo-200 rounded-2xl rounded-bl-sm p-3.5 sm:p-4 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-500 mb-1">
+              Professor Hoot 🦉 (Read Along):
+            </p>
+            <p id="narrationText" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Controls Bar -->
+      <footer class="bg-slate-900 text-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" onclick="prevScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            ← <span class="hidden sm:inline">Previous</span>
+          </button>
+          <button id="btnPlayPause" onclick="togglePlay()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-500 hover:from-teal-500 hover:to-emerald-600 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg active:scale-95 transition flex items-center gap-2">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button id="btnNext" onclick="nextScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm disabled:opacity-40">
+            <span class="hidden sm:inline">Next</span> →
+          </button>
+          <button onclick="replayScene()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 transition font-bold text-sm" title="Replay Scene">
+            ↺
+          </button>
+        </div>
+
+        <!-- Speed Selector + Voice Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700 text-xs font-bold">
+            <button id="spd-065" onclick="setSpeechSpeed(0.65)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">🐢 0.65x Slow</button>
+            <button id="spd-078" onclick="setSpeechSpeed(0.78)" class="px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white">🦉 0.78x Kid</button>
+            <button id="spd-095" onclick="setSpeechSpeed(0.95)" class="px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white">🚀 0.95x Normal</button>
+          </div>
+          <button id="btnVoice" onclick="toggleVoice()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">Voice ON</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: PRACTICE ALL EXERCISES (100% PAGES 110–127)                  -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="no-print hidden flex-col p-4 sm:p-6 bg-slate-50/70 min-h-[520px]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800">
+            ✏️ Practice ALL Exercises (Pages 110–127)
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Every single question from Warm Up, Exercises 8A–8G, Solids, Review Time &amp; Mental Maths!
+          </p>
+        </div>
+        <div class="bg-emerald-100 border-2 border-emerald-300 text-emerald-800 px-4 py-2 rounded-2xl font-display font-bold text-sm">
+          Section Progress: <span id="sectionScoreText">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- 7 Sub-Section Pills -->
+      <div class="flex flex-wrap gap-2 mb-5" id="practiceSubTabs"></div>
+
+      <!-- Active Exercise Questions -->
+      <div id="practiceContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TOPPER'S NOTEBOOK (PRINTABLE A4 REVISION SHEET)              -->
+    <!-- =================================================================== -->
+    <section id="tab-notebook" class="hidden flex-col p-4 sm:p-6 bg-amber-50/30">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800">
+            📓 Topper's Notebook — Chapter 8: Geometry
+          </h2>
+          <p class="text-sm text-slate-600 font-semibold">
+            Complete A4-ready revision sheet covering all definitions, formulas, 3D solids, and exam traps.
+          </p>
+        </div>
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow-md active:scale-95 transition flex items-center gap-2">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+
+      <!-- Ruled Notebook Paper -->
+      <div class="notebook-paper rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-800">
+        <div class="border-b-2 border-indigo-200 pb-3 flex flex-wrap justify-between items-end gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-500">Grade 4 Mathematics • C.P. Goenka International School • Pages 110–127</p>
+            <h3 class="text-2xl sm:text-3xl font-hand font-bold text-indigo-900">Chapter 8: Geometry — Complete Revision Sheet</h3>
+          </div>
+          <span class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full border border-amber-300">
+            100% Textbook Coverage
+          </span>
+        </div>
+
+        <!-- 1. Basic Geometrical Terms Table -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-800 mb-2">1. Basic Geometrical Terms</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-indigo-700 text-white font-display">
+                  <th class="p-2 border border-indigo-600">Term</th>
+                  <th class="p-2 border border-indigo-600">Symbol</th>
+                  <th class="p-2 border border-indigo-600">Endpoints</th>
+                  <th class="p-2 border border-indigo-600">Key Fact</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b"><td class="p-2 font-bold">Point</td><td class="p-2">• A</td><td class="p-2">None</td><td class="p-2">A dot showing exact position; no length, breadth, or thickness.</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2 font-bold">Line</td><td class="p-2">↔ AB</td><td class="p-2">0</td><td class="p-2">Extends endlessly in both directions; no fixed length (vertical, horizontal, slanting).</td></tr>
+                <tr class="border-b"><td class="p-2 font-bold">Ray</td><td class="p-2">→ AB</td><td class="p-2">1</td><td class="p-2">Starts at 1 endpoint, goes endlessly one way. <strong>Ray AB ≠ Ray BA!</strong></td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2 font-bold">Line Segment</td><td class="p-2">— AB</td><td class="p-2">2</td><td class="p-2">Part of a line with 2 fixed endpoints; has definite length; shortest distance.</td></tr>
+                <tr><td class="p-2 font-bold">Curved Line</td><td class="p-2">〰</td><td class="p-2">—</td><td class="p-2">Not straight; has a bend; drawn freehand.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Line Relationships & 3. Circle Anatomy -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-xs sm:text-sm font-semibold">
+            <h4 class="font-display font-bold text-base text-sky-800 mb-1.5">2. Line Relationships</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Intersecting Lines:</strong> Meet at a common <em>point of intersection</em> (e.g., scissors, crossroads).</li>
+              <li><strong>Perpendicular Lines:</strong> Horizontal line meets vertical line at a right angle (e.g., corner of a book).</li>
+              <li><strong>Parallel Lines:</strong> Never meet (e.g., railway tracks, opposite edges of a ruler).</li>
+            </ul>
+          </div>
+
+          <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 text-xs sm:text-sm font-semibold">
+            <h4 class="font-display font-bold text-base text-indigo-800 mb-1.5">3. Circle Anatomy &amp; Formulas</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Centre (O):</strong> Fixed point equidistant from all points on circle.</li>
+              <li><strong>Radius:</strong> Distance from centre to any point on circle.</li>
+              <li><strong>Chord:</strong> Line segment joining any two points on circle.</li>
+              <li><strong>Diameter:</strong> Longest chord; passes through centre. Divides circle into 2 equal <strong>semicircles</strong>.</li>
+              <li><strong>Circumference:</strong> Boundary (perimeter) of the circle.</li>
+              <li class="text-indigo-900 font-extrabold">Formulas: <span class="highlight-yellow">Diameter = 2 × Radius</span> &nbsp;|&nbsp; <span class="highlight-teal">Radius = Diameter ÷ 2</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Tangram & Tessellations + 5. Perimeter & Area -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-xs sm:text-sm font-semibold">
+            <h4 class="font-display font-bold text-base text-amber-800 mb-1.5">4. Tangram &amp; Tessellations</h4>
+            <p class="mb-1.5"><strong>Tangram (Wisdom Puzzle):</strong> Chinese puzzle with <strong>7 pieces</strong> — 2 large triangles, 1 medium triangle, 2 small triangles, 1 square, 1 parallelogram.</p>
+            <p><strong>Tessellations:</strong> Repeating shapes with <strong>no gaps and no overlapping</strong>. Triangles, squares, hexagons, plus-shapes YES; Circles &amp; Ovals NO.</p>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm font-semibold">
+            <h4 class="font-display font-bold text-base text-emerald-800 mb-1.5">5. Perimeter &amp; Area Formulas</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Perimeter (Outside Boundary):</strong> Sum of all sides.</li>
+              <li><strong>Rectangle:</strong> P = 2 × (l + b) &nbsp;|&nbsp; <strong>Square:</strong> P = 4 × side (Side = P ÷ 4).</li>
+              <li><strong>Area (Inside Surface):</strong> Count squares on squared paper: Full = 1, More-than-half = 1, Half ÷ 2, Ignore less-than-half.</li>
+              <li><strong>Standard Units:</strong> 1 cm² (book), 1 m² (playground), 1 km² (city).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 6. 3D Solids Master Table + Views of Solids -->
+        <div>
+          <h4 class="font-display font-bold text-lg text-indigo-800 mb-2">6. 3D Solids Master Table &amp; Views of Solids</h4>
+          <div class="overflow-x-auto mb-2">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white rounded-xl overflow-hidden border border-slate-300">
+              <thead>
+                <tr class="bg-teal-700 text-white font-display">
+                  <th class="p-2 border border-teal-600">Solid Shape</th>
+                  <th class="p-2 border border-teal-600">Flat Faces</th>
+                  <th class="p-2 border border-teal-600">Curved Faces</th>
+                  <th class="p-2 border border-teal-600">Total Faces</th>
+                  <th class="p-2 border border-teal-600">Edges</th>
+                  <th class="p-2 border border-teal-600">Vertices</th>
+                </tr>
+              </thead>
+              <tbody class="font-semibold">
+                <tr class="border-b"><td class="p-2 font-bold">Cube (all squares)</td><td class="p-2">6</td><td class="p-2">0</td><td class="p-2">6</td><td class="p-2">12</td><td class="p-2">8</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2 font-bold">Cuboid (opp. faces equal)</td><td class="p-2">6</td><td class="p-2">0</td><td class="p-2">6</td><td class="p-2">12</td><td class="p-2">8</td></tr>
+                <tr class="border-b"><td class="p-2 font-bold">Cone</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">2</td><td class="p-2">1 (curved)</td><td class="p-2">1</td></tr>
+                <tr class="border-b bg-slate-50"><td class="p-2 font-bold">Cylinder</td><td class="p-2">2</td><td class="p-2">1</td><td class="p-2">3</td><td class="p-2">2 (curved)</td><td class="p-2">0</td></tr>
+                <tr><td class="p-2 font-bold">Sphere</td><td class="p-2">0</td><td class="p-2">1</td><td class="p-2">1</td><td class="p-2">0</td><td class="p-2">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-teal-900">
+            <strong>3 Views of Solids:</strong> Top view = <strong>Plan view</strong> &nbsp;|&nbsp; Front view = <strong>Front elevation</strong> &nbsp;|&nbsp; Side view = <strong>Side elevation</strong>.
+          </p>
+        </div>
+
+        <!-- 7. Top 6 Exam Traps -->
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+          <h4 class="font-display font-bold text-base text-rose-700 mb-1.5">🚨 Top 6 Exam Traps to Avoid!</h4>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm font-bold text-rose-900">
+            <li><strong>Trap 1:</strong> <strong>Ray AB ≠ Ray BA</strong> (always start naming a ray from its endpoint!).</li>
+            <li><strong>Trap 2:</strong> Always start measuring from the <strong>0 cm</strong> mark on the ruler, NOT from 1 cm!</li>
+            <li><strong>Trap 3:</strong> The <strong>diameter</strong> is the longest chord of a circle (and equals 2 × radius).</li>
+            <li><strong>Trap 4:</strong> The perimeter of a circle is called its <strong>circumference</strong>.</li>
+            <li><strong>Trap 5:</strong> <strong>Perimeter</strong> = outside boundary (cm / m); <strong>Area</strong> = inside surface (sq cm / cm²).</li>
+            <li><strong>Trap 6:</strong> When drawing a circle of <strong>diameter 9 cm</strong>, set your compass to the <strong>radius = 4.5 cm</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'studybuddy_math_ch8_v1';
+    let currentSceneIndex = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let speechRate = 0.78;
+    let autoAdvanceTimer = null;
+    const earnedStars = new Set();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) arr.forEach(k => earnedStars.add(k));
+        }
+      } catch (e) {}
+      updateStarUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(earnedStars)));
+      } catch (e) {}
+    }
+
+    function awardStar(key) {
+      if (!earnedStars.has(key)) {
+        earnedStars.add(key);
+        saveProgress();
+        updateStarUI();
+        launchConfetti();
+      }
+    }
+
+    function updateStarUI() {
+      let stars = 0;
+      earnedStars.forEach(k => { stars += k.startsWith('scene-') ? 10 : 1; });
+      document.getElementById('starCount').textContent = stars;
+      const exSolved = Array.from(earnedStars).filter(k => k.startsWith('ex-')).length;
+      document.getElementById('totalSolvedHeader').textContent = `${exSolved} Solved`;
+      updateSectionScore();
+    }
+
+    function switchMainTab(tab) {
+      stopSpeech();
+      setPlayingState(false);
+      ['video', 'practice', 'notebook'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          sec.classList.add('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white text-indigo-700 shadow-md';
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('flex');
+          btn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-full font-display font-bold text-sm transition bg-white/20 text-white hover:bg-white/30';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: 9 ANIMATED VIDEO SCENES
+    // =========================================================================
+    const scenes = [
+      // SCENE 1
+      {
+        short: "Terms",
+        hasCheckpoint: true,
+        narration: "Welcome to Chapter 8: Geometry! Let's meet the 5 basic building blocks. A Point is a tiny dot with no length or size. A Line has two arrows and goes on endlessly—it can be vertical, horizontal, or slanting. A Ray has 1 endpoint and 1 arrow, and remember: Ray AB is NOT equal to Ray BA! A Line Segment has 2 fixed endpoints and a definite length. And a Curved Line has a bend! Try the checkpoint below!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              📐 Scene 1: Basic Geometrical Terms
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3 text-xs font-bold anim-pop delay-1">
+              <div class="bg-white border-2 border-indigo-200 rounded-xl p-2">
+                <svg viewBox="0 0 80 34" class="w-full h-8"><circle cx="40" cy="17" r="4.5" fill="#4F46E5"/><text x="48" y="21" font-size="11" font-weight="bold">A</text></svg>
+                <p class="text-indigo-700">Point</p><p class="text-[10px] text-slate-500">Exact dot</p>
+              </div>
+              <div class="bg-white border-2 border-sky-200 rounded-xl p-2">
+                <svg viewBox="0 0 80 34" class="w-full h-8"><line x1="10" y1="17" x2="70" y2="17" stroke="#0284C7" stroke-width="2.5"/><polygon points="6,17 14,12 14,22" fill="#0284C7"/><polygon points="74,17 66,12 66,22" fill="#0284C7"/></svg>
+                <p class="text-sky-700">Line</p><p class="text-[10px] text-slate-500">0 endpoints</p>
+              </div>
+              <div class="bg-white border-2 border-amber-200 rounded-xl p-2">
+                <svg viewBox="0 0 80 34" class="w-full h-8"><circle cx="14" cy="17" r="3.5" fill="#D97706"/><line x1="14" y1="17" x2="68" y2="17" stroke="#D97706" stroke-width="2.5"/><polygon points="74,17 65,12 65,22" fill="#D97706"/></svg>
+                <p class="text-amber-700">Ray</p><p class="text-[10px] text-slate-500">1 endpoint</p>
+              </div>
+              <div class="bg-white border-2 border-emerald-200 rounded-xl p-2">
+                <svg viewBox="0 0 80 34" class="w-full h-8"><circle cx="14" cy="17" r="3.5" fill="#059669"/><line x1="14" y1="17" x2="66" y2="17" stroke="#059669" stroke-width="2.5"/><circle cx="66" cy="17" r="3.5" fill="#059669"/></svg>
+                <p class="text-emerald-700">Line Segment</p><p class="text-[10px] text-slate-500">2 endpoints</p>
+              </div>
+              <div class="bg-white border-2 border-rose-200 rounded-xl p-2 col-span-2 sm:col-span-1">
+                <svg viewBox="0 0 80 34" class="w-full h-8"><path d="M10,22 Q28,4 42,18 T72,14" fill="none" stroke="#E11D48" stroke-width="2.5"/></svg>
+                <p class="text-rose-700">Curved Line</p><p class="text-[10px] text-slate-500">Has a bend</p>
+              </div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): Which one has <strong>exactly ONE endpoint</strong>?</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(0, false, this, 'A Line has 0 endpoints!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Line</button>
+                <button onclick="checkScene(0, true, this, 'Yes! A Ray has 1 endpoint and goes endlessly one way! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Ray</button>
+                <button onclick="checkScene(0, false, this, 'A Line Segment has 2 fixed endpoints!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">Line Segment</button>
+              </div>
+              <p id="scene-fb-0" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 2
+      {
+        short: "Lines",
+        hasCheckpoint: false,
+        narration: "Look at how lines interact! Intersecting lines cross at a point of intersection. Perpendicular lines happen when a horizontal line meets a vertical line at a neat right angle. Parallel lines never meet, just like railway tracks! And when measuring with a ruler, always place one end at the 0 mark—never at 1!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              📏 Scene 2: Line Relationships &amp; Using a Ruler
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 text-xs font-bold anim-pop delay-1">
+              <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3">
+                <svg viewBox="0 0 120 65" class="w-28 h-16 mx-auto"><line x1="20" y1="12" x2="100" y2="52" stroke="#E11D48" stroke-width="3"/><line x1="20" y1="52" x2="100" y2="12" stroke="#4F46E5" stroke-width="3"/><circle cx="60" cy="32" r="4" fill="#F59E0B"/></svg>
+                <p class="text-rose-800 font-display text-sm">Intersecting Lines</p><p class="text-slate-600">Meet at a point</p>
+              </div>
+              <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3">
+                <svg viewBox="0 0 120 65" class="w-28 h-16 mx-auto"><line x1="20" y1="32" x2="100" y2="32" stroke="#4F46E5" stroke-width="3"/><line x1="60" y1="8" x2="60" y2="58" stroke="#0D9488" stroke-width="3"/><rect x="60" y="22" width="10" height="10" fill="none" stroke="#F59E0B" stroke-width="2"/></svg>
+                <p class="text-indigo-800 font-display text-sm">Perpendicular Lines</p><p class="text-slate-600">Horizontal meets vertical</p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                <svg viewBox="0 0 120 65" class="w-28 h-16 mx-auto"><line x1="15" y1="22" x2="105" y2="22" stroke="#059669" stroke-width="3"/><line x1="15" y1="44" x2="105" y2="44" stroke="#059669" stroke-width="3"/></svg>
+                <p class="text-emerald-800 font-display text-sm">Parallel Lines</p><p class="text-slate-600">Never meet (railway tracks)</p>
+              </div>
+            </div>
+            <div class="bg-amber-100 border border-amber-300 rounded-xl px-4 py-2 inline-block text-xs sm:text-sm font-extrabold text-amber-900 anim-slide delay-2">
+              📏 Ruler Rule: Always start at <strong>0 cm</strong>!
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 3
+      {
+        short: "Circles",
+        hasCheckpoint: true,
+        narration: "Meet Circle O! Point O is the Centre. OQ is a Radius—the distance from the centre to the edge. The outer boundary is the Circumference, which is the perimeter of the circle! MN is a Chord joining two points. PR is the Diameter—the longest chord, passing right through the centre and splitting the circle into two Semicircles! Remember: Diameter equals 2 times Radius, and Radius equals Diameter divided by 2!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              ⭕ Scene 3: Circle Anatomy &amp; Formulas
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center mb-3">
+              <div class="bg-white border-2 border-indigo-200 rounded-2xl p-2 anim-pop delay-1">
+                <svg viewBox="0 0 220 175" class="w-48 h-36 mx-auto">
+                  <circle cx="110" cy="88" r="68" fill="#EEF2FF" stroke="#4F46E5" stroke-width="3"/>
+                  <!-- Diameter PR -->
+                  <line x1="42" y1="88" x2="178" y2="88" stroke="#E11D48" stroke-width="2.5"/>
+                  <text x="28" y="92" font-size="11" font-weight="bold" fill="#E11D48">P</text>
+                  <text x="183" y="92" font-size="11" font-weight="bold" fill="#E11D48">R</text>
+                  <!-- Radius OQ -->
+                  <line x1="110" y1="88" x2="70" y2="142" stroke="#059669" stroke-width="2.5"/>
+                  <text x="58" y="154" font-size="11" font-weight="bold" fill="#059669">Q</text>
+                  <!-- Chord MN -->
+                  <line x1="65" y1="36" x2="168" y2="54" stroke="#D97706" stroke-width="2.5"/>
+                  <text x="54" y="34" font-size="11" font-weight="bold" fill="#D97706">M</text>
+                  <text x="172" y="54" font-size="11" font-weight="bold" fill="#D97706">N</text>
+                  <!-- Centre O -->
+                  <circle cx="110" cy="88" r="4" fill="#1E293B"/>
+                  <text x="114" y="82" font-size="11" font-weight="bold" fill="#1E293B">O</text>
+                </svg>
+              </div>
+              <div class="space-y-2 text-left text-xs sm:text-sm font-bold anim-slide delay-2">
+                <div class="bg-indigo-600 text-white rounded-xl p-2.5 text-center font-display">Diameter = 2 × Radius</div>
+                <div class="bg-emerald-600 text-white rounded-xl p-2.5 text-center font-display">Radius = Diameter ÷ 2</div>
+                <p class="text-slate-700">• <strong class="text-rose-600">PR</strong> = Diameter (Longest chord!)<br/>• <strong class="text-emerald-600">OQ</strong> = Radius &nbsp;|&nbsp; <strong class="text-amber-600">MN</strong> = Chord</p>
+              </div>
+            </div>
+            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): If the <strong>diameter is 24 cm</strong>, what is the <strong>radius</strong>?</p>
+              <div class="flex justify-center gap-2.5">
+                <button onclick="checkScene(2, true, this, 'Spot on! Radius = 24 ÷ 2 = 12 cm! (+10 ⭐)')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-display font-bold">12 cm</button>
+                <button onclick="checkScene(2, false, this, 'Divide the diameter by 2, do not multiply!')" class="px-5 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-display font-bold">48 cm</button>
+              </div>
+              <p id="scene-fb-2" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 4
+      {
+        short: "Tangram",
+        hasCheckpoint: true,
+        narration: "A Tangram is a famous Chinese Wisdom Puzzle made of 7 pieces: 2 large triangles, 1 medium triangle, 2 small triangles, 1 square, and 1 parallelogram! And Tessellations are repeating tile patterns with NO gaps and NO overlapping. Triangles, squares, and hexagons tessellate—but circles and ovals leave gaps, so they do NOT tessellate! Try the checkpoint!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              🧩 Scene 4: Tangram (7 Pieces) &amp; Tessellations
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div class="bg-white border-2 border-amber-200 rounded-2xl p-3 anim-pop delay-1">
+                <p class="font-display font-bold text-amber-800 text-sm mb-1">7-Piece Tangram</p>
+                <svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto border-2 border-slate-800">
+                  <polygon points="0,0 100,0 50,50" fill="#F87171" stroke="#1E293B" stroke-width="1.5"/>
+                  <polygon points="0,0 50,50 0,100" fill="#60A5FA" stroke="#1E293B" stroke-width="1.5"/>
+                  <polygon points="100,0 100,50 75,25" fill="#FBBF24" stroke="#1E293B" stroke-width="1.5"/>
+                  <polygon points="50,50 75,25 100,50 75,75" fill="#34D399" stroke="#1E293B" stroke-width="1.5"/>
+                  <polygon points="50,50 75,75 25,75" fill="#A78BFA" stroke="#1E293B" stroke-width="1.5"/>
+                  <polygon points="0,100 25,75 75,75 50,100" fill="#FB923C" stroke="#1E293B" stroke-width="1.5"/>
+                  <polygon points="50,100 100,50 100,100" fill="#38BDF8" stroke="#1E293B" stroke-width="1.5"/>
+                </svg>
+                <p class="text-[11px] font-bold text-slate-600 mt-1">2 large △, 1 med △, 2 small △, 1 □, 1 ▱</p>
+              </div>
+              <div class="bg-white border-2 border-teal-200 rounded-2xl p-3 flex flex-col justify-center anim-pop delay-2">
+                <p class="font-display font-bold text-teal-800 text-sm mb-1">Tessellations</p>
+                <p class="text-xs font-bold text-slate-700">No gaps + No overlapping!</p>
+                <p class="text-xs font-extrabold text-emerald-700 mt-2">✅ YES: Triangles, Squares, Hexagons</p>
+                <p class="text-xs font-extrabold text-rose-600 mt-1">❌ NO: Circles &amp; Ovals (leave gaps!)</p>
+              </div>
+            </div>
+            <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): Which shape will <strong>NOT</strong> tessellate?</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(3, false, this, 'Hexagons fit together like a honeycomb with no gaps!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Hexagon</button>
+                <button onclick="checkScene(3, true, this, 'Correct! Ovals and circles leave gaps between them! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Oval</button>
+                <button onclick="checkScene(3, false, this, 'Squares tile a floor with zero gaps!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-teal-300 font-bold">Square</button>
+              </div>
+              <p id="scene-fb-3" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 5
+      {
+        short: "Perimeter",
+        hasCheckpoint: true,
+        narration: "Perimeter is the total length of the outside boundary of any figure—just add all the sides! For a Rectangle, use 2 times (length plus breadth). For example, Arun's 4 m by 3 m chart paper needs 2 times (4 + 3) = 14 m of tape! For a Square, Perimeter equals 4 times side, and to find the side from perimeter, divide by 4! Try the checkpoint!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              🔲 Scene 5: Perimeter (Outside Boundary)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-xs sm:text-sm font-bold">
+              <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 anim-pop delay-1">
+                <p class="font-display text-indigo-800 text-base">Rectangle</p>
+                <p class="bg-white rounded-lg py-1 my-1 text-indigo-700 font-extrabold">P = 2 × (l + b)</p>
+                <p class="text-xs text-slate-600">Arun's chart (4 m × 3 m): 2 × (4+3) = <strong>14 m</strong></p>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 anim-pop delay-2">
+                <p class="font-display text-emerald-800 text-base">Square</p>
+                <p class="bg-white rounded-lg py-1 my-1 text-emerald-700 font-extrabold">P = 4 × side &nbsp;|&nbsp; side = P ÷ 4</p>
+                <p class="text-xs text-slate-600">Side 6 cm → 4 × 6 = <strong>24 cm</strong></p>
+              </div>
+            </div>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): Find the perimeter of a rectangle with <strong>l = 7 cm</strong> and <strong>b = 4 cm</strong>:</p>
+              <div class="flex justify-center gap-2.5">
+                <button onclick="checkScene(4, false, this, '2 × (7 + 4) = 2 × 11!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">20 cm</button>
+                <button onclick="checkScene(4, true, this, 'Awesome! 2 × (7 + 4) = 2 × 11 = 22 cm! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">22 cm</button>
+                <button onclick="checkScene(4, false, this, '28 is 7 × 4 (area), not perimeter!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-bold">28 cm</button>
+              </div>
+              <p id="scene-fb-4" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 6
+      {
+        short: "Area",
+        hasCheckpoint: true,
+        narration: "Area is the amount of surface enclosed INSIDE a figure! On squared paper, follow these rules: count each full square as 1, count each more-than-half square as 1, divide the number of half squares by 2, and ignore less-than-half squares! Standard units of area are 1 cm² for a book, 1 m² for a playground, and 1 km² for a city! Try the checkpoint!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              🟩 Scene 6: Area on Squared Paper
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 text-left text-xs font-bold">
+              <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 anim-pop delay-1">
+                <p class="font-display text-emerald-800 text-sm mb-1">Counting Rules:</p>
+                <p>• Full square = <strong>1</strong><br/>• More-than-half = <strong>1</strong><br/>• Half squares → <strong>divide by 2</strong><br/>• Less-than-half → <strong>ignore!</strong></p>
+              </div>
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 anim-pop delay-2">
+                <p class="font-display text-sky-800 text-sm mb-1">Standard Units of Area:</p>
+                <p>• <strong>1 cm²</strong> (sq cm): Book cover, desk<br/>• <strong>1 m²</strong> (sq m): Room floor, playground<br/>• <strong>1 km²</strong> (sq km): City or state</p>
+              </div>
+            </div>
+            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3 anim-slide delay-3">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): A shape covers <strong>4 full squares</strong> and <strong>8 half squares</strong>. What is its area?</p>
+              <div class="flex justify-center gap-2.5">
+                <button onclick="checkScene(5, true, this, 'Yes! 4 + (8 ÷ 2) = 4 + 4 = 8 sq units! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">8 sq units</button>
+                <button onclick="checkScene(5, false, this, 'Remember to divide the 8 half squares by 2!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-indigo-300 font-bold">12 sq units</button>
+              </div>
+              <p id="scene-fb-5" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 7
+      {
+        short: "Solids",
+        hasCheckpoint: true,
+        narration: "Now let's explore 3D Solid Shapes! A Cube and a Cuboid both have 6 flat faces, 12 edges, and 8 vertices—a cube's faces are all squares! A Cone has 2 faces (1 flat, 1 curved), 1 curved edge, and 1 vertex. A Cylinder has 3 faces (2 flat, 1 curved), 2 curved edges, and 0 vertices. A Sphere has 1 curved face, 0 edges, and 0 vertices! Try the checkpoint!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-2 anim-pop">
+              🧊 Scene 7: 3D Solid Shapes (Faces, Edges, Vertices)
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3 text-[11px] font-bold anim-pop delay-1">
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-2"><div class="text-2xl">🧊</div><strong class="text-amber-800">Cube</strong><br/>6F • 12E • 8V</div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><div class="text-2xl">🧱</div><strong class="text-emerald-800">Cuboid</strong><br/>6F • 12E • 8V</div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-2"><div class="text-2xl">🍦</div><strong class="text-rose-800">Cone</strong><br/>2F • 1E • 1V</div>
+              <div class="bg-sky-50 border border-sky-200 rounded-xl p-2"><div class="text-2xl">🥫</div><strong class="text-sky-800">Cylinder</strong><br/>3F • 2E • 0V</div>
+              <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2 col-span-2 sm:col-span-1"><div class="text-2xl">⚽</div><strong class="text-indigo-800">Sphere</strong><br/>1F • 0E • 0V</div>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 anim-slide delay-2">
+              <p class="text-sm font-bold text-slate-800 mb-2">🎯 Checkpoint (+10 ⭐): Which 3D solid has <strong>3 faces (2 flat, 1 curved) and 0 vertices</strong>?</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="checkScene(6, false, this, 'A Cone has 2 faces and 1 vertex!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-bold">Cone</button>
+                <button onclick="checkScene(6, true, this, 'Spot on! A Cylinder has 2 flat faces, 1 curved face, 2 curved edges, and 0 vertices! (+10 ⭐)')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-bold">Cylinder</button>
+                <button onclick="checkScene(6, false, this, 'A Sphere has only 1 curved face!')" class="px-4 py-1.5 rounded-xl bg-white border-2 border-rose-300 font-bold">Sphere</button>
+              </div>
+              <p id="scene-fb-6" class="mt-1.5 text-xs sm:text-sm font-extrabold min-h-[18px]"></p>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 8
+      {
+        short: "Views",
+        hasCheckpoint: false,
+        narration: "A 3D solid looks different depending on where you stand! Looking from the top is called the Top View or Plan View. Looking from the front is the Front View or Front Elevation. Looking from the side is the Side View or Side Elevation. For example, a cone looks like a circle from the top, and a triangle from the side!",
+        render: () => `
+          <div class="w-full max-w-3xl text-center">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-indigo-800 mb-3 anim-pop">
+              👀 Scene 8: Different Views of Solids
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-xs font-bold anim-pop delay-1">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+                <p class="font-display text-sky-800 text-sm mb-1.5">Top View (Plan)</p>
+                <svg viewBox="0 0 90 50" class="w-24 h-12 mx-auto"><rect x="15" y="15" width="20" height="20" fill="#10B981" stroke="#065F46" stroke-width="2"/><rect x="35" y="15" width="20" height="20" fill="#10B981" stroke="#065F46" stroke-width="2"/><rect x="55" y="15" width="20" height="20" fill="#10B981" stroke="#065F46" stroke-width="2"/></svg>
+                <p class="text-slate-600 mt-1">Looking straight down</p>
+              </div>
+              <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3">
+                <p class="font-display text-indigo-800 text-sm mb-1.5">Front Elevation</p>
+                <svg viewBox="0 0 90 50" class="w-24 h-12 mx-auto"><rect x="35" y="5" width="20" height="20" fill="#6366F1" stroke="#312E81" stroke-width="2"/><rect x="35" y="25" width="20" height="20" fill="#6366F1" stroke="#312E81" stroke-width="2"/></svg>
+                <p class="text-slate-600 mt-1">Looking from the front</p>
+              </div>
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                <p class="font-display text-amber-800 text-sm mb-1.5">Side Elevation</p>
+                <svg viewBox="0 0 90 50" class="w-24 h-12 mx-auto"><rect x="35" y="5" width="20" height="20" fill="#F59E0B" stroke="#92400E" stroke-width="2"/><rect x="55" y="5" width="20" height="20" fill="#F59E0B" stroke="#92400E" stroke-width="2"/><rect x="15" y="25" width="20" height="20" fill="#F59E0B" stroke="#92400E" stroke-width="2"/><rect x="35" y="25" width="20" height="20" fill="#F59E0B" stroke="#92400E" stroke-width="2"/></svg>
+                <p class="text-slate-600 mt-1">Looking from the side</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SCENE 9
+      {
+        short: "Recap!",
+        hasCheckpoint: false,
+        narration: "Woohoo! You finished all 9 scenes of Chapter 8: Geometry! Remember the top exam traps: Ray AB is not Ray BA, always start your ruler at 0, Diameter is the longest chord, Circle perimeter is Circumference, and Perimeter is outside while Area is inside! Now jump into Practice ALL Exercises!",
+        render: () => `
+          <div class="w-full max-w-xl text-center py-4 anim-pop">
+            <div class="text-6xl mb-3">🏆📐⭐</div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-indigo-800 mb-2">
+              Geometry Champion!
+            </h2>
+            <p class="text-slate-600 font-bold mb-5">
+              You mastered all 9 scenes! Ready to conquer every exercise from Pages 110–127?
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="switchMainTab('practice')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-lg transition">
+                ✏️ Practice ALL Exercises →
+              </button>
+              <button onclick="switchMainTab('notebook')" class="px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold shadow-lg transition">
+                📓 Open Topper's Notebook
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // VIDEO PLAYER ENGINE
+    // =========================================================================
+    function renderSceneDots() {
+      const container = document.getElementById('sceneDotsContainer');
+      container.innerHTML = scenes.map((s, idx) => {
+        const active = idx === currentSceneIndex;
+        const done = idx < currentSceneIndex;
+        return `
+          <button onclick="loadScene(${idx}, isPlaying)" class="flex flex-col items-center group focus:outline-none">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-display font-bold text-xs transition-all
+              ${active ? 'bg-indigo-600 text-white scale-110 ring-4 ring-indigo-200' :
+                done ? 'bg-emerald-500 text-white' : 'bg-white text-slate-500 border-2 border-slate-200'}">
+              ${done ? '✓' : idx + 1}
+            </div>
+            <span class="hidden md:block text-[10px] font-extrabold mt-0.5 ${active ? 'text-indigo-800' : 'text-slate-500'}">${s.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadScene(idx, autoSpeak = false) {
+      clearTimeout(autoAdvanceTimer);
+      stopSpeech();
+      currentSceneIndex = idx;
+      const scene = scenes[idx];
+
+      document.getElementById('sceneProgressLabel').textContent = `Scene ${idx + 1} of ${scenes.length}`;
+      document.getElementById('videoProgressBar').style.width = `${Math.round(((idx + 1) / scenes.length) * 100)}%`;
+      document.getElementById('sceneStage').innerHTML = scene.render();
+      document.getElementById('narrationText').textContent = scene.narration;
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === scenes.length - 1;
+      renderSceneDots();
+
+      if (idx === scenes.length - 1) launchConfetti();
+      if (autoSpeak || isPlaying) narrateScene();
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('mascotWrapper').classList.remove('mascot-talking');
+    }
+
+    function setSpeechSpeed(rate) {
+      speechRate = rate;
+      ['065', '078', '095'].forEach(k => {
+        document.getElementById(`spd-${k}`).className = 'px-2.5 py-1 rounded-lg transition text-slate-300 hover:text-white';
+      });
+      const key = rate === 0.65 ? '065' : rate === 0.78 ? '078' : '095';
+      document.getElementById(`spd-${key}`).className = 'px-2.5 py-1 rounded-lg transition bg-indigo-600 text-white';
+      if (isPlaying) narrateScene();
+    }
+
+    function narrateScene() {
+      const scene = scenes[currentSceneIndex];
+      const mascot = document.getElementById('mascotWrapper');
+      const pill = document.getElementById('statusPill');
+
+      if (isPlaying) {
+        pill.classList.remove('hidden');
+        pill.textContent = scene.hasCheckpoint ? '⏸ Pauses for Checkpoint' : `🔊 Speaking (${speechRate}x)...`;
+      }
+
+      const onDone = () => {
+        mascot.classList.remove('mascot-talking');
+        if (!isPlaying) return;
+        if (scene.hasCheckpoint && !earnedStars.has(`scene-${currentSceneIndex}`)) {
+          pill.textContent = '👇 Tap your answer!';
+          return;
+        }
+        if (currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1300);
+        } else {
+          setPlayingState(false);
+        }
+      };
+
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(scene.narration);
+          u.rate = speechRate;
+          u.pitch = 1.03;
+          u.onstart = () => mascot.classList.add('mascot-talking');
+          u.onend = onDone;
+          u.onerror = onDone;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          autoAdvanceTimer = setTimeout(onDone, 6500);
+        }
+      } else {
+        autoAdvanceTimer = setTimeout(onDone, 6500);
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      document.getElementById('playIcon').textContent = isPlaying ? '⏸' : '▶';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play';
+      const pill = document.getElementById('statusPill');
+      if (isPlaying) pill.classList.remove('hidden');
+      else { pill.classList.add('hidden'); clearTimeout(autoAdvanceTimer); stopSpeech(); }
+    }
+
+    function togglePlay() { if (isPlaying) setPlayingState(false); else { setPlayingState(true); narrateScene(); } }
+    function prevScene() { if (currentSceneIndex > 0) loadScene(currentSceneIndex - 1, isPlaying); }
+    function nextScene() { if (currentSceneIndex < scenes.length - 1) loadScene(currentSceneIndex + 1, isPlaying); }
+    function replayScene() { loadScene(currentSceneIndex, true); }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
+      if (!voiceEnabled) stopSpeech();
+    }
+
+    function checkScene(sceneIdx, ok, btn, msg) {
+      const fb = document.getElementById(`scene-fb-${sceneIdx}`);
+      if (ok) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-emerald-700';
+        fb.textContent = msg;
+        awardStar(`scene-${sceneIdx}`);
+        if (isPlaying && currentSceneIndex < scenes.length - 1) {
+          autoAdvanceTimer = setTimeout(() => { if (isPlaying) loadScene(currentSceneIndex + 1, true); }, 1700);
+        }
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 380);
+        fb.className = 'mt-1.5 text-xs sm:text-sm font-extrabold text-rose-600';
+        fb.textContent = msg;
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: PRACTICE ALL EXERCISES (7 SECTIONS — 100% PAGES 110–127)
+    // =========================================================================
+    const practiceSections = {
+      warmup: {
+        label: '1. Warm Up (p.110)',
+        title: 'Warm Up (Page 110) — Shapes, Corners & Sides',
+        items: [
+          { id: 'ex-w1a', type: 'mcq', prompt: 'Q1a) Shape of the Television in the room picture:', options: ['Rectangle', 'Circle', 'Triangle', 'Square'], answer: 'Rectangle', hint: 'Opposite sides are equal!' },
+          { id: 'ex-w1b', type: 'mcq', prompt: 'Q1b) Shape of the Carpet:', options: ['Rectangle', 'Circle', 'Triangle', 'Square'], answer: 'Circle', hint: 'Round rug on the floor!' },
+          { id: 'ex-w1c', type: 'mcq', prompt: 'Q1c) Shape of the Centre table:', options: ['Rectangle', 'Circle', 'Triangle', 'Square'], answer: 'Rectangle', hint: 'Longer than it is wide.' },
+          { id: 'ex-w1d', type: 'mcq', prompt: 'Q1d) Shape of the Clock on the wall:', options: ['Rectangle', 'Circle', 'Triangle', 'Square'], answer: 'Circle', hint: 'Round wall clock.' },
+          { id: 'ex-w1e', type: 'mcq', prompt: 'Q1e) Shape of the Study table:', options: ['Rectangle', 'Circle', 'Triangle', 'Square'], answer: 'Rectangle', hint: '4 sides, opposite sides equal.' },
+          { id: 'ex-w1f', type: 'mcq', prompt: 'Q1f) Shape of the Pizza slice:', options: ['Rectangle', 'Circle', 'Triangle', 'Square'], answer: 'Triangle', hint: '3 sides and 3 corners!' },
+          { id: 'ex-w2', type: 'reveal', badge: 'Q2 (a–c)', prompt: 'Name the corners and sides of figures ABCD, XYZ, and MNOP:', answer: 'a) ABCD: Corners A, B, C, D | Sides AB, BC, CD, DA.   b) XYZ: Corners X, Y, Z | Sides XY, YZ, ZX.   c) MNOP: Corners M, N, O, P | Sides MN, NO, OP, PM.' },
+          { id: 'ex-w3', type: 'reveal', badge: 'Q3 (a–c)', prompt: 'Write clues to describe a) Square, b) Circle, c) Triangle:', answer: 'a) Square: 4 equal sides, 4 corners.   b) Circle: 1 curved line, 0 corners, 0 straight sides.   c) Triangle: 3 straight sides, 3 corners.' }
+        ]
+      },
+
+      ex8ab: {
+        label: '2. Ex 8A & 8B (p.112–114)',
+        title: 'Exercises 8A & 8B — Terms, Line Segments & Ruler',
+        items: [
+          { id: 'ex-8a1a', type: 'mcq', prompt: 'Ex 8A Q1a) Figure with endpoint C and arrow through D:', options: ['Line segment', 'Line', 'Point', 'Curved line', 'Ray'], answer: 'Ray', hint: '1 endpoint + 1 arrow = Ray!' },
+          { id: 'ex-8a1b', type: 'mcq', prompt: 'Ex 8A Q1b) A single dot labeled P:', options: ['Line segment', 'Line', 'Point', 'Curved line', 'Ray'], answer: 'Point', hint: 'A dot is a Point.' },
+          { id: 'ex-8a1c', type: 'mcq', prompt: 'Ex 8A Q1c) Straight segment with endpoints Q and P:', options: ['Line segment', 'Line', 'Point', 'Curved line', 'Ray'], answer: 'Line segment', hint: '2 fixed endpoints = Line segment.' },
+          { id: 'ex-8a1d', type: 'mcq', prompt: 'Ex 8A Q1d) Straight line with arrows on both ends M and N:', options: ['Line segment', 'Line', 'Point', 'Curved line', 'Ray'], answer: 'Line', hint: 'Arrows on both ends = Line.' },
+          { id: 'ex-8a1e', type: 'mcq', prompt: 'Ex 8A Q1e) Wavy line from A to B:', options: ['Line segment', 'Line', 'Point', 'Curved line', 'Ray'], answer: 'Curved line', hint: 'Has a bend = Curved line.' },
+          { id: 'ex-8a2', type: 'reveal', badge: 'Ex 8A Q2 (a–c)', prompt: 'Name all the line segments in: a) Pentagon PQRST, b) Arrow ABCDEFG, c) Pentagon ABCDE:', answer: 'a) PQ, QR, RS, ST, TP (5 segments)   |   b) AB, BC, CD, DE, EF, FG, GA (7 segments)   |   c) AB, BC, CD, DE, EA (5 segments).' },
+          { id: 'ex-8b-ruler', type: 'num', prompt: 'Ex 8B Virtual Ruler: A line segment starts at 0 cm and ends at 6 cm. What is its length (in cm)?', answers: ['6', '6cm', '6 cm'], display: '6 cm', hint: 'Read the mark where the segment ends (6 cm).' },
+          { id: 'ex-8b4', type: 'reveal', badge: 'Ex 8B Q4', prompt: 'Give real-life examples of Parallel, Intersecting, and Perpendicular lines:', answer: 'Parallel: railway tracks, opposite edges of a ruler/book.   Intersecting: open scissors, crossroads (X).   Perpendicular: corner of a book, window frame, letter L or T.' }
+        ]
+      },
+
+      ex8c: {
+        label: '3. Ex 8C: Circles (p.116)',
+        title: 'Exercise 8C (Page 116) — Circle O, Diameter & Radius',
+        items: [
+          { id: 'ex-8c1a', type: 'text', prompt: 'Q1a) In Circle O (diameter PQ, radius OR, chord ST): ______ is the centre of the circle.', answers: ['o', 'point o'], display: 'O', hint: 'The middle point is labeled O.' },
+          { id: 'ex-8c1b', type: 'text', prompt: 'Q1b) OR is the ______ of the circle.', answers: ['radius', 'a radius'], display: 'radius', hint: 'From centre O to point R on the circle.' },
+          { id: 'ex-8c1c', type: 'reveal', badge: 'Q1c', prompt: 'Points __, __, __, __ and __ lie on the circumference of Circle O:', answer: 'Points P, Q, R, S and T lie on the circumference.' },
+          { id: 'ex-8c1d', type: 'text', prompt: 'Q1d) ______ is the diameter of the circle.', answers: ['pq', 'qp'], display: 'PQ', hint: 'The chord passing right through centre O.' },
+          { id: 'ex-8c1e', type: 'text', prompt: 'Q1e) ST is a ______ of the circle.', answers: ['chord'], display: 'chord', hint: 'Joins two points on the circle without passing through O.' },
+          { id: 'ex-8c5a', type: 'num', prompt: 'Q5a) Find Diameter when Radius = 7 cm:', answers: ['14', '14cm', '14 cm'], display: '14 cm', hint: 'Diameter = 2 × 7 = 14 cm.' },
+          { id: 'ex-8c5b', type: 'num', prompt: 'Q5b) Find Diameter when Radius = 50 cm:', answers: ['100', '100cm', '100 cm'], display: '100 cm', hint: 'Diameter = 2 × 50 = 100 cm.' },
+          { id: 'ex-8c5c', type: 'num', prompt: 'Q5c) Find Diameter when Radius = 45 cm:', answers: ['90', '90cm', '90 cm'], display: '90 cm', hint: 'Diameter = 2 × 45 = 90 cm.' },
+          { id: 'ex-8c5d', type: 'num', prompt: 'Q5d) Find Diameter when Radius = 38 cm:', answers: ['76', '76cm', '76 cm'], display: '76 cm', hint: 'Diameter = 2 × 38 = 76 cm.' },
+          { id: 'ex-8c6a', type: 'num', prompt: 'Q6a) Find Radius when Diameter = 110 cm:', answers: ['55', '55cm', '55 cm'], display: '55 cm', hint: 'Radius = 110 ÷ 2 = 55 cm.' },
+          { id: 'ex-8c6b', type: 'num', prompt: 'Q6b) Find Radius when Diameter = 92 cm:', answers: ['46', '46cm', '46 cm'], display: '46 cm', hint: 'Radius = 92 ÷ 2 = 46 cm.' },
+          { id: 'ex-8c6c', type: 'num', prompt: 'Q6c) Find Radius when Diameter = 78 cm:', answers: ['39', '39cm', '39 cm'], display: '39 cm', hint: 'Radius = 78 ÷ 2 = 39 cm.' },
+          { id: 'ex-8c6d', type: 'num', prompt: 'Q6d) Find Radius when Diameter = 40 cm:', answers: ['20', '20cm', '20 cm'], display: '20 cm', hint: 'Radius = 40 ÷ 2 = 20 cm.' },
+          { id: 'ex-8c234', type: 'reveal', badge: 'Q2–Q4 Compass Checklist', prompt: 'Compass Drawing Tip for Q3 (Draw a circle of diameter 9 cm):', answer: 'Set your compass arms to the RADIUS = 9 ÷ 2 = 4.5 cm! Hold the compass from the top without touching the pencil.' }
+        ]
+      },
+
+      ex8d: {
+        label: '4. Ex 8D: Tessellations (p.118)',
+        title: 'Exercise 8D (Page 118) — Tessellations & Maths Zinger',
+        items: [
+          { id: 'ex-8d1a', type: 'mcq', prompt: 'Q1a) Repeating Triangles pattern — Is it a tessellation?', options: ['✓ Yes', '✗ No'], answer: '✓ Yes', hint: 'No gaps and no overlapping!' },
+          { id: 'ex-8d1b', type: 'mcq', prompt: 'Q1b) Repeating Hexagons pattern — Is it a tessellation?', options: ['✓ Yes', '✗ No'], answer: '✓ Yes', hint: 'Fits tightly like a honeycomb.' },
+          { id: 'ex-8d1c', type: 'mcq', prompt: 'Q1c) Interlocking puzzle tiles — Is it a tessellation?', options: ['✓ Yes', '✗ No'], answer: '✓ Yes', hint: 'Interlocks with zero gaps!' },
+          { id: 'ex-8d1d', type: 'mcq', prompt: 'Q1d) Rows of Circles — Is it a tessellation?', options: ['✓ Yes', '✗ No'], answer: '✗ No', hint: 'Circles always leave empty gaps in between.' },
+          { id: 'ex-8d2a', type: 'mcq', prompt: 'Q2a) Will a pointed pentagon / arrow tile tessellate?', options: ['Yes', 'No'], answer: 'Yes', hint: 'Pairing two flat-to-flat forms a hexagon that tiles without gaps!' },
+          { id: 'ex-8d2b', type: 'mcq', prompt: 'Q2b) Will a Parallelogram tessellate?', options: ['Yes', 'No'], answer: 'Yes', hint: 'Parallelograms fit together cleanly!' },
+          { id: 'ex-8d2c', type: 'mcq', prompt: 'Q2c) Will a Wavy ribbon tile tessellate?', options: ['Yes', 'No'], answer: 'Yes', hint: 'The matching waves interlock with no gaps.' },
+          { id: 'ex-8dz', type: 'text', prompt: 'Maths Zinger (p. 118): Which part of a circle can be referred to as its perimeter?', answers: ['circumference', 'the circumference'], display: 'Circumference', hint: 'Starts with C (the outer boundary of a circle).' }
+        ]
+      },
+
+      ex8ef: {
+        label: '5. Ex 8E & 8F: Perimeter (p.119–120)',
+        title: 'Exercises 8E & 8F — Perimeter of Shapes, Rectangles, Squares & Word Problems',
+        items: [
+          { id: 'ex-8e1a', type: 'num', prompt: 'Ex 8E Q1a) Perimeter of ABCD (sides 8 cm, 4 cm, 6 cm, 5 cm):', answers: ['23', '23cm', '23 cm'], display: '23 cm', hint: '8 + 4 + 6 + 5 = 23 cm.' },
+          { id: 'ex-8e1b', type: 'num', prompt: 'Ex 8E Q1b) Perimeter of Triangle XYZ (sides 13 cm, 12 cm, 11 cm):', answers: ['36', '36cm', '36 cm'], display: '36 cm', hint: '13 + 12 + 11 = 36 cm.' },
+          { id: 'ex-8e1c', type: 'num', prompt: 'Ex 8E Q1c) Perimeter of ABCD (sides 12 cm, 9 cm, 5 cm, 14 cm):', answers: ['40', '40cm', '40 cm'], display: '40 cm', hint: '12 + 9 + 5 + 14 = 40 cm.' },
+          { id: 'ex-8e2a', type: 'num', prompt: 'Ex 8E Q2a) Rectangle l = 5 cm, b = 3 cm → Perimeter:', answers: ['16', '16cm', '16 cm'], display: '16 cm', hint: '2 × (5 + 3) = 16 cm.' },
+          { id: 'ex-8e2b', type: 'num', prompt: 'Ex 8E Q2b) Rectangle l = 8 cm, b = 4 cm → Perimeter:', answers: ['24', '24cm', '24 cm'], display: '24 cm', hint: '2 × (8 + 4) = 24 cm.' },
+          { id: 'ex-8e2c', type: 'num', prompt: 'Ex 8E Q2c) Rectangle l = 9 cm, b = 4 cm → Perimeter:', answers: ['26', '26cm', '26 cm'], display: '26 cm', hint: '2 × (9 + 4) = 26 cm.' },
+          { id: 'ex-8e2d', type: 'num', prompt: 'Ex 8E Q2d) Rectangle l = 7 cm, b = 2 cm → Perimeter:', answers: ['18', '18cm', '18 cm'], display: '18 cm', hint: '2 × (7 + 2) = 18 cm.' },
+          { id: 'ex-8e2e', type: 'num', prompt: 'Ex 8E Q2e) Rectangle l = 10 cm, b = 6 cm → Perimeter:', answers: ['32', '32cm', '32 cm'], display: '32 cm', hint: '2 × (10 + 6) = 32 cm.' },
+          { id: 'ex-8e2f', type: 'num', prompt: 'Ex 8E Q2f) Rectangle l = 13 cm, b = 4 cm → Perimeter:', answers: ['34', '34cm', '34 cm'], display: '34 cm', hint: '2 × (13 + 4) = 34 cm.' },
+          { id: 'ex-8e3a', type: 'num', prompt: 'Ex 8E Q3a) Square side 4 cm → Perimeter:', answers: ['16', '16cm', '16 cm'], display: '16 cm', hint: '4 × 4 = 16 cm.' },
+          { id: 'ex-8e3b', type: 'num', prompt: 'Ex 8E Q3b) Square side 9 cm → Perimeter:', answers: ['36', '36cm', '36 cm'], display: '36 cm', hint: '4 × 9 = 36 cm.' },
+          { id: 'ex-8e3c', type: 'num', prompt: 'Ex 8E Q3c) Square side 3 cm → Perimeter:', answers: ['12', '12cm', '12 cm'], display: '12 cm', hint: '4 × 3 = 12 cm.' },
+          { id: 'ex-8e3d', type: 'num', prompt: 'Ex 8E Q3d) Square side 7 cm → Perimeter:', answers: ['28', '28cm', '28 cm'], display: '28 cm', hint: '4 × 7 = 28 cm.' },
+          { id: 'ex-8e3e', type: 'num', prompt: 'Ex 8E Q3e) Square side 5 cm → Perimeter:', answers: ['20', '20cm', '20 cm'], display: '20 cm', hint: '4 × 5 = 20 cm.' },
+          { id: 'ex-8e3f', type: 'num', prompt: 'Ex 8E Q3f) Square side 11 cm → Perimeter:', answers: ['44', '44cm', '44 cm'], display: '44 cm', hint: '4 × 11 = 44 cm.' },
+          { id: 'ex-8e4', type: 'num', prompt: 'Ex 8E Q4) Perimeter of a square is 64 cm. Find the length of its side:', answers: ['16', '16cm', '16 cm'], display: '16 cm', hint: 'Side = 64 ÷ 4 = 16 cm.' },
+          { id: 'ex-8e5', type: 'num', prompt: 'Ex 8E Q5) Rectangle l = 10 cm, b = 6 cm → Perimeter:', answers: ['32', '32cm', '32 cm'], display: '32 cm', hint: '2 × (10 + 6) = 32 cm.' },
+          { id: 'ex-8f1', type: 'num', prompt: 'Ex 8F Q1) Rahul\'s bed is 2 m long and 1 m wide. Distance covered running around it once:', answers: ['6', '6m', '6 m'], display: '6 m', hint: '2 × (2 + 1) = 6 m.' },
+          { id: 'ex-8f2', type: 'num', prompt: 'Ex 8F Q2) Sonia\'s card is 15 cm × 11 cm. Length of coloured border:', answers: ['52', '52cm', '52 cm'], display: '52 cm', hint: '2 × (15 + 11) = 2 × 26 = 52 cm.' },
+          { id: 'ex-8f3', type: 'num', prompt: 'Ex 8F Q3) Square photograph of side 25 cm. Length of frame needed:', answers: ['100', '100cm', '100 cm'], display: '100 cm', hint: '4 × 25 = 100 cm.' },
+          { id: 'ex-8f4', type: 'num', prompt: 'Ex 8F Q4) Perimeter of a square field is 84 m. Length of one side:', answers: ['21', '21m', '21 m'], display: '21 m', hint: '84 ÷ 4 = 21 m.' }
+        ]
+      },
+
+      ex8g: {
+        label: '6. Ex 8G: Area & Solids (p.123–124)',
+        title: 'Exercise 8G (Page 123) — Area on Squared Paper & 3D Solids Quiz',
+        items: [
+          { id: 'ex-8g1a', type: 'num', prompt: 'Ex 8G Q1a) Shaded region on 4×4 grid (12 full + 4 half squares) → Area:', answers: ['14', '14 sq units', '14sq units'], display: '14 sq units', hint: '12 + (4 ÷ 2) = 14 sq units.' },
+          { id: 'ex-8g1b', type: 'num', prompt: 'Ex 8G Q1b) Shaded triangle on 4×4 grid (2 full + 4 half squares) → Area:', answers: ['4', '4 sq units', '4sq units'], display: '4 sq units', hint: '2 + (4 ÷ 2) = 4 sq units.' },
+          { id: 'ex-8g1c', type: 'num', prompt: 'Ex 8G Q1c) Shaded square + 4 corner triangles (4 full + 4 half) → Area:', answers: ['6', '6 sq units', '6sq units'], display: '6 sq units', hint: '4 + (4 ÷ 2) = 6 sq units.' },
+          { id: 'ex-8g2a', type: 'num', prompt: 'Ex 8G Q2a) Approximate area of Circle on 1 cm squared paper (sq cm):', answers: ['11', '12', '13', '12 sq cm', '12 cm2'], display: '≈ 12 sq cm', hint: 'Count full + more-than-half squares (about 12 sq cm).' },
+          { id: 'ex-8g2b', type: 'num', prompt: 'Ex 8G Q2b) Approximate area of Curved shape on 1 cm squared paper (sq cm):', answers: ['11', '12', '13', '12 sq cm', '12 cm2'], display: '≈ 12 sq cm', hint: 'Count full + more-than-half squares (about 12 sq cm).' },
+          { id: 'ex-8g2c', type: 'num', prompt: 'Ex 8G Q2c) Approximate area of Pentagon on 1 cm squared paper (sq cm):', answers: ['9', '10', '11', '10 sq cm', '10 cm2'], display: '≈ 10 sq cm', hint: 'Count full + more-than-half squares (about 10 sq cm).' },
+          { id: 'ex-sol1', type: 'mcq', prompt: 'Solids Bonus 1: How many Faces, Edges, and Vertices does a Cube have?', options: ['6F, 12E, 8V', '6F, 8E, 12V', '4F, 6E, 4V'], answer: '6F, 12E, 8V', hint: '6 flat square faces, 12 edges, 8 vertices.' },
+          { id: 'ex-sol2', type: 'mcq', prompt: 'Solids Bonus 2: How many vertices does a Sphere have?', options: ['0', '1', '2'], answer: '0', hint: 'A sphere has 1 curved face, 0 edges, 0 vertices.' },
+          { id: 'ex-sol3', type: 'mcq', prompt: 'Views Bonus 3: The view of a solid from the TOP is also called the:', options: ['Plan view', 'Front elevation', 'Side elevation'], answer: 'Plan view', hint: 'Top view = Plan view!' }
+        ]
+      },
+
+      review: {
+        label: '7. Review Time & Mental Maths (p.126–127)',
+        title: 'Review Time & Mental Maths (Pages 126–127) — Full Chapter Test',
+        items: [
+          { id: 'ex-r2', type: 'num', prompt: 'Review Q2) The diameter of a pancake is 24 cm. What is its radius?', answers: ['12', '12cm', '12 cm'], display: '12 cm', hint: 'Radius = 24 ÷ 2 = 12 cm.' },
+          { id: 'ex-r4', type: 'reveal', badge: 'Review Q4 (a–d)', prompt: 'Define: a) Chord, b) Diameter, c) Semicircle, d) Circumference:', answer: 'a) Chord: Line segment joining any 2 points on a circle.  b) Diameter: Longest chord passing through the centre.  c) Semicircle: Half of a circle.  d) Circumference: Outer boundary (perimeter) of a circle.' },
+          { id: 'ex-r5a', type: 'mcq', prompt: 'Review Q5a) Will an indented-corner square tessellate?', options: ['Yes', 'No'], answer: 'No', hint: 'The curved indented corners leave gaps!' },
+          { id: 'ex-r5b', type: 'mcq', prompt: 'Review Q5b) Will a Semicircle tessellate?', options: ['Yes', 'No'], answer: 'No', hint: 'Curved edges leave gaps.' },
+          { id: 'ex-r5c', type: 'mcq', prompt: 'Review Q5c) Will a Plus / Cross shape tessellate?', options: ['Yes', 'No'], answer: 'Yes', hint: 'Plus shapes interlock cleanly with zero gaps!' },
+          { id: 'ex-r6', type: 'num', prompt: 'Review Q6) Perimeter of a notebook with length 9 cm and breadth 7 cm:', answers: ['32', '32cm', '32 cm'], display: '32 cm', hint: '2 × (9 + 7) = 2 × 16 = 32 cm.' },
+          { id: 'ex-r7', type: 'num', prompt: 'Review Q7) Find the radius of a circle whose diameter is 36 cm:', answers: ['18', '18cm', '18 cm'], display: '18 cm', hint: '36 ÷ 2 = 18 cm.' },
+          { id: 'ex-r8a', type: 'mcq', prompt: 'MCQ 8a) A line segment has ______ end points.', options: ['Two', 'Three', 'Four', 'None of these'], answer: 'Two', hint: 'A line segment has 2 fixed endpoints.' },
+          { id: 'ex-r8b', type: 'mcq', prompt: 'MCQ 8b) Which of the following has one endpoint?', options: ['Line segment', 'Line', 'Ray', 'Curved line'], answer: 'Ray', hint: 'A Ray starts at 1 endpoint.' },
+          { id: 'ex-r8c', type: 'mcq', prompt: 'MCQ 8c) When two lines meet at a point, they are called ______.', options: ['intersecting lines', 'perpendicular lines', 'parallel lines', 'curved lines'], answer: 'intersecting lines', hint: 'They intersect at a point of intersection.' },
+          { id: 'ex-r8d', type: 'mcq', prompt: 'MCQ 8d) The true relation between radius and diameter is:', options: ['Diameter = Radius/2', 'Diameter = 2 × Radius', 'Radius = 2 × Diameter', 'Radius = Diameter − 2'], answer: 'Diameter = 2 × Radius', hint: 'Diameter is twice the radius!' },
+          { id: 'ex-r8e', type: 'mcq', prompt: 'MCQ 8e) The point at equal distance from all points on a circle is the:', options: ['centre', 'radius', 'diameter', 'circumference'], answer: 'centre', hint: 'The fixed middle point O.' },
+          { id: 'ex-r8f', type: 'mcq', prompt: 'MCQ 8f) Line segment joining two points on a circle passing through centre:', options: ['radius', 'diameter', 'chord', 'diagonal'], answer: 'diameter', hint: 'Longest chord through the centre.' },
+          { id: 'ex-r8g', type: 'mcq', prompt: 'MCQ 8g) Which of the following shapes will NOT tessellate?', options: ['Hexagon', 'Oval', 'Triangle', 'Square'], answer: 'Oval', hint: 'Ovals leave gaps between them!' },
+          { id: 'ex-r8h', type: 'mcq', prompt: 'MCQ 8h) Rectangle l = 7 cm, b = 4 cm → Perimeter is:', options: ['20 cm', '21 cm', '22 cm', '28 cm'], answer: '22 cm', hint: '2 × (7 + 4) = 22 cm.' },
+          { id: 'ex-r8i', type: 'mcq', prompt: 'MCQ 8i) Area of shaded region (10 full squares + 2 half triangles):', options: ['9 sq. units', '10 sq. units', '11 sq. units', '12 sq. units'], answer: '11 sq. units', hint: '10 + (2 ÷ 2) = 11 sq. units.' },
+          { id: 'ex-r8j', type: 'mcq', prompt: 'MCQ 8j) Identify the side view of a cone:', options: ['Circle', 'Rectangle', 'Triangle', 'Square'], answer: 'Triangle', hint: 'From the side, a cone looks like a triangle!' },
+          { id: 'ex-mm1', type: 'text', prompt: 'Mental Maths Q1 (p. 127): The distance from any point on the circumference to its centre is called the ______.', answers: ['radius'], display: 'radius', hint: 'Starts with R.' }
+        ]
+      }
+    };
+
+    let activeSection = 'warmup';
+
+    function norm(str) {
+      return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practiceSubTabs').innerHTML = Object.keys(practiceSections).map(key => `
+        <button onclick="selectPracticeSection('${key}')" class="px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition border-2
+          ${key === activeSection ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">
+          ${practiceSections[key].label}
+        </button>
+      `).join('');
+    }
+
+    function selectPracticeSection(key) {
+      activeSection = key;
+      renderPracticeTabs();
+      renderPracticeItems();
+      updateSectionScore();
+    }
+
+    function updateSectionScore() {
+      const items = practiceSections[activeSection].items;
+      const solved = items.filter(it => earnedStars.has(it.id)).length;
+      document.getElementById('sectionScoreText').textContent = `${solved} / ${items.length}`;
+    }
+
+    function renderPracticeItems() {
+      const sec = practiceSections[activeSection];
+      const container = document.getElementById('practiceContainer');
+
+      container.innerHTML = `
+        <div class="bg-indigo-100/70 border border-indigo-200 rounded-2xl px-4 py-2.5 font-display font-bold text-indigo-900">
+          ${sec.title}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${sec.items.map(item => {
+            const solved = earnedStars.has(item.id);
+
+            if (item.type === 'mcq') {
+              return `
+                <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start gap-2 mb-2.5">
+                      <p class="font-bold text-slate-800 text-sm">${item.prompt}</p>
+                      ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐</span>' : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-2">
+                      ${item.options.map(opt => `
+                        <button onclick="checkMCQ('${item.id}', '${opt.replace(/'/g, "\\'")}', '${item.answer.replace(/'/g, "\\'")}', this)"
+                          class="px-3.5 py-1.5 rounded-xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 font-display font-bold text-xs sm:text-sm transition">
+                          ${opt}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1"></p>
+                    <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                    <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                  </div>
+                </div>
+              `;
+            }
+
+            if (item.type === 'reveal') {
+              return `
+                <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm md:col-span-2">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${item.badge}</span>
+                    ${solved ? '<span class="text-xs font-extrabold text-emerald-600">⭐ Reviewed</span>' : ''}
+                  </div>
+                  <p class="font-bold text-slate-800 text-sm mb-2.5">${item.prompt}</p>
+                  <button onclick="revealSelfCheck('${item.id}')" class="px-4 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xs">👁 Show Model Answer</button>
+                  <p id="rev-${item.id}" class="hidden mt-2.5 text-xs sm:text-sm font-bold text-teal-900 bg-teal-50 border border-teal-200 rounded-xl p-3">✅ ${item.answer}</p>
+                </div>
+              `;
+            }
+
+            // num or text input
+            return `
+              <div class="bg-white border-2 ${solved ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-start gap-2 mb-2">
+                    <p class="font-bold text-slate-800 text-sm">${item.prompt}</p>
+                    ${solved ? '<span class="text-xs font-extrabold text-emerald-600 shrink-0">⭐</span>' : ''}
+                  </div>
+                  <div class="flex gap-2 mb-2">
+                    <input id="in-${item.id}" type="text" placeholder="Type answer..." class="flex-1 px-3 py-1.5 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+                    <button onclick="checkInput('${item.id}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs">Check</button>
+                  </div>
+                </div>
+                <div>
+                  <p id="fb-${item.id}" class="text-xs font-extrabold min-h-[16px] mb-1"></p>
+                  <div class="flex gap-2">
+                    <button onclick="toggleEl('hint-${item.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">💡 Hint</button>
+                    <button onclick="toggleEl('ans-${item.id}')" class="text-[11px] font-extrabold text-indigo-800 bg-indigo-100 px-2.5 py-1 rounded-lg">👁 Answer</button>
+                  </div>
+                  <p id="hint-${item.id}" class="hidden mt-1.5 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">💡 ${item.hint}</p>
+                  <p id="ans-${item.id}" class="hidden mt-1.5 text-xs font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg p-2">✅ ${item.display}</p>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleEl(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+    function checkMCQ(id, picked, correct, btn) {
+      const fb = document.getElementById(`fb-${id}`);
+      if (picked === correct) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1';
+        fb.textContent = '🎉 Spot on! Star earned! ⭐';
+        awardStar(id);
+      } else {
+        btn.classList.add('anim-shake', 'bg-rose-100');
+        setTimeout(() => btn.classList.remove('anim-shake'), 360);
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1';
+        fb.textContent = 'Not quite—tap 💡 Hint and try again!';
+      }
+    }
+
+    function checkInput(id) {
+      const item = practiceSections[activeSection].items.find(x => x.id === id);
+      const val = norm(document.getElementById(`in-${id}`).value);
+      const fb = document.getElementById(`fb-${id}`);
+      if (item.answers.includes(val)) {
+        fb.className = 'text-xs font-extrabold text-emerald-600 mb-1';
+        fb.textContent = '🎉 Correct! Star earned! ⭐';
+        awardStar(id);
+      } else {
+        fb.className = 'text-xs font-extrabold text-rose-600 mb-1';
+        fb.textContent = 'Check your calculation or tap 💡 Hint!';
+      }
+    }
+
+    function revealSelfCheck(id) {
+      document.getElementById(`rev-${id}`).classList.toggle('hidden');
+      awardStar(id);
+    }
+
+    // =========================================================================
+    // CONFETTI ANIMATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfetti();
+      const colors = ['#4F46E5', '#0D9488', '#10B981', '#F59E0B', '#EC4899'];
+      for (let i = 0; i < 55; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 50,
+          w: 7 + Math.random() * 4,
+          h: 8 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 3.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 9
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+      else confettiAnimId = null;
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('resize', resizeConfetti);
+    window.onload = function () {
+      resizeConfetti();
+      loadProgress();
+      loadScene(0, false);
+      renderPracticeTabs();
+      renderPracticeItems();
+      updateSectionScore();
+    };
+  </script>
+</body>
+</html>
